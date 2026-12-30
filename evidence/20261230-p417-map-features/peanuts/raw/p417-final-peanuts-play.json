@@ -1,0 +1,20 @@
+{
+  "rc": 0,
+  "stdout": "Starting: Intent { cmp=dev.nxnative.android.xc2duoqa/dev.peanuts.ctl.Command (has extras) }\r\n",
+  "stderr": "",
+  "result": {
+    "id": "p417-final-peanuts-play",
+    "cmd": "play",
+    "ok": true,
+    "pending": false,
+    "error": null,
+    "message": "The game was started.",
+    "time": 1798617973329,
+    "data": {
+      "title_id": "0100F3400332C000",
+      "game": "/storage/emulated/0/rom/switch/ゼノブレイド２/ゼノブレイド２.nup",
+      "pack": "/storage/emulated/0/Android/data/dev.nxnative.android.xc2duoqa/files/packs/0100F3400332C000",
+      "mods_pack": false
+    }
+  }
+}

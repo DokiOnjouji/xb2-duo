@@ -1,0 +1,1515 @@
+{
+  "schema": "xc2-duo/p1-data-manifest@1",
+  "data_version": "1.0.0",
+  "data_version_u32": 65536,
+  "data_date": 20261223,
+  "generated_by": "plugins-p1/tools/p1data_build.py",
+  "counts": {
+    "entries": 8934,
+    "base": 7972,
+    "torna": 962,
+    "groups": 15,
+    "areas": 22,
+    "blade_owners": 57,
+    "blade_alias": 61,
+    "blade_original_tabs": 414,
+    "tabs": 31600,
+    "blocks": 60295,
+    "nodes": 293969,
+    "paragraphs": 215016,
+    "tables": 75766,
+    "rows": 275043,
+    "cells": 736367,
+    "lists": 3187,
+    "list_items": 4670,
+    "maps": 90,
+    "regions": 16,
+    "map_points": 9572,
+    "point_entry_refs": 10099,
+    "entry_point_refs": 10099,
+    "mapped_entries": 2923,
+    "multi_entry_points": 419
+  },
+  "groups": [
+    "任务",
+    "异刃",
+    "物品",
+    "攻略",
+    "商店",
+    "敌人",
+    "牵绊对话",
+    "佣兵团",
+    "挑战战斗",
+    "采集点",
+    "武器",
+    "花的零件",
+    "宝箱",
+    "打捞点",
+    "NPC"
+  ],
+  "group_counts": [
+    235,
+    118,
+    2573,
+    287,
+    87,
+    1200,
+    73,
+    274,
+    27,
+    364,
+    1403,
+    669,
+    663,
+    41,
+    920
+  ],
+  "areas": [
+    "",
+    "阿伐利缇亚商会",
+    "古拉",
+    "英维迪亚烈王国",
+    "斯佩比亚帝国",
+    "利贝拉里塔斯",
+    "阿卡狄亚",
+    "洛修利亚王国",
+    "利贝拉里塔斯岛屿群",
+    "世界树",
+    "阿卡狄亚教廷",
+    "艾尔皮斯灵洞",
+    "莫尔斯之地",
+    "莫尔斯断崖",
+    "檀佩兰提亚",
+    "第一低轨道站",
+    "挑战之地",
+    "古代船",
+    "云海探查船 涡潮号",
+    "阿卡狄亚巨神兽船",
+    "爷爷",
+    "伊拉王国"
+  ],
+  "area_counts": [
+    4413,
+    275,
+    845,
+    546,
+    553,
+    41,
+    16,
+    390,
+    288,
+    179,
+    109,
+    127,
+    87,
+    100,
+    192,
+    40,
+    151,
+    18,
+    2,
+    1,
+    1,
+    560
+  ],
+  "edition_counts": [
+    7972,
+    962
+  ],
+  "map_stats": {
+    "maps": 90,
+    "regions": 16,
+    "points": 9572,
+    "point_entry_refs": 10099,
+    "mapped_entries": 2923,
+    "entry_point_refs": 10099,
+    "multi_entry_points": 419,
+    "category_point_counts": {
+      "敌人": 4832,
+      "NPC": 1979,
+      "采集点": 1913,
+      "宝箱": 801,
+      "打捞点": 49
+    },
+    "edition_maps": [
+      80,
+      10
+    ],
+    "edition_points": [
+      6907,
+      2665
+    ]
+  },
+  "limits": {
+    "index_bytes": 1161112,
+    "index_buf_bytes_default": 2097152,
+    "maps_bytes": 279852,
+    "maps_buf_bytes_default": 524288,
+    "detail_shards": 81,
+    "detail_shard_limit": 524288,
+    "max_detail_len": 482273,
+    "detail_buf_bytes_default": 1048576,
+    "font": {
+      "px": 32,
+      "line_h": 46,
+      "page_glyphs": 128,
+      "glyph_count": 22386,
+      "ink_glyphs": 22342,
+      "cjk_basic_covered": 20976,
+      "page_count": 175,
+      "index_bytes": 358208,
+      "page_bytes": 21508187,
+      "max_page_bytes": 127832,
+      "bitmap_bytes": 21324899,
+      "total_bytes": 21866395,
+      "corpus_codepoint_count": 5397,
+      "corpus_missing": [],
+      "synth_symbols": [
+        "U+2714",
+        "U+2718"
+      ],
+      "variation": "Regular"
+    }
+  },
+  "font": {
+    "px": 32,
+    "line_h": 46,
+    "page_glyphs": 128,
+    "glyph_count": 22386,
+    "ink_glyphs": 22342,
+    "cjk_basic_covered": 20976,
+    "page_count": 175,
+    "index_bytes": 358208,
+    "page_bytes": 21508187,
+    "max_page_bytes": 127832,
+    "bitmap_bytes": 21324899,
+    "total_bytes": 21866395,
+    "corpus_codepoint_count": 5397,
+    "corpus_missing": [],
+    "synth_symbols": [
+      "U+2714",
+      "U+2718"
+    ],
+    "variation": "Regular"
+  },
+  "sources": {
+    "miniapp_index_sha256": "edcaad51e0102cf0a9944878385712dbdd4ae92594fc0ad9caccbce6b348418a",
+    "book_sections_files": 106,
+    "book_sections_total_bytes": 42883898,
+    "book_sections_manifest_parts": 105,
+    "maps_json_sha256": "e0f0cf7372d01580ddb530bd7ccfd94d58b4392a9c8a61fd401b0c59c44c20fa",
+    "library_index_sha256": "fc7798606b6f46d38e886596b1bd892c818814506807c7abd56be5af4d089be4",
+    "pypinyin_version": "0.56.0",
+    "font_source_sha256": "763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a"
+  },
+  "examples": {
+    "hide_and_seek_zhuomicang": 3226,
+    "pyra_owner": 3208,
+    "pyra_affinity_subpage": 3211,
+    "chest_201": 11622,
+    "torna_oasis": 3734,
+    "light_owner": 3212
+  },
+  "files": [
+    {
+      "name": "p1-NOTICE-fonts.txt",
+      "bytes": 5264,
+      "sha256": "9d2fdf64222e98f1a0612e21e05983d7dd99cf736c9cc9e35622dae6efb2c672"
+    },
+    {
+      "name": "p1detail-000.bin",
+      "bytes": 523105,
+      "sha256": "0a76186a46a520a22e0014d6539d2352847e00391c46227849a33d688df577f7"
+    },
+    {
+      "name": "p1detail-001.bin",
+      "bytes": 523264,
+      "sha256": "059734ef840ce7a8416a691cffada4ed39b5bd05a9036083bf8da8a241655246"
+    },
+    {
+      "name": "p1detail-002.bin",
+      "bytes": 523041,
+      "sha256": "10054e3984ac76e1580a04adc7d0a9584e26768bb513f2c7068f321400494cf4"
+    },
+    {
+      "name": "p1detail-003.bin",
+      "bytes": 524143,
+      "sha256": "e5579e66c63bb62d9d063071f98c14e72db0ace1744818c435e2677af6e3f304"
+    },
+    {
+      "name": "p1detail-004.bin",
+      "bytes": 523865,
+      "sha256": "7285243e3af1b501e63fe28e29f6dd52d4d1f9203d289e4ded6e452e1ef54c94"
+    },
+    {
+      "name": "p1detail-005.bin",
+      "bytes": 519063,
+      "sha256": "691072a9b176b8a62d4240832aa61f83ae33d93ce7047c4451448704b92527c6"
+    },
+    {
+      "name": "p1detail-006.bin",
+      "bytes": 519446,
+      "sha256": "c0b8e4ba39283bf591cedc603a3a57597d3f4e5c955f2b4d70a351934a5eb33c"
+    },
+    {
+      "name": "p1detail-007.bin",
+      "bytes": 501143,
+      "sha256": "9e47704c4d3ae5f04b637d33da4f39cba8d0d18b75b76e11b642348bf0815441"
+    },
+    {
+      "name": "p1detail-008.bin",
+      "bytes": 521671,
+      "sha256": "17e3e4033f85ba6c9a2e15960f9c9730d86dd14dbf5af029f59969c714c174cb"
+    },
+    {
+      "name": "p1detail-009.bin",
+      "bytes": 521972,
+      "sha256": "78fda9d9585344f73dd8074edebe0508024ecbbf66026da52ab32abdeae5ef4e"
+    },
+    {
+      "name": "p1detail-010.bin",
+      "bytes": 518425,
+      "sha256": "ba0e0989115ba7679315230cbdd42b2be985063d5ecfe11e2d1656d6a3c250fe"
+    },
+    {
+      "name": "p1detail-011.bin",
+      "bytes": 522715,
+      "sha256": "923c48b2326f14c254b71cdae3e73c67453a53b5b375f1ee04ec3803ffc757d1"
+    },
+    {
+      "name": "p1detail-012.bin",
+      "bytes": 523862,
+      "sha256": "99d3439dee355e4b86953e76bbb1b6670a2131814fa039bc5faa2e38e5aefaba"
+    },
+    {
+      "name": "p1detail-013.bin",
+      "bytes": 504134,
+      "sha256": "1edada52f6d43893de81b36dccd4e5a7565ea20ab1fa469e10b8a4c0098a7c9c"
+    },
+    {
+      "name": "p1detail-014.bin",
+      "bytes": 509297,
+      "sha256": "c019a040ce0888ee0287d4569b2c3e093cef5b74060590bad6f1718867eee011"
+    },
+    {
+      "name": "p1detail-015.bin",
+      "bytes": 518289,
+      "sha256": "24762c8cb0abdfb82ab5d83d61b698f19b07075877b672bb12caaf02f35bfa44"
+    },
+    {
+      "name": "p1detail-016.bin",
+      "bytes": 521148,
+      "sha256": "07efae439ba4cc0f3c5ba59ca9617b8f171ddd89cd88d25019ab8a7fd5aedc6e"
+    },
+    {
+      "name": "p1detail-017.bin",
+      "bytes": 522412,
+      "sha256": "86d18e7fcd06764f0921bbf9e61c049eae1de7310c0839feb8daa38f6211fdb2"
+    },
+    {
+      "name": "p1detail-018.bin",
+      "bytes": 510175,
+      "sha256": "4cfcf7716a68a7d7283884abedfb855d63a288f7cdf119014d635538dfdb274b"
+    },
+    {
+      "name": "p1detail-019.bin",
+      "bytes": 515216,
+      "sha256": "7c7f4cad28e763baeda65d4942903b2ae562e8b32c5589dd8fc16359cc93be7d"
+    },
+    {
+      "name": "p1detail-020.bin",
+      "bytes": 508102,
+      "sha256": "aa5aac7aca93db9d2635d05dc7003b22a232914c46e9d10445b5908dfbf52b70"
+    },
+    {
+      "name": "p1detail-021.bin",
+      "bytes": 524103,
+      "sha256": "4984611b3846c5a768eb140aaf186fe3c22bc21240b072d9732341f15722fecb"
+    },
+    {
+      "name": "p1detail-022.bin",
+      "bytes": 523959,
+      "sha256": "926d500bcfa541ec2a19ada086bced32a213894b376c7b14aca218ec349a1dbf"
+    },
+    {
+      "name": "p1detail-023.bin",
+      "bytes": 522664,
+      "sha256": "5ab189d65a0453ca8e5b3ffa9f05094c646f16bc02393f4f713b11023d688614"
+    },
+    {
+      "name": "p1detail-024.bin",
+      "bytes": 520001,
+      "sha256": "2a835201d89ac072d8cb9be2cc1bf3b4220dc74840f2244266cf30925edc21f3"
+    },
+    {
+      "name": "p1detail-025.bin",
+      "bytes": 524195,
+      "sha256": "22fb23017cd27744796d940146abb770ab5621b814c4a95d72a504e7aaef80b4"
+    },
+    {
+      "name": "p1detail-026.bin",
+      "bytes": 523245,
+      "sha256": "613313b34c713d00ac1f517de7864b9082afaa3db6fb2631e6d62ea82814aeb1"
+    },
+    {
+      "name": "p1detail-027.bin",
+      "bytes": 523098,
+      "sha256": "50cd7b7e85861d2b18f5e43a6cb92caf6888a9f3cada5da2dcc590f5aeaef272"
+    },
+    {
+      "name": "p1detail-028.bin",
+      "bytes": 524145,
+      "sha256": "c694508e54b4fa0c0b2654e3cebbe36272081280e4360988150c30eaaa89deca"
+    },
+    {
+      "name": "p1detail-029.bin",
+      "bytes": 509905,
+      "sha256": "d1be9e628340d0e30f88561a5280b74e62098f387e88fbb83d4ffbef28795465"
+    },
+    {
+      "name": "p1detail-030.bin",
+      "bytes": 511309,
+      "sha256": "73969a23eb75c1935e67c07ffcd704a37c307946c4c55efcf1b2cb5f76ab87be"
+    },
+    {
+      "name": "p1detail-031.bin",
+      "bytes": 487426,
+      "sha256": "bec72c601c47dff0d467312b92eafedb1861a15d944d2b9ea1c9164c124043a6"
+    },
+    {
+      "name": "p1detail-032.bin",
+      "bytes": 521550,
+      "sha256": "f950aafe8b0db6c5074cd87bb994d7a48c5536e4f461e9e51920cc76add74724"
+    },
+    {
+      "name": "p1detail-033.bin",
+      "bytes": 521154,
+      "sha256": "657579d2652bed8ab216a7164872a757adf019906a931ae8b6b9c3943617f5ba"
+    },
+    {
+      "name": "p1detail-034.bin",
+      "bytes": 411089,
+      "sha256": "3fce916b9c129b91757f0a3df654c8df2e78764494764c09c85a2a45f9fff812"
+    },
+    {
+      "name": "p1detail-035.bin",
+      "bytes": 524095,
+      "sha256": "828a94d1cd8e9b7123afc57b6bc48999b001d070e1a8e45c9f61e2990b02b090"
+    },
+    {
+      "name": "p1detail-036.bin",
+      "bytes": 523093,
+      "sha256": "269005d69c0e586be0bdd58fdb1dd89a72a27628ca1a5feed30e829cb268fc6c"
+    },
+    {
+      "name": "p1detail-037.bin",
+      "bytes": 524194,
+      "sha256": "50bde66e8062b7a8055af35b191e8f09dcd5113431d4eec9ff5a9ae4dd993ee6"
+    },
+    {
+      "name": "p1detail-038.bin",
+      "bytes": 521248,
+      "sha256": "a2cceaccaff79cf9201448d85a8f9c33831c5bf1d56a82c3a1021b83f3a36c32"
+    },
+    {
+      "name": "p1detail-039.bin",
+      "bytes": 521185,
+      "sha256": "d4ef784a2fd5243e3e6a3afc5078d18e2f8eb1d22a611e2b79083409090c6f07"
+    },
+    {
+      "name": "p1detail-040.bin",
+      "bytes": 522404,
+      "sha256": "2c5eee7c806c07ca67369c2ed872ca501c9c63e395c58681b5a58e2c8f3a13b0"
+    },
+    {
+      "name": "p1detail-041.bin",
+      "bytes": 522361,
+      "sha256": "da8dee16a45a34f6b46de7cc6b44d20b59a8acc3b344964ff70a692b53e9df91"
+    },
+    {
+      "name": "p1detail-042.bin",
+      "bytes": 523262,
+      "sha256": "906be8dea53c0ab383b91637fbcf90e11a53aeafd488c4b1a6f1bf93eb528a35"
+    },
+    {
+      "name": "p1detail-043.bin",
+      "bytes": 146744,
+      "sha256": "8901faa4d7fbe9d82a9668221a7e8260e34fd3c8c40bcebf74c79b1f72c5064a"
+    },
+    {
+      "name": "p1detail-044.bin",
+      "bytes": 395217,
+      "sha256": "924602492eab32213a233f79dee1fa237877eceb10e159b54d24c5d06bcc1f6c"
+    },
+    {
+      "name": "p1detail-045.bin",
+      "bytes": 379044,
+      "sha256": "75f344f014f877f53ae858c696edc98dafc4e0d662659681c1fcce7b05984214"
+    },
+    {
+      "name": "p1detail-046.bin",
+      "bytes": 508322,
+      "sha256": "b6068f26590665eaf31398ce00849b0bf5f64ce384abcb0e0b6dda1c02754b66"
+    },
+    {
+      "name": "p1detail-047.bin",
+      "bytes": 511246,
+      "sha256": "7fd4bc6384dc41dd72676580bd9275a9b5d7069bb190e1683205a958e00f8afd"
+    },
+    {
+      "name": "p1detail-048.bin",
+      "bytes": 469369,
+      "sha256": "ea49d23eac69468a3af9ff06e16bf80b753c1ef966c48c439d197548ad8aa45d"
+    },
+    {
+      "name": "p1detail-049.bin",
+      "bytes": 520283,
+      "sha256": "9e6887ff17cbd73d080869b062d299ea7db879a4fb2da2e7a807c1b44b1b7c34"
+    },
+    {
+      "name": "p1detail-050.bin",
+      "bytes": 523695,
+      "sha256": "a3d08076d628e8e6cd7180407cc67da447f276fb2bfd9e97c3cc6d12c32d960c"
+    },
+    {
+      "name": "p1detail-051.bin",
+      "bytes": 519511,
+      "sha256": "1277c86451752bd6bb36562721240bb1cbcc3a02685481e6b415f63713976cb8"
+    },
+    {
+      "name": "p1detail-052.bin",
+      "bytes": 519934,
+      "sha256": "e000789a7c1a6a2ba338715bdd930d8feec40d984a67eb4f6ef2fbf93f32aae2"
+    },
+    {
+      "name": "p1detail-053.bin",
+      "bytes": 520630,
+      "sha256": "d03d66401de6fa87c930473420608f9b4da77b240ec1f20e0cde4ad1a73f919c"
+    },
+    {
+      "name": "p1detail-054.bin",
+      "bytes": 521694,
+      "sha256": "9909c23d2c701da0f7d0f3ab58d7266eb624ac365c3d3fa786e6d06c1ce633d4"
+    },
+    {
+      "name": "p1detail-055.bin",
+      "bytes": 518128,
+      "sha256": "4565173bb7254a0d1a5784e0b4b7d094cb2f11460df567823811a2284a130970"
+    },
+    {
+      "name": "p1detail-056.bin",
+      "bytes": 511434,
+      "sha256": "6b323fea9f4671039554d282f74475aa3c18ab0fe7c2c0da9fae86cccf2c262f"
+    },
+    {
+      "name": "p1detail-057.bin",
+      "bytes": 505816,
+      "sha256": "10459457f5463c573fdaeec0c6969f2411dbb299a0d19feae9d92a804cf0c17a"
+    },
+    {
+      "name": "p1detail-058.bin",
+      "bytes": 511342,
+      "sha256": "a460649787020ef1b1993dd67a22f7a11ea84f40f89daadb3aea2e12bb741254"
+    },
+    {
+      "name": "p1detail-059.bin",
+      "bytes": 515599,
+      "sha256": "9c2e595317d46a4da7b0110908a6f890b77b945d1cfc4cb75dd390529cecbbc5"
+    },
+    {
+      "name": "p1detail-060.bin",
+      "bytes": 500018,
+      "sha256": "c39a7cbcb4cd6a21f8b97e8193a12abe0f1f7ae399eca9158bcf57a2f12da972"
+    },
+    {
+      "name": "p1detail-061.bin",
+      "bytes": 516762,
+      "sha256": "0183f3813c6254d2e36e0d95ce790215f3205925d012fd26f0766a116a59912b"
+    },
+    {
+      "name": "p1detail-062.bin",
+      "bytes": 521200,
+      "sha256": "c021ef333c7e9bfea8facd4da4ed81cbab862dc91f01bc1aa1020d0c9fe209a5"
+    },
+    {
+      "name": "p1detail-063.bin",
+      "bytes": 512996,
+      "sha256": "1998824d4004be4b9c049f4762c0fbabce431148159d9744d7a818561a456a84"
+    },
+    {
+      "name": "p1detail-064.bin",
+      "bytes": 511553,
+      "sha256": "d78838d24a949f0a280b9d508b723c4b1b15c2a70a1d82d49665ac4a4a96f53e"
+    },
+    {
+      "name": "p1detail-065.bin",
+      "bytes": 509322,
+      "sha256": "03db1aee56f3ff7b7d5b4c5da0b6d2d908fbdcacd1fce25dd641c8e6885ef942"
+    },
+    {
+      "name": "p1detail-066.bin",
+      "bytes": 481063,
+      "sha256": "2c0c352f9ff7ae8497f00d3b5b636e2922fb539f4ad157d454602b2366aaa0d4"
+    },
+    {
+      "name": "p1detail-067.bin",
+      "bytes": 402528,
+      "sha256": "c7c7b374b7c219ce76cb42b46e2b0ae9d00005c99c49c8faa4999d285ea73c9b"
+    },
+    {
+      "name": "p1detail-068.bin",
+      "bytes": 489920,
+      "sha256": "3d35f296dcb86ba0141a5095eddbcd9fde766ab5290d5e5425bad9e6ba99e0b3"
+    },
+    {
+      "name": "p1detail-069.bin",
+      "bytes": 506552,
+      "sha256": "2db09d9ef671e6f7191a5a79961ff0017872939a4a1ee31a8ac2f89388d1701f"
+    },
+    {
+      "name": "p1detail-070.bin",
+      "bytes": 523730,
+      "sha256": "0b2068d5c4e62dd96ffe1401ca88da73714b659981607aedca555ac900cc6176"
+    },
+    {
+      "name": "p1detail-071.bin",
+      "bytes": 505788,
+      "sha256": "382d7a8437e15e7e233d53775ce2c622f29e6920a02ccd2952a2999c928e9ef2"
+    },
+    {
+      "name": "p1detail-072.bin",
+      "bytes": 523720,
+      "sha256": "ec83208a16393610babe23e871a95135ea26b665ec9fd3e014a2102cb9cb83fa"
+    },
+    {
+      "name": "p1detail-073.bin",
+      "bytes": 518355,
+      "sha256": "1b9c1023389ccd96bfe37b369e880c1ad391befca2da880615b8231f9f015fa6"
+    },
+    {
+      "name": "p1detail-074.bin",
+      "bytes": 520511,
+      "sha256": "ee2483f7e5932afc240e0b1f301cd12d7e31245b6ad0fc9016a601a23cf0d8d6"
+    },
+    {
+      "name": "p1detail-075.bin",
+      "bytes": 512943,
+      "sha256": "db7186f07d66b7ec3a2576c07bc81a440a7d5534e5f0ec9e08ebbd7cb9943af9"
+    },
+    {
+      "name": "p1detail-076.bin",
+      "bytes": 506709,
+      "sha256": "a40780f5446638b98f7008660f0a23a0af25a70702a58f9771ba95c51424d28d"
+    },
+    {
+      "name": "p1detail-077.bin",
+      "bytes": 522394,
+      "sha256": "59f3e6e42af465b7a6f599aca59d6987fb8186fe967f996d8b4cec5e937b6f83"
+    },
+    {
+      "name": "p1detail-078.bin",
+      "bytes": 521043,
+      "sha256": "ac06d17e5f12d68857f9a07640320c975fcb4b313259807ed7fc56eb56877c06"
+    },
+    {
+      "name": "p1detail-079.bin",
+      "bytes": 516265,
+      "sha256": "b58a272a17cf4855f16c44fc733976aa9a507a3e36e5196b5e0040e5e8d48002"
+    },
+    {
+      "name": "p1detail-080.bin",
+      "bytes": 450718,
+      "sha256": "a21306707008c708f07829c54635aedbd60384f8aec2e711c41c5076d3603f6b"
+    },
+    {
+      "name": "p1font-000.bin",
+      "bytes": 54004,
+      "sha256": "80db2b12fe2e1f6ff3b296d1103f5fa88491c3739cba53e21444853c2809472b"
+    },
+    {
+      "name": "p1font-001.bin",
+      "bytes": 70002,
+      "sha256": "089bd752c595166f3d27ed15a107d2686dad6727fe57f4a2b0abd23b446f7b4d"
+    },
+    {
+      "name": "p1font-002.bin",
+      "bytes": 52277,
+      "sha256": "f969eb91ec5eeb73e41680db79e48c90fc774e2e25de44dba94b28321a37ebbd"
+    },
+    {
+      "name": "p1font-003.bin",
+      "bytes": 89132,
+      "sha256": "acc0197f54cc811c871ceceaf7c26e040030fac8188d2b7085201605cdb39287"
+    },
+    {
+      "name": "p1font-004.bin",
+      "bytes": 122200,
+      "sha256": "5c70efed139575aef4c6b311994bc73a46d940d17d3965245a5d313879701f15"
+    },
+    {
+      "name": "p1font-005.bin",
+      "bytes": 113785,
+      "sha256": "0751fac9b300fcb3d9bbb84f404db634b1b4b9689f8528e74fb4ac52a7a24ab0"
+    },
+    {
+      "name": "p1font-006.bin",
+      "bytes": 112808,
+      "sha256": "f1f341932cc60aa5a14e58d7b1177d96a66d3d2238abace5c8158847af443de5"
+    },
+    {
+      "name": "p1font-007.bin",
+      "bytes": 113467,
+      "sha256": "cc74a82465bc18d92e0cc5f650ad1ac22b46c190ed2aaaeddfc39320c87b4cfe"
+    },
+    {
+      "name": "p1font-008.bin",
+      "bytes": 107868,
+      "sha256": "a9d829c76e8c7b3d4bdd0a2010768188458f2796553cba5d8a5afc5fabdd5a6e"
+    },
+    {
+      "name": "p1font-009.bin",
+      "bytes": 113804,
+      "sha256": "c67a140bc87fd38c927cf4116fb6887dfcbf07949fa3717fa2f5e3b257b8cb0d"
+    },
+    {
+      "name": "p1font-010.bin",
+      "bytes": 122296,
+      "sha256": "54a68613e9c43717e2a45a7dc88628637b4be94aca3151ccb18bbafac972057e"
+    },
+    {
+      "name": "p1font-011.bin",
+      "bytes": 125976,
+      "sha256": "1e143b9492f447325999f0457d0ae755161724878d438362ac91a11b21a52c99"
+    },
+    {
+      "name": "p1font-012.bin",
+      "bytes": 126584,
+      "sha256": "c84b42036c96c4e82163e6e031174a7a01c8a2bd70bd0cf51c8f5606d665bf79"
+    },
+    {
+      "name": "p1font-013.bin",
+      "bytes": 126744,
+      "sha256": "3ea7cdb766fc5caaa1766e2770661c6842ef68d05a1877b6ec4253cd98a321a6"
+    },
+    {
+      "name": "p1font-014.bin",
+      "bytes": 127384,
+      "sha256": "d8743f28ff10af386b21ae91f0196725d4d8bf3b45e36e2b45acaf3f0ac059f2"
+    },
+    {
+      "name": "p1font-015.bin",
+      "bytes": 126392,
+      "sha256": "4ae88edd1be8406f79e4fa25ddefa33ce636fb9c7526245b4273612cead7bd41"
+    },
+    {
+      "name": "p1font-016.bin",
+      "bytes": 122392,
+      "sha256": "48c5a78ca3f739597a0a6479c7be9cf5435133a94cb4e8d205af28d0b634acc0"
+    },
+    {
+      "name": "p1font-017.bin",
+      "bytes": 123672,
+      "sha256": "70cb4cca18761e16c32d0208129977072ad33ff5de06888d605e9714f7d21e6b"
+    },
+    {
+      "name": "p1font-018.bin",
+      "bytes": 125816,
+      "sha256": "0f224f53d03087030ebc778bcf43305eec5e25709d83db893cd7b3ee938661f1"
+    },
+    {
+      "name": "p1font-019.bin",
+      "bytes": 122040,
+      "sha256": "0569161ae52607e497d615de79a0ab7ccd9ab57d0f2b626b5ed7e9b5d7d92a48"
+    },
+    {
+      "name": "p1font-020.bin",
+      "bytes": 121944,
+      "sha256": "d909141f1c6d188149ddf478b05a26878cdc37c532f2792db7e86c78ab0aa3cc"
+    },
+    {
+      "name": "p1font-021.bin",
+      "bytes": 122200,
+      "sha256": "1e53ba12ea6b850cb58d982df082be5ec39fd6fc3897615b5ed8a2b88a4853c6"
+    },
+    {
+      "name": "p1font-022.bin",
+      "bytes": 123128,
+      "sha256": "6d0c53d53c066c74ed3942efd6af48e5091b4bded4e62e24df58ff3dde996382"
+    },
+    {
+      "name": "p1font-023.bin",
+      "bytes": 123928,
+      "sha256": "07f5e5435fe4332f5f91b8fe868d353ce87edf69ed894f0596c9f7c4afbb75be"
+    },
+    {
+      "name": "p1font-024.bin",
+      "bytes": 124792,
+      "sha256": "913b927f3d534a29dae96ea037389c839094493d3246cddf6956edf6c231d508"
+    },
+    {
+      "name": "p1font-025.bin",
+      "bytes": 124440,
+      "sha256": "0c59c9f4ee49f75e1e365a7819de29ed3bfd29bc9428e544b82d23ebbcf0f7a3"
+    },
+    {
+      "name": "p1font-026.bin",
+      "bytes": 124248,
+      "sha256": "46d9f32576a508b73f50662adb73f4f38dc8b96f826c6baa877b9fd0a9a8d972"
+    },
+    {
+      "name": "p1font-027.bin",
+      "bytes": 121080,
+      "sha256": "5c0ff4cd5c4b2d0c6ffdc72fd674cf9fb707e1bc21071e10df01fd395555ad7e"
+    },
+    {
+      "name": "p1font-028.bin",
+      "bytes": 123640,
+      "sha256": "a0ff74471fec505c15fdec18387dab42e51c6832840c61f3987db6e181cbc8b7"
+    },
+    {
+      "name": "p1font-029.bin",
+      "bytes": 124408,
+      "sha256": "3c4e35278613f660cb6621afa9b42cffa55b1e977122b916d16783d9b70ee949"
+    },
+    {
+      "name": "p1font-030.bin",
+      "bytes": 123928,
+      "sha256": "ed84d9083d39ddf0ec72ab337102e0c108812367c215dfdee2571294f64589c1"
+    },
+    {
+      "name": "p1font-031.bin",
+      "bytes": 124536,
+      "sha256": "0afba2cf9a2f8f73934f6cab4f309e6f2eb58445ebe851b9aa2176a3d2e44540"
+    },
+    {
+      "name": "p1font-032.bin",
+      "bytes": 125080,
+      "sha256": "41918979bd489a4f745fabfa8cedc962ef6a287152562be35ca0000b724b0c01"
+    },
+    {
+      "name": "p1font-033.bin",
+      "bytes": 125688,
+      "sha256": "76c4e88c8add424f1abdad056fc79071e21c984d1fb5858f7e018940fa2f11d3"
+    },
+    {
+      "name": "p1font-034.bin",
+      "bytes": 126008,
+      "sha256": "ed8924b407d2cff8f7b6d6aff6cd2eb6ea77d83b2b72ce928b8698100d18d8a0"
+    },
+    {
+      "name": "p1font-035.bin",
+      "bytes": 126008,
+      "sha256": "13a697822fc584d66129bb66a51fde7f627a7b5de244518543bfa3eb08d96c4c"
+    },
+    {
+      "name": "p1font-036.bin",
+      "bytes": 126200,
+      "sha256": "24b112373bab7d634ec8fbef83bdb5ce0e2cdbd8582a6e10f7e74cff90ebdc30"
+    },
+    {
+      "name": "p1font-037.bin",
+      "bytes": 123864,
+      "sha256": "9a709aea8425e15f9193f647160130c3e0ba01e4a0fca82ef496f1804a42efc9"
+    },
+    {
+      "name": "p1font-038.bin",
+      "bytes": 123768,
+      "sha256": "b9ae52158ff4ec5a447398efc492dd601b39fe270079a6e57c99ff6072d917a2"
+    },
+    {
+      "name": "p1font-039.bin",
+      "bytes": 124984,
+      "sha256": "b8d73f2375fd70711b5e63e4fb5fd9a2a999ad21833c4a6ad96d0637f7399436"
+    },
+    {
+      "name": "p1font-040.bin",
+      "bytes": 125304,
+      "sha256": "19d04d1b42c1b360361b04a1bcb59c143e0148c323ffb1dcc876dc90dd72e779"
+    },
+    {
+      "name": "p1font-041.bin",
+      "bytes": 124664,
+      "sha256": "d4476c88200b40fe3e6532f0bf56a27b942f726fb047c3891884185e4b64d172"
+    },
+    {
+      "name": "p1font-042.bin",
+      "bytes": 126424,
+      "sha256": "c5f6beb446f773b72628290e36b6c25697b09dd401e039a4e8025fa8dea1bbf5"
+    },
+    {
+      "name": "p1font-043.bin",
+      "bytes": 124184,
+      "sha256": "7f72a4bec1e7ebab38328de0986b045e2504c11d81c9c85358da0863ad5900e2"
+    },
+    {
+      "name": "p1font-044.bin",
+      "bytes": 125688,
+      "sha256": "f53548a03e046e69ffc49faf552e8823c2e7f77afd4dd0fdf1a7f77b73487964"
+    },
+    {
+      "name": "p1font-045.bin",
+      "bytes": 124248,
+      "sha256": "1b49962ca44ddd305d35497877db4abcd41b7593fded0fe68e66b09891a85340"
+    },
+    {
+      "name": "p1font-046.bin",
+      "bytes": 124376,
+      "sha256": "5b79f612891ca36bef3bf88c126b037fc639ff991f0709cf8d9dfdb71af3ae59"
+    },
+    {
+      "name": "p1font-047.bin",
+      "bytes": 124312,
+      "sha256": "6f67ea048c5bb458719ee53cf5b8231a9d1ba139e6dc2e2e857490ef42a05831"
+    },
+    {
+      "name": "p1font-048.bin",
+      "bytes": 124600,
+      "sha256": "0cf5898019d7d7a2535090b41cde8d8fa6d8c5431365558755139f4aadc4504c"
+    },
+    {
+      "name": "p1font-049.bin",
+      "bytes": 125496,
+      "sha256": "dd534331392d9385a987a512954151cecf782b250ca4acb93e693a74df880533"
+    },
+    {
+      "name": "p1font-050.bin",
+      "bytes": 124664,
+      "sha256": "06c35c11ad6baddbb5be0314c13f26320d7c469c6533907c395e69d4091deab8"
+    },
+    {
+      "name": "p1font-051.bin",
+      "bytes": 124568,
+      "sha256": "ae505ea8c4b1669de7cf5d2999348a80af85b695ec4aa7d125e8d243a7b34204"
+    },
+    {
+      "name": "p1font-052.bin",
+      "bytes": 125272,
+      "sha256": "8989e01e3760b5812cd3ae69dde3e452b002470d33bc3a81fccec905a571b9f0"
+    },
+    {
+      "name": "p1font-053.bin",
+      "bytes": 125496,
+      "sha256": "aab132628723ca1df20c491c240b0c6e96d8a9ca2a1ff42e7071ca50e9191aa4"
+    },
+    {
+      "name": "p1font-054.bin",
+      "bytes": 125784,
+      "sha256": "2e3aa954ea9349c9d3ea4a68f7414f300d8e7f199f8bf698012a1c604a55ae61"
+    },
+    {
+      "name": "p1font-055.bin",
+      "bytes": 125848,
+      "sha256": "28629183f24aeadbf0c5bbdf04758e7d5c5a1bc75fa0b8bdb49ab5547564081a"
+    },
+    {
+      "name": "p1font-056.bin",
+      "bytes": 126008,
+      "sha256": "cfb077e90b5bb8f0db6281f085d39f5d9aa4c7fd747c6efb110fc6e8cec63c93"
+    },
+    {
+      "name": "p1font-057.bin",
+      "bytes": 122040,
+      "sha256": "0591bf5ddac5f5ea733674b551f28333241d0197bdd364c6eaf0a2fb8ab97ae8"
+    },
+    {
+      "name": "p1font-058.bin",
+      "bytes": 123992,
+      "sha256": "9f51b278bdfc739b35d3d736db556daaf01301ffc2c554df63bd2127f270af1c"
+    },
+    {
+      "name": "p1font-059.bin",
+      "bytes": 125016,
+      "sha256": "500518f2cf78432dafbd196d235814feda407fdb317227a675c71f429dbdbd8d"
+    },
+    {
+      "name": "p1font-060.bin",
+      "bytes": 126679,
+      "sha256": "d23ac9efd9239258201365c6661ffbb1982fa507e9a9e5fc88d5c0fdc52222c9"
+    },
+    {
+      "name": "p1font-061.bin",
+      "bytes": 126776,
+      "sha256": "a3c2b7e0c7268570274ea3576fbc9b6b076c5fdaaa1f7f13d847ee538d467a8e"
+    },
+    {
+      "name": "p1font-062.bin",
+      "bytes": 126936,
+      "sha256": "1b13a98ca301bb740d73311edf6daddf3e49230b73d9f702f823cc8de166c37c"
+    },
+    {
+      "name": "p1font-063.bin",
+      "bytes": 127000,
+      "sha256": "3df3c0b1b45889fbe62190e2d2f938754424e282e7e047668a7793b9aa516806"
+    },
+    {
+      "name": "p1font-064.bin",
+      "bytes": 127000,
+      "sha256": "cfb3234133cb3da280854bd679c72572a8fceef03e9ebde2724811ec75f7f556"
+    },
+    {
+      "name": "p1font-065.bin",
+      "bytes": 127000,
+      "sha256": "3431fd825e698af666404bb4d22321935e67a81892d744cfe9258b9c45cb630e"
+    },
+    {
+      "name": "p1font-066.bin",
+      "bytes": 126968,
+      "sha256": "a47e01f78ceeab2f2ff58851a039806ee2c7590839a8734576248f1c8397acd9"
+    },
+    {
+      "name": "p1font-067.bin",
+      "bytes": 126936,
+      "sha256": "2b3011c3d49290d2c02f10cbbeb388d12e18508ae1880f69cb19e89d21f52074"
+    },
+    {
+      "name": "p1font-068.bin",
+      "bytes": 124280,
+      "sha256": "9d7637a82c55d210e591d6df8feab3cb95e39f945b8d4aa32f0741393257a3de"
+    },
+    {
+      "name": "p1font-069.bin",
+      "bytes": 123352,
+      "sha256": "72e028c77da051220b381f36622cd5a4fe36c76622212975ae5226f076b74939"
+    },
+    {
+      "name": "p1font-070.bin",
+      "bytes": 124632,
+      "sha256": "931987d8a7b317c099a51d60ead59f5919f7323c13f25d5922180065a0b5c53b"
+    },
+    {
+      "name": "p1font-071.bin",
+      "bytes": 124824,
+      "sha256": "9e3bc2b763e094b3463d2815a8b28ea6e8b1ba02eff65452e2838f4d53e82ad5"
+    },
+    {
+      "name": "p1font-072.bin",
+      "bytes": 125080,
+      "sha256": "8bdc0ffc3b160fbda514399012104be2f46b73d4e3ed9be4b09a1268897397ca"
+    },
+    {
+      "name": "p1font-073.bin",
+      "bytes": 125144,
+      "sha256": "bd69e7142ad5b2ee0c87a732edccab7cc67f5451c6d1ca781337118eeec2b613"
+    },
+    {
+      "name": "p1font-074.bin",
+      "bytes": 125656,
+      "sha256": "0c154b1703b82809ca3e89b0288683b62416fac2f7e1e69eb753df1e56598d8c"
+    },
+    {
+      "name": "p1font-075.bin",
+      "bytes": 125304,
+      "sha256": "81d8c152fd570c7ecafd24418097fb04130ea29bbbc84feb3b4de68cfe31d2a8"
+    },
+    {
+      "name": "p1font-076.bin",
+      "bytes": 125432,
+      "sha256": "44944a1364331d5c3b25cb1bb0be7e2559b2ca5e5a0505cd3bc02e6b0e22d9dd"
+    },
+    {
+      "name": "p1font-077.bin",
+      "bytes": 125624,
+      "sha256": "3e8e58996cfc9950355bc80b06f7d435ddacfb1c4401e48e79a18eb82444cbfb"
+    },
+    {
+      "name": "p1font-078.bin",
+      "bytes": 124696,
+      "sha256": "6251c09b9681bef69e2e6503556423ed0779c489a609d00dcd92bd9a62f05cad"
+    },
+    {
+      "name": "p1font-079.bin",
+      "bytes": 125624,
+      "sha256": "27d998d346e240fa2a0cc21f4ca01eb3571072c305e818966ef5eddfdc5d438e"
+    },
+    {
+      "name": "p1font-080.bin",
+      "bytes": 125848,
+      "sha256": "f52bb34fd591e2d2cc44a3c47aa2c88b4af3573ee98ced5d579fd8e0b487dd70"
+    },
+    {
+      "name": "p1font-081.bin",
+      "bytes": 126136,
+      "sha256": "adb7215ff8acdf6a1fa9acd27ebd1e8cc89f8f18c48f3de61ca4c7c883990e0e"
+    },
+    {
+      "name": "p1font-082.bin",
+      "bytes": 125624,
+      "sha256": "567232716c3e17a34b9700b3cc0c010b57d45a7d4654d07f9728675d23d3756b"
+    },
+    {
+      "name": "p1font-083.bin",
+      "bytes": 125848,
+      "sha256": "9ba6a4ec86daeec3b91f96dc38fd007cac60f5c128fb473ebcb4f9dacb6bb16a"
+    },
+    {
+      "name": "p1font-084.bin",
+      "bytes": 123448,
+      "sha256": "2bb15acf8d0e1dbf6bbbb8e516c0dcb96edfb1fc558f76e238c6ff3563ac0caf"
+    },
+    {
+      "name": "p1font-085.bin",
+      "bytes": 123704,
+      "sha256": "2624e51bc32bc84fa451d621e78de7b74d77aa1f9f9bf517caf43d65470b6df5"
+    },
+    {
+      "name": "p1font-086.bin",
+      "bytes": 123768,
+      "sha256": "dddc5658dcfcbc2098a8b435b04f0cdeee2712cec4f00ca6e44351fc82e98a01"
+    },
+    {
+      "name": "p1font-087.bin",
+      "bytes": 123896,
+      "sha256": "9d6d878cd443e469ec15e8972b85c8f31d6dcf01560df9843cc50565854c4d76"
+    },
+    {
+      "name": "p1font-088.bin",
+      "bytes": 125144,
+      "sha256": "c49911ae3c26113d3ebf59f58a07f8a0f21458e7acf85f47580d3fc1b884718c"
+    },
+    {
+      "name": "p1font-089.bin",
+      "bytes": 127736,
+      "sha256": "4536f05640952528086d278a986c17f1f8da9873c55e4631f0b9105de6759697"
+    },
+    {
+      "name": "p1font-090.bin",
+      "bytes": 124344,
+      "sha256": "b2769d6d29cdf3dcfd98aecaa3f89ca07979fa02824fb77a34c35343633fc1ac"
+    },
+    {
+      "name": "p1font-091.bin",
+      "bytes": 123032,
+      "sha256": "68ce15837c256c0d5916129e250de02a8c57214d6358721201b8e2d1c638ceb1"
+    },
+    {
+      "name": "p1font-092.bin",
+      "bytes": 124120,
+      "sha256": "1b433628df25b1108ff8cd28e1021033a78fdbbb5c4fe8428c7d2873d570bd7d"
+    },
+    {
+      "name": "p1font-093.bin",
+      "bytes": 122808,
+      "sha256": "87b07fc1ad647734bcd603bd7a39fcd0f33741aa0a7a0d2e712f2a682dab828e"
+    },
+    {
+      "name": "p1font-094.bin",
+      "bytes": 124408,
+      "sha256": "5cac08647ffe9bc031447f91dfa6f8488e1e76df6e741a7c7ebfa36242aea174"
+    },
+    {
+      "name": "p1font-095.bin",
+      "bytes": 125272,
+      "sha256": "2c583bda02fbcf41608ef298ee516b653cf3732dc7dab81495390be9719f7acf"
+    },
+    {
+      "name": "p1font-096.bin",
+      "bytes": 126773,
+      "sha256": "1295f369d6759c58d361e41bbac64ce8e33e54024118b35b40f5cd6527ebbf43"
+    },
+    {
+      "name": "p1font-097.bin",
+      "bytes": 126808,
+      "sha256": "23537ea96a1ed0dfc1b1e4a574e3508dac189b578d5c8f488d50e5d8398ba112"
+    },
+    {
+      "name": "p1font-098.bin",
+      "bytes": 126232,
+      "sha256": "fd1aef4a79d471ddcc23c6d9547b7dd36e6a9b291835edb23a5fc52d46e2db18"
+    },
+    {
+      "name": "p1font-099.bin",
+      "bytes": 126328,
+      "sha256": "1252450c9a93d02fe10d7957bc6ad84b61f36c7b94b3938ef6ec1b85d19af747"
+    },
+    {
+      "name": "p1font-100.bin",
+      "bytes": 126104,
+      "sha256": "dbf33cd2f568c31784b56205ff4adfb4ac796c4ab621d424cab4cd3d99f78350"
+    },
+    {
+      "name": "p1font-101.bin",
+      "bytes": 127064,
+      "sha256": "101ba9bd9c7c3f7e55f029a6f5254f889569e91d9636ccca677b0aba3f326ff4"
+    },
+    {
+      "name": "p1font-102.bin",
+      "bytes": 127224,
+      "sha256": "5e41c885c2a9fc0d9d347f8e06052d93e3028d2ede0199c637ca2653a931ac68"
+    },
+    {
+      "name": "p1font-103.bin",
+      "bytes": 125432,
+      "sha256": "851b105c593fdb36215bd16c9d52a266787ada1837ad88d2fa5bac0606d6440a"
+    },
+    {
+      "name": "p1font-104.bin",
+      "bytes": 125624,
+      "sha256": "30f0779c4194a9d63048b7b90ddb2cc01b5b499b6564b95f16df36096c216360"
+    },
+    {
+      "name": "p1font-105.bin",
+      "bytes": 125912,
+      "sha256": "78afe4634ebfabb277183389adf06487dfef38503dfe7768ac87832b4b42631a"
+    },
+    {
+      "name": "p1font-106.bin",
+      "bytes": 125016,
+      "sha256": "55b254a13a56c1feb8354b7667be44e64dcd43acf374e47619381eb5354e3f7d"
+    },
+    {
+      "name": "p1font-107.bin",
+      "bytes": 124504,
+      "sha256": "8b281bcd53053de20ee143b6875ed0eb089fdf7ed62fb4eb2a65c44809d4ffd3"
+    },
+    {
+      "name": "p1font-108.bin",
+      "bytes": 123160,
+      "sha256": "2eb2f632cd97273e39efe178f38c781d6864587e320b70c09455f870daa38ce7"
+    },
+    {
+      "name": "p1font-109.bin",
+      "bytes": 124152,
+      "sha256": "001727990d1b6636c3b7d41a0547c6aa13a5ac24f3c3e6f5348f08f0660511a6"
+    },
+    {
+      "name": "p1font-110.bin",
+      "bytes": 125528,
+      "sha256": "d970ea5c73822c67fa0c6211fbdc57f8674bb3a2c059db4f449e5f4729f2efd2"
+    },
+    {
+      "name": "p1font-111.bin",
+      "bytes": 125560,
+      "sha256": "41837eef261fb33bbcb603431f096045a5e313e6d49bbac95ec02b09e9c150ec"
+    },
+    {
+      "name": "p1font-112.bin",
+      "bytes": 125784,
+      "sha256": "37ad7f61e096485e8ef4604b00f1955d372baa4e55203751737cda85f0fd5db1"
+    },
+    {
+      "name": "p1font-113.bin",
+      "bytes": 126200,
+      "sha256": "04f18eb6b9ee2ce2a739db2480cba10579257cce598918e20ed1e49c17c1f4a0"
+    },
+    {
+      "name": "p1font-114.bin",
+      "bytes": 125080,
+      "sha256": "0b6aab11697053f506827831491fef269fabfd51d3041f2d045c84fba51b8749"
+    },
+    {
+      "name": "p1font-115.bin",
+      "bytes": 125080,
+      "sha256": "e8fc6c9adb5c861b152542bbc19c5c39fe13b27189f0230c1aeea1bebb58f3a8"
+    },
+    {
+      "name": "p1font-116.bin",
+      "bytes": 125336,
+      "sha256": "b3ac02f7dce1ee148dc1228f21bbf8243279a28afe4d2c686ac38ab64b5aa706"
+    },
+    {
+      "name": "p1font-117.bin",
+      "bytes": 125816,
+      "sha256": "67246ab02fdafba680384f9a597d2476fabf93daf01ec8fbc0530426a9cb4f86"
+    },
+    {
+      "name": "p1font-118.bin",
+      "bytes": 126904,
+      "sha256": "b2d7847b23a3b2eed4e0eead07ee2cbfb13992cf13b197b366735426eb73eda1"
+    },
+    {
+      "name": "p1font-119.bin",
+      "bytes": 127224,
+      "sha256": "bf3b32c2a2d6ba76685976f2a6cf38cf450edabb66e6b840a3d871842a515a97"
+    },
+    {
+      "name": "p1font-120.bin",
+      "bytes": 126552,
+      "sha256": "35285e86f3a7a8cce2cc9fbd9da90dbed412370056260784733d7dc50b2cb2b4"
+    },
+    {
+      "name": "p1font-121.bin",
+      "bytes": 125814,
+      "sha256": "8996611a22931684682158887b479f512aa94bdfa58ef31e414ccc0e9f961b15"
+    },
+    {
+      "name": "p1font-122.bin",
+      "bytes": 125432,
+      "sha256": "08c623ce8ea0bc57d765138bb6e991b3f9d462e2497d325f644e07169caacec3"
+    },
+    {
+      "name": "p1font-123.bin",
+      "bytes": 125688,
+      "sha256": "dfa25569c904d1858ed516b23843e9faa18da34577484e3b6293d84bc1968b43"
+    },
+    {
+      "name": "p1font-124.bin",
+      "bytes": 125624,
+      "sha256": "1a8a4c9135f0e3cc15486db50cd536df5ae44d719b563913d91af3bcb0407351"
+    },
+    {
+      "name": "p1font-125.bin",
+      "bytes": 126070,
+      "sha256": "0318deecaad0bdd89bbd68f846ab52b36653030903b3ac68f85a116ae98e9913"
+    },
+    {
+      "name": "p1font-126.bin",
+      "bytes": 126200,
+      "sha256": "ecd200dd437dd971d8f73b3a64dd3d3ed4e85db2852fe867cc27f833ca2fb4bc"
+    },
+    {
+      "name": "p1font-127.bin",
+      "bytes": 126360,
+      "sha256": "7b12b1d730e7e7748f4c982b033c0be457e77585afaaa8a5ac8b83b38a258967"
+    },
+    {
+      "name": "p1font-128.bin",
+      "bytes": 124216,
+      "sha256": "49eb97c4577a3f1cab0420ed5a74803f35099e3cf3b2728147962481579c7211"
+    },
+    {
+      "name": "p1font-129.bin",
+      "bytes": 125655,
+      "sha256": "549634ee32fb61784b8577360066672d9dbd181fb15c77acc50527888aed5cf4"
+    },
+    {
+      "name": "p1font-130.bin",
+      "bytes": 125848,
+      "sha256": "4acc7990e15fbbd1370d91a5de337d19fac6c4a567d6e9207baba1580f4db490"
+    },
+    {
+      "name": "p1font-131.bin",
+      "bytes": 126296,
+      "sha256": "9fc10044d681271fccbc24bb9f6e54a105e567157a76998904529c46dd748d7b"
+    },
+    {
+      "name": "p1font-132.bin",
+      "bytes": 124726,
+      "sha256": "b9ca1f48a2ce6948c2221aa261476f5fc69eb41f38aa9bb53374b60623894486"
+    },
+    {
+      "name": "p1font-133.bin",
+      "bytes": 124088,
+      "sha256": "6d448ba9954bda804284808114189f37e5b73832c3828d3cca2e392cee35e64f"
+    },
+    {
+      "name": "p1font-134.bin",
+      "bytes": 125272,
+      "sha256": "0fb83251ec41c07e9d971b8df3aeb40e86f0442c8cf7615504b7f523b74f3be8"
+    },
+    {
+      "name": "p1font-135.bin",
+      "bytes": 124792,
+      "sha256": "0a77407aee20c4164d0268d28c6f654f646ea2f6e5186cfd67691dc5080cc6e0"
+    },
+    {
+      "name": "p1font-136.bin",
+      "bytes": 124280,
+      "sha256": "8bc632006544e52ecc51627ef3397f56c1981d51da7d463cbdf1f4fa00e48963"
+    },
+    {
+      "name": "p1font-137.bin",
+      "bytes": 124023,
+      "sha256": "65466c1f7ba83c8c311aad258862e0f2fb84055c11256911b1fa1f744028fc6f"
+    },
+    {
+      "name": "p1font-138.bin",
+      "bytes": 125304,
+      "sha256": "d08846f28a6668f62fe9dcbcf06611b2fe5c52de92323e249b7f3f8257ca8d52"
+    },
+    {
+      "name": "p1font-139.bin",
+      "bytes": 125720,
+      "sha256": "699c2eac7b25454e2500b346cdef70df7bc2492ea4a4496c2bd75b93ef916903"
+    },
+    {
+      "name": "p1font-140.bin",
+      "bytes": 124280,
+      "sha256": "b21fd78c40cb6bc1cc9f075e01de1bbd6c095f17a2bc62597c4dafd854d70edb"
+    },
+    {
+      "name": "p1font-141.bin",
+      "bytes": 123128,
+      "sha256": "366cfe078b8604223d5a9e035bcb825388c08f31dd75ec0574a854b79ec7b83d"
+    },
+    {
+      "name": "p1font-142.bin",
+      "bytes": 123448,
+      "sha256": "3729aaf6b06b15ad277736aff21c3f21ee17e2dfdc6bbdc0b771187620146629"
+    },
+    {
+      "name": "p1font-143.bin",
+      "bytes": 123960,
+      "sha256": "4e9ea5635fe2a3cb5c5b9d823105a9add9f83b2fadf49b05a56f2024e6857399"
+    },
+    {
+      "name": "p1font-144.bin",
+      "bytes": 124216,
+      "sha256": "b5d075780b3a009b19ad7bc2823c53283774281c7e19e430bdd7e6dbe914f492"
+    },
+    {
+      "name": "p1font-145.bin",
+      "bytes": 126072,
+      "sha256": "748b2847539088e360707dced8d4d37fe780a9c1bd4996665a1dd50cadd42af6"
+    },
+    {
+      "name": "p1font-146.bin",
+      "bytes": 125880,
+      "sha256": "03ea6824b75f18b31a8753ba31203fe35a457d2149eea5458bf3fe6fa4b29eb3"
+    },
+    {
+      "name": "p1font-147.bin",
+      "bytes": 126584,
+      "sha256": "6b201ee3037dd79f93e539bfdfaa1565117713a5f531f424996ad700d1bffc73"
+    },
+    {
+      "name": "p1font-148.bin",
+      "bytes": 126487,
+      "sha256": "6e3d1fb0d04614e72eb5e60488e02ae85928da1985fbd5c3c641283c5e346eb7"
+    },
+    {
+      "name": "p1font-149.bin",
+      "bytes": 126776,
+      "sha256": "0d4cc41cf131cdaf3a57dc0d0aa7a14f7b151bedef5ce51868623741d2f444ef"
+    },
+    {
+      "name": "p1font-150.bin",
+      "bytes": 125080,
+      "sha256": "6a543bec8cf349b67270331cd8e097c0abe6533d54bb7b7c18fe632f47d32ba7"
+    },
+    {
+      "name": "p1font-151.bin",
+      "bytes": 125656,
+      "sha256": "617f5442af46224a63f61b11af9318dddf6064ba385962924d08989fc5cac879"
+    },
+    {
+      "name": "p1font-152.bin",
+      "bytes": 121816,
+      "sha256": "e3e584aa0e3e1f370559e5c1158fd5897acbff73e3a4f5c9f78baf144c2e57f4"
+    },
+    {
+      "name": "p1font-153.bin",
+      "bytes": 124920,
+      "sha256": "81ea1b3fa05cf357ebeaa2f31e29a2bde6fb48c4ed7ce7dbc77c6455e427b245"
+    },
+    {
+      "name": "p1font-154.bin",
+      "bytes": 125943,
+      "sha256": "95b5ce3970f77498d15baa055c8d2e4be37fbc9f9f854ad165e5fe8d310bad7e"
+    },
+    {
+      "name": "p1font-155.bin",
+      "bytes": 121816,
+      "sha256": "a9ff8bc5c49cf0197d8a4b2b282ed46fee3f9e56998a6b79231fef28c1e2fe8f"
+    },
+    {
+      "name": "p1font-156.bin",
+      "bytes": 125336,
+      "sha256": "0f048ee2f9fab73ada948befc77533b50ab5023e4d99df1e935b5a564a1b7718"
+    },
+    {
+      "name": "p1font-157.bin",
+      "bytes": 124376,
+      "sha256": "3a64779bf7e7726923e8bbbff05e09051f0f641ffa51a10382ccd4286942edb9"
+    },
+    {
+      "name": "p1font-158.bin",
+      "bytes": 124024,
+      "sha256": "c66f0fc2484332c65b71fe31e831c52e326905f0b6fd0b0c273ed12c2a89a890"
+    },
+    {
+      "name": "p1font-159.bin",
+      "bytes": 126871,
+      "sha256": "e1ca5e88d74a01bfaabdbc93bfa160a47eff5e592e7e3d26efb2e5a1ec6b8b4f"
+    },
+    {
+      "name": "p1font-160.bin",
+      "bytes": 124919,
+      "sha256": "3bee130b78ba69bf20b1b065df8a82b24aa9b141a79cf0f969f7dbfc21a3c6be"
+    },
+    {
+      "name": "p1font-161.bin",
+      "bytes": 124216,
+      "sha256": "6c2bca5b932384518a40073df3401bc199bca5bf568cf7c60026fd1fc3d49c43"
+    },
+    {
+      "name": "p1font-162.bin",
+      "bytes": 125688,
+      "sha256": "5bb1b145a7723743e6cdfbb779983a7adb3596b262de453f37f2916faf41270b"
+    },
+    {
+      "name": "p1font-163.bin",
+      "bytes": 125080,
+      "sha256": "56f58514ef9f3a3083c09cf08cdbeb7b8ca07a8ed93f8a4361267732c1ffa549"
+    },
+    {
+      "name": "p1font-164.bin",
+      "bytes": 125848,
+      "sha256": "ff467e9af6388653077eea3ac53cb481606649e61af5fd34baea664fe0235280"
+    },
+    {
+      "name": "p1font-165.bin",
+      "bytes": 126390,
+      "sha256": "901529309b1e1983593f7e6f75209682d896c76a5827d3071a5b86aa7335bf1c"
+    },
+    {
+      "name": "p1font-166.bin",
+      "bytes": 124632,
+      "sha256": "f7d4dfa1fed6311a070118e2b81f525305387fe367a4437cd3d1c869558d4830"
+    },
+    {
+      "name": "p1font-167.bin",
+      "bytes": 127032,
+      "sha256": "ba976a7df47170d9c7c895765af5d58a5301039765aa453e829a38146b565030"
+    },
+    {
+      "name": "p1font-168.bin",
+      "bytes": 127832,
+      "sha256": "2a9ea73113768f2bbd6fb7b8764189a31bcee295ef3559c20f06c4c9e0327a48"
+    },
+    {
+      "name": "p1font-169.bin",
+      "bytes": 127384,
+      "sha256": "031e1b787fe842eae3170e6654fd6ad5b8ef26b80fb978b28bd136aaa9110671"
+    },
+    {
+      "name": "p1font-170.bin",
+      "bytes": 126616,
+      "sha256": "3ad0aeb3f6e09d2314b0a20b3367ad0189e57bcc51acd56a862a9ef111019244"
+    },
+    {
+      "name": "p1font-171.bin",
+      "bytes": 124344,
+      "sha256": "43c47bf279489707b2936908d63d7822e2248e0d956b389d42f8e6022b343890"
+    },
+    {
+      "name": "p1font-172.bin",
+      "bytes": 123672,
+      "sha256": "d645f716b67f64e301d2276af5474a4e226822e6d0175916af6622018982d264"
+    },
+    {
+      "name": "p1font-173.bin",
+      "bytes": 97960,
+      "sha256": "ce3f7f9c84976853321c3bb258adab6039d0706e061edb6aedfcd52156c40aba"
+    },
+    {
+      "name": "p1font-174.bin",
+      "bytes": 62522,
+      "sha256": "1ffd5561e7e37f5cb281d83146fa80af21807fd7c863909b705c3d2e204ef45c"
+    },
+    {
+      "name": "p1font.idx",
+      "bytes": 358208,
+      "sha256": "e3ff5603b6954e711b5e150c95e92fb7ed3666bc2938edacc2873193e62829e5"
+    },
+    {
+      "name": "p1index.bin",
+      "bytes": 1161112,
+      "sha256": "bc124ed4761d596cd71de1481253ef0652ae180b4ef51e88298a97cf23707426"
+    },
+    {
+      "name": "p1maps.bin",
+      "bytes": 279852,
+      "sha256": "4ac7c0e2c588d9ae8eece770aff2d84c87ebb2093b81fff6e7b36fc1ed4d17e1"
+    }
+  ]
+}

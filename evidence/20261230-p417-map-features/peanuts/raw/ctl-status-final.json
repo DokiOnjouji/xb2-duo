@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "written": 1798618391904,
+  "seq": 90,
+  "app": {
+    "package": "dev.nxnative.android.xc2duoqa",
+    "version": "0.2.2.1",
+    "build_id": "peanuts-native-0.2.2.1-dev",
+    "commit": "unknown",
+    "keys": true,
+    "firmware": true,
+    "folders": {
+      "game": {
+        "path": "/storage/emulated/0/rom/switch",
+        "free": 30485995520
+      },
+      "update": null,
+      "dlc": null,
+      "build": null,
+      "game_folders": [
+        {
+          "path": "/storage/emulated/0/rom/switch",
+          "free": 30485995520
+        }
+      ],
+      "addon_folders": [],
+      "build_folders": [],
+      "app": {
+        "path": "/storage/emulated/0/Android/data/dev.nxnative.android.xc2duoqa/files",
+        "free": 30485995520
+      }
+    },
+    "gpu_driver": "system",
+    "unsigned_kits": {
+      "allowed": false,
+      "games": []
+    },
+    "gate": "dump_permission",
+    "users": [
+      {
+        "id": "78626c000000000153574e4154495645",
+        "name": "Player"
+      }
+    ]
+  },
+  "screen": {
+    "in_front": false,
+    "activity": null,
+    "page": "home",
+    "home": {
+      "filter": "all",
+      "find": "",
+      "view": "grid",
+      "chosen": null,
+      "show_hidden": false,
+      "scanning": false,
+      "layout": {
+        "window": [
+          1920,
+          1080
+        ],
+        "density": 2.3062500953674316,
+        "font_scale": 1.0,
+        "scroll": [
+          0,
+          0
+        ],
+        "box": [
+          46,
+          184,
+          1874,
+          809
+        ],
+        "tabs": [
+          37,
+          185,
+          1484,
+          292
+        ],
+        "covers": [
+          {
+            "id": "0100F3400332C000",
+            "rect": [
+              55,
+              326,
+              473,
+              743
+            ]
+          }
+        ],
+        "continue": [
+          1512,
+          184,
+          1874,
+          294
+        ],
+        "split": false,
+        "locked": false,
+        "docked": false,
+        "cols": 4
+      }
+    },
+    "sheet": null,
+    "builds": null,
+    "screens_off": false
+  },
+  "library": [
+    {
+      "title_id": "0100F3400332C000",
+      "name": "ゼノブレイド２",
+      "state": "ready",
+      "listed": true,
+      "game": "/storage/emulated/0/rom/switch/ゼノブレイド２/ゼノブレイド２.nup",
+      "pack": "/storage/emulated/0/Android/data/dev.nxnative.android.xc2duoqa/files/packs/0100F3400332C000",
+      "build_kit": "bundled",
+      "save": "/storage/emulated/0/Android/data/dev.nxnative.android.xc2duoqa/files/saves/0100F3400332C000",
+      "picked": false,
+      "has_companion": true,
+      "companion": {
+        "package": "XC2JP",
+        "version": "1.1.0-map-preview.17"
+      }
+    }
+  ],
+  "library_read": 1798618379611,
+  "job": {
+    "title_id": "0100F3400332C000",
+    "name": "Xenoblade Chronicles 2 (Japan)",
+    "state": "done",
+    "process_alive": false,
+    "step": "pack",
+    "counts": {
+      "identify": {
+        "state": "done",
+        "done": 1,
+        "total": 1
+      },
+      "rewrite": {
+        "state": "done",
+        "done": 1000,
+        "total": 1000
+      },
+      "split": {
+        "state": "done",
+        "done": 64,
+        "total": 64
+      },
+      "shaders": {
+        "state": "done",
+        "done": 12738,
+        "total": 12738
+      },
+      "pack": {
+        "state": "done",
+        "done": 1,
+        "total": 1
+      }
+    },
+    "percent": 100,
+    "eta_s": null,
+    "eta": null,
+    "text": "Ready to play.",
+    "try_anyway": false,
+    "updated": 1798260049128,
+    "job_file": "/storage/emulated/0/rom/switch/ゼノブレイド２/0100F3400332C000-work/ondevice/job.json",
+    "log": "/storage/emulated/0/rom/switch/ゼノブレイド２/0100F3400332C000-work/ondevice/logs/pack.log"
+  },
+  "build": null,
+  "queue": {
+    "items": [
+      {
+        "id": 2,
+        "title_id": "0100F3400332C000",
+        "name": "ゼノブレイド２",
+        "state": "ready",
+        "place": 1,
+        "tries": 1
+      }
+    ],
+    "total": 1,
+    "waiting_for": null
+  },
+  "game": {
+    "running": true,
+    "title_id": "0100F3400332C000",
+    "name": "Xenoblade Chronicles 2 (Japan)",
+    "pid": 8348,
+    "since": 1798618322759,
+    "log": "0100F3400332C000-20261230-161203.log",
+    "pack": "/storage/emulated/0/Android/data/dev.nxnative.android.xc2duoqa/files/packs/0100F3400332C000",
+    "mods_pack": false
+  },
+  "pc_requests": [],
+  "pc_ignored": false,
+  "last_result": {
+    "id": "p417-peanuts-play-after-restart",
+    "cmd": "play",
+    "ok": true,
+    "pending": false,
+    "error": null,
+    "message": "The game was started.",
+    "time": 1798618322463,
+    "data": {
+      "title_id": "0100F3400332C000",
+      "game": "/storage/emulated/0/rom/switch/ゼノブレイド２/ゼノブレイド２.nup",
+      "pack": "/storage/emulated/0/Android/data/dev.nxnative.android.xc2duoqa/files/packs/0100F3400332C000",
+      "mods_pack": false
+    }
+  },
+  "results": [
+    {
+      "id": "p417-peanuts-play-after-restart",
+      "cmd": "play",
+      "ok": true,
+      "pending": false,
+      "error": null,
+      "message": "The game was started.",
+      "time": 1798618322463,
+      "data": {
+        "title_id": "0100F3400332C000",
+        "game": "/storage/emulated/0/rom/switch/ゼノブレイド２/ゼノブレイド２.nup",
+        "pack": "/storage/emulated/0/Android/data/dev.nxnative.android.xc2duoqa/files/packs/0100F3400332C000",
+        "mods_pack": false
+      }
+    },
+    {
+      "id": "p417-peanuts-stop-for-restart",
+      "cmd": "game",
+      "ok": true,
+      "pending": false,
+      "error": null,
+      "message": "The game was stopped as its panel's Stop does: marked as stopped by the player, its play time written, then its screen and process ended. Unsaved progress is lost.",
+      "time": 1798618317606,
+      "data": {
+        "pid": 7825,
+        "answered": true
+      }
+    },
+    {
+      "id": "p417-final2-peanuts-play",
+      "cmd": "play",
+      "ok": true,
+      "pending": false,
+      "error": null,
+      "message": "The game was started.",
+      "time": 1798618146884,
+      "data": {
+        "title_id": "0100F3400332C000",
+        "game": "/storage/emulated/0/rom/switch/ゼノブレイド２/ゼノブレイド２.nup",
+        "pack": "/storage/emulated/0/Android/data/dev.nxnative.android.xc2duoqa/files/packs/0100F3400332C000",
+        "mods_pack": false
+      }
+    },
+    {
+      "id": "p417-final2-peanuts-install-retry",
+      "cmd": "companion",
+      "ok": true,
+      "pending": false,
+      "error": null,
+      "message": "Installed XC2-Duo P4 Map Preview Companion, version 1.1.0-map-preview.17, for ゼノブレイド２. It shows on the second screen the next time the game starts.",
+      "time": 1798618140890,
+      "data": {
+        "title_id": "0100F3400332C000",
+        "name": "XC2-Duo P4 Map Preview Companion",
+        "package": "XC2JP",
+        "version": "1.1.0-map-preview.17",
+        "was": null,
+        "changed": true,
+        "in_library": true,
+        "built": true
+      }
+    },
+    {
+      "id": "p417-final2-peanuts-remove",
+      "cmd": "companion",
+      "ok": true,
+      "pending": false,
+      "error": null,
+      "message": "Removed XC2JP 1.1.0-map-preview.17. The game and its saves stay.",
+      "time": 1798618140151,
+      "data": {
+        "package": "XC2JP",
+        "removed": "1.1.0-map-preview.17"
+      }
+    },
+    {
+      "id": "p417-final2-peanuts-install",
+      "cmd": "companion",
+      "ok": true,
+      "pending": false,
+      "error": null,
+      "message": "XC2-Duo P4 Map Preview Companion version 1.1.0-map-preview.17 is installed already for ゼノブレイド２. Nothing changed.",
+      "time": 1798618137655,
+      "data": {
+        "title_id": "0100F3400332C000",
+        "name": "XC2-Duo P4 Map Preview Companion",
+        "package": "XC2JP",
+        "version": "1.1.0-map-preview.17",
+        "was": "1.1.0-map-preview.17",
+        "changed": false,
+        "in_library": true,
+        "built": true
+      }
+    },
+    {
+      "id": "p417-final2-peanuts-stop-before-install",
+      "cmd": "game",
+      "ok": false,
+      "pending": false,
+      "error": "not_running",
+      "message": "No game runs.",
+      "time": 1798618134929
+    }
+  ]
+}

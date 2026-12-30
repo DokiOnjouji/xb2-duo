@@ -1,0 +1,8 @@
+{
+  "model": "Retroid Pocket Duo Lite Plus",
+  "release": "16",
+  "activity": "    topResumedActivity=ActivityRecord{139270184 u0 dev.nxnative.android.xc2duoqa/dev.nxnative.android.MainActivity t502}\r\n      topResumedActivity=ActivityRecord{21763404 u0 com.android.launcher3/.secondarydisplay.SecondaryDisplayLauncher t479}\r\n",
+  "installed": "{\r\n  \"version\": \"1.1.0-map-preview.17\",\r\n  \"tag\": \"file\",\r\n  \"url\": \"file:0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip\",\r\n  \"verified\": false\r\n}",
+  "active_module": "784380cc8a14a65e2cf0805ebe48062ed1e603e4571e5e5e184d3ff4e178cd40  /sdcard/Android/data/dev.nxnative.android.xc2duoqa/files/packs/peanuts/XC2JP/dualscreen/modules/android-arm64-v8a/0100F3400332C000.so\r\n",
+  "persist": ""
+}

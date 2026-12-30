@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "product": "xc2-duo-p4-map-preview",
+  "version": "1.1.0-map-preview.17",
+  "functional_baseline": "1.0.0",
+  "min_runtime": 25,
+  "module_abi": 1,
+  "library_platform": "android-arm64-v8a",
+  "canvas": {"w": 1240, "h": 1080},
+  "targets": [
+    {
+      "slug": "XC2JP",
+      "region": "JP",
+      "region_cn": "日版",
+      "title_id": "0100F3400332C000",
+      "build_prefix": "A1B349C65F6EC42D",
+      "game": "Xenoblade Chronicles 2 (JP) 3.0.1 v1048576",
+      "package_name": "XC2-Duo P4 Map Preview Companion",
+      "manifest_name": "XC2-Duo P4 Map Preview",
+      "module_name": "XC2-Duo P4 Map Preview Companion (ABI 1)",
+      "candidate": "0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip"
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+ "format": 1,
+ "name": "@@MANIFEST_NAME@@",
+ "title_id": "@@TITLE_ID@@",
+ "min_runtime": 25,
+ "requires_module": true,
+ "canvas_w": 1440,
+ "canvas_h": 1080,
+ "canvas_alt": {"w": 1240, "h": 1080, "when": "narrow"},
+ "background": "#FF0B1220",
+ "nav": false,
+ "module_tick_hidden": false,
+ "module_outputs": [
+  "xc2.ready",
+  "xc2.rev",
+  "xc2.screen",
+  "xc2.tab",
+  "xc2.map.on",
+  "xc2.map.rst",
+  "xc2.map.hz",
+  "xc2.map.hcx",
+  "xc2.map.hcy",
+  "xc2.map.pid",
+  "xc2.map.enemy_mask",
+  "xc2.map.collect_mask",
+  "xc2.map.dd_group",
+  "xc2.map.popup_pid",
+  "xc2.map.popup_kind",
+  "xc2.map.popup_closed",
+  "xc2.map.popup_cx",
+  "xc2.map.popup_cy",
+  "xc2.map.popup_off",
+  "xc2.map.popup_xoff",
+  "xc2.map.popup_count",
+  "xc2.map.popup_lines",
+  "xc2.map.off",
+  "xc2.map.count",
+  "xc2.book.off",
+  "xc2.book.total",
+  "xc2.detail.id",
+  "xc2.detail.tab",
+  "xc2.detail.tabs",
+  "xc2.detail.pages",
+  "xc2.detail.pages_total",
+  "xc2.detail.tabname",
+  "xc2.detail.blade.sections",
+  "xc2.detail.blade.section",
+  "xc2.detail.blade.section_name",
+  "xc2.detail.raw",
+  "xc2.detail.reveal",
+  "xc2.ui.src",
+  "xc2.map.src",
+  "xc2.map.hint.src",
+  "xc2.basemap.count",
+  "xc2.map.basemap",
+  "xc2.basemap.cur",
+  "xc2.follow.ready",
+  "xc2.follow.reason",
+  "xc2.follow.reason_name",
+  "xc2.follow.sources",
+  "xc2.follow.location",
+  "xc2.follow.pending",
+  "xc2.follow.pause",
+  "xc2.follow.direct",
+  "xc2.follow.visual",
+  "xc2.follow.direct_code",
+  "xc2.follow.visual_code",
+  "xc2.p23.enabled",
+  "xc2.p23.paused",
+  "xc2.p23.raw_map_ok",
+  "xc2.p23.raw_map",
+  "xc2.p23.raw_pos_ok",
+  "xc2.p23.raw_flags",
+  "xc2.p23.cache_agree",
+  "xc2.p23.load.valid",
+  "xc2.p23.load.mapjump",
+  "xc2.p23.load.end",
+  "xc2.p23.load.withsave",
+  "xc2.p23.load.jump_id",
+  "xc2.p23.classify",
+  "xc2.p23.candidate",
+  "xc2.p23.reason",
+  "xc2.p23.classify_name",
+  "xc2.p23.reason_name",
+  "xc2.p23.raw.x",
+  "xc2.p23.raw.y",
+  "xc2.p23.raw.z",
+  "xc2.p23.marker.valid",
+  "xc2.p23.marker.map",
+  "xc2.p23.marker.ui_map",
+  "xc2.p23.marker.pct_x",
+  "xc2.p23.marker.pct_y",
+  "xc2.p23.map.f03",
+  "xc2.p23.map.f01",
+  "xc2.p23.map.f05",
+  "xc2.p23.map.f06",
+  "xc2.p23.map.c03",
+  "xc2.p23.map.f07",
+  "xc2.p23.map.f08",
+  "xc2.p23.map.g02",
+  "xc2.p23.map.g05",
+  "xc2.p23.ui.keys",
+  "xc2.p23.map.keys",
+  "xc2.p23.hint.keys",
+  "xc2.p23.display.commits",
+  "xc2.state",
+  "xc2.state.query",
+  "xc2.state.input",
+  "xc2.p4.window.count",
+  "xc2.p4.images.declared",
+  "xc2.p4.window",
+  "xc2.p4.window_id",
+  "xc2.p4.raw_map",
+  "xc2.p4.floor.index",
+  "xc2.p4.floor.count",
+  "xc2.p4.ui_map_index",
+  "xc2.p4.image.ok",
+  "xc2.p4.image.state",
+  "xc2.p4.marker.visible",
+  "xc2.p4.project.ok",
+  "xc2.p4.project.state",
+  "xc2.p4.project.source_x",
+  "xc2.p4.project.source_y",
+  "xc2.p4.project.image_x",
+  "xc2.p4.project.image_y",
+  "xc2.p4.project.percent_x",
+  "xc2.p4.project.percent_y",
+  "xc2.p4.local.count",
+  "xc2.p4.local.images",
+   "xc2.p4.local.state",
+   "xc2.p4.local.detail.state",
+   "xc2.p4.local.detail.image",
+  "xc2.p4.docs.state",
+  "xc2.p4.docs.count",
+  "xc2.p4.docs.buckets",
+  "xc2.p4.pointdetails.state",
+  "xc2.p4.pointdetails.count",
+  "xc2.p4.switch.waiting",
+   "xc2.p4.switch.frames",
+   "xc2.p4.switch.target",
+   "xc2.p4.switch.target_id",
+   "xc2.p4.switch.clears",
+   "xc2.p4.switch.confirms",
+   "xc2.p4.switch.reason",
+   "xc2.p4.switch.state",
+   "xc2.ui.width"
+ ],
+ "derived": [
+  {
+   "name": "ui.ok",
+   "all_nonzero": [
+    "module_ready",
+    "xc2.ready"
+   ]
+  },
+  {
+   "name": "g.map",
+   "all_nonzero": [
+    "ui.ok",
+    "xc2.map.on"
+   ]
+  },
+  {
+   "name": "g.map_plain",
+   "all_nonzero": [
+    "ui.ok",
+    "xc2.map.on",
+    "xc2.map.popup_closed"
+   ]
+  },
+  {
+   "name": "g.map_table",
+   "all_nonzero": [
+    "ui.ok",
+    "xc2.map.on",
+    "xc2.map.popup_kind"
+   ]
+  }
+ ],
+ "actions": {
+  "tap": {
+   "kind": "module",
+   "action": "tap",
+   "argument": "$payload"
+  },
+  "maptap": {
+   "kind": "module",
+   "action": "maptap",
+   "argument": "$payload"
+  },
+  "swipe_l": {
+   "kind": "module",
+   "action": "swipe_l"
+  },
+  "swipe_r": {
+   "kind": "module",
+   "action": "swipe_r"
+  },
+  "swipe_u": {
+   "kind": "module",
+   "action": "swipe_u"
+  },
+  "swipe_d": {
+   "kind": "module",
+   "action": "swipe_d"
+  }
+ },
+ "page_binds": [
+  {
+   "point": "module_error",
+   "equals": 1,
+   "when_equal": {
+    "page": "error",
+    "transition": "none"
+   },
+   "when_not_equal": {
+    "page": "main",
+    "transition": "none"
+   }
+  }
+ ],
+ "pages": [
+  {
+   "id": "main",
+   "title": "@@MANIFEST_NAME@@",
+   "widgets": [
+    {
+     "type": "image",
+     "id": "p1_ui",
+      "rect": [
+       0,
+       0,
+       1440,
+       1080
+      ],
+      "rect_alt": [0, 0, 1240, 1080],
+     "src_bind": "xc2.ui.src",
+     "need_bind": "ui.ok",
+     "src_hold": false
+    },
+    {
+     "type": "rect",
+     "id": "p1_tap",
+      "rect": [
+       0,
+       0,
+       1440,
+       1080
+      ],
+      "rect_alt": [0, 0, 1240, 1080],
+     "bg": "#00000000",
+     "on_tap": "tap",
+     "payload": "$tap",
+     "on_swipe_left": "swipe_l",
+     "on_swipe_right": "swipe_r",
+     "on_swipe_up": "swipe_u",
+     "on_swipe_down": "swipe_d",
+     "swipe_px": 70,
+     "need_bind": "ui.ok"
+    },
+    {
+     "type": "image",
+     "id": "mapview",
+      "rect": [8, 200, 1424, 700],
+      "rect_alt": [8, 200, 1224, 700],
+     "src_bind": "xc2.map.src",
+     "need_bind": "g.map_plain",
+     "src_hold": false,
+     "pan_zoom": true,
+     "min_zoom": 1,
+     "max_zoom": 4,
+     "view_zoom_bind": "xc2.map.hz",
+     "view_cx_bind": "xc2.map.hcx",
+     "view_cy_bind": "xc2.map.hcy",
+     "view_reset_bind": "xc2.map.rst",
+     "on_tap": "maptap",
+     "payload": "$tap"
+    },
+    {
+     "type": "image",
+     "id": "mapview_table",
+     "rect": [8, 200, 1424, 700],
+     "rect_alt": [8, 200, 1224, 700],
+     "src_bind": "xc2.map.src",
+     "need_bind": "g.map_table",
+     "src_hold": false,
+     "on_tap": "maptap",
+     "payload": "$tap",
+     "on_swipe_left": "swipe_l",
+     "on_swipe_right": "swipe_r",
+     "on_swipe_up": "swipe_u",
+     "on_swipe_down": "swipe_d",
+     "swipe_px": 70
+    },
+    {
+     "type": "image",
+     "id": "map_hint",
+      "rect": [8, 200, 1424, 700],
+      "rect_alt": [8, 200, 1224, 700],
+     "src_bind": "xc2.map.hint.src",
+     "need_bind": "g.map",
+     "src_hold": false
+    }
+   ]
+  },
+  {
+   "id": "error",
+   "title": "XC2-Duo P3 @@VERSION@@ module error",
+   "widgets": [
+    {
+     "type": "rect",
+     "rect": [
+      0,
+      0,
+      1240,
+      1080
+     ],
+     "bg": "#FF1A0E0E"
+    },
+    {
+     "type": "label",
+     "rect": [
+      60,
+      140,
+      1120,
+      60
+     ],
+     "text": "XC2-Duo P4 Map Preview @@VERSION@@ - native module not loaded",
+     "text_scale": 2,
+     "color": "#FFFFD0D0"
+    },
+    {
+     "type": "label",
+     "rect": [
+      60,
+      240,
+      1120,
+      60
+     ],
+     "text": "Check region build, module sha256 and runtime (>=25).",
+     "text_scale": 2,
+     "color": "#FFFFE6E6"
+    },
+    {
+     "type": "label",
+     "rect": [
+      60,
+      320,
+      1120,
+      80
+     ],
+     "bind_text": "module_error_message",
+     "text_scale": 2,
+     "color": "#FFFFC0C0"
+    },
+    {
+     "type": "label",
+     "rect": [
+      60,
+      440,
+      1120,
+      60
+     ],
+     "text": "Reinstall the matching XC2JP @@VERSION@@ formal release package.",
+     "text_scale": 2,
+     "color": "#FFFFE6E6"
+    }
+   ]
+  }
+ ],
+ "_note": "XC2-Duo P4 JP map preview candidate @@VERSION@@ derived from the unchanged 1.0.0 offline data/UI baseline. JP 3.0.1 title 0100F3400332C000 / build A1B349C65F6EC42D only. Adds a package-local ninety-window map-enhancement catalog covering all 80 P1 base maps and all 10 DLC3/Torna maps, with real package-local RGBA rasters. The map widget fills the available width: 1424x700 on the 1440 logical canvas (1280x960 physical) and 1224x700 on the 1240 fallback; controls are dynamically laid out with no fixed right blank. This is a local candidate; public redistribution terms are not asserted."
+}

@@ -1,0 +1,18 @@
+{
+  "rc": 0,
+  "stdout": "Starting: Intent { cmp=dev.nxnative.android.xc2duoqa/dev.peanuts.ctl.Command (has extras) }\r\n",
+  "stderr": "",
+  "result": {
+    "id": "p417-peanuts-stop-for-restart",
+    "cmd": "game",
+    "ok": true,
+    "pending": false,
+    "error": null,
+    "message": "The game was stopped as its panel's Stop does: marked as stopped by the player, its play time written, then its screen and process ended. Unsaved progress is lost.",
+    "time": 1798618317606,
+    "data": {
+      "pid": 7825,
+      "answered": true
+    }
+  }
+}

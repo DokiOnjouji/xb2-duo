@@ -1,0 +1,14 @@
+{
+  "rc": 0,
+  "stdout": "Starting: Intent { cmp=dev.nxnative.android.xc2duoqa/dev.peanuts.ctl.Command (has extras) }\r\n",
+  "stderr": "",
+  "result": {
+    "id": "p417-final-peanuts-install",
+    "cmd": "companion",
+    "ok": null,
+    "pending": true,
+    "error": null,
+    "message": null,
+    "time": 1798618032729
+  }
+}

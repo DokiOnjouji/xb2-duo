@@ -1,0 +1,33 @@
+PASS frozen data: 802 chest entries / 801 chest points / 83 maps :: {'entries': 802, 'points': 801}
+PASS the only same-point double chest remains ma10a_f02:1:5532 :: ['ma10a_f02:1:5532']
+PASS permanent chest registry: 802 identities, unique slots 0..801
+PASS P4.17 ZIP identity, CRC and 399-member set :: {'bytes': 40055754, 'sha256': 'a8498dd631a8dc45833b058ecbaab8b493f3cf608331af3a70e8c73f5996caff'}
+PASS package.json version .17 / ABI 1 / min_runtime 25
+PASS embedded module SHA-256 matches package.json
+PASS packaged chest-marks.bin equals deterministic registry table :: df24cec80dfda3213bba887d68effb43a2169a55963ba61742a0ec6e9d4f94da
+PASS manifest: 67 persisted chest flags, matching flag actions and 16 ms enforce
+PASS manifest documents cluster/zoom and chest handshake outputs
+PASS stable host manifest name and min_runtime remain unchanged
+PASS only module/version identity members differ from .16; 393 data/resource members byte-identical :: {'changed': ['dualscreen/A1B349C65F6EC42D.json', 'dualscreen/README.txt', 'dualscreen/manifest.json', 'dualscreen/map-enhancement/manifest.json', 'dualscreen/modules/android-arm64-v8a/0100F3400332C000.so', 'package.json'], 'identical': 393, 'unexpected': []}
+PASS 90 rasters, local docs/index/assets, point-details, chest table and 262 inherited files unchanged
+PASS chest header is exactly 掉落物 / 数量 / 场景技能等级要求 / 出现条件 / 标记打开
+PASS P4.15 collect table keeps the confirmed nine-column grid
+PASS old shared bottom manual footer / prev-next selector / nine-column chest headers are removed
+PASS chest metrics no longer reserve repeated requirement lines or a footer
+PASS each audited drop is exactly one five-column table row (max data 6 <= capacity 8)
+PASS five-column spans 31/15/24/15/15% and per-chest hit rectangles are shared with tap handling
+PASS skill/condition/mark cells are merged across all rows and each drawn once per chest
+PASS mark-open button toggles its own chest slot both ways (mark and cancel) without closing
+PASS fixed manual/local-only wording and saved/saving status remain explicit
+PASS all 1726 filter-3 cells fit the five-column + nine-column layout inside 688px :: {'filter3_cells': 1726, 'max_fitted_height': 672, 'max_compact_height': 542, 'compact_overflow': [], 'pass': True}
+PASS two-mode zoom has explicit 1.80 split-in and 1.70 aggregate-out hysteresis
+PASS no 32/64 adaptive grid or map zoom bar; aggregate stays P4.15 16x16, split has no grid
+PASS Sample recomputes only on threshold crossing and clears stale overlays on real zoom changes
+PASS map/floor switch resets to aggregate 16x16 and clears old popup state
+PASS split hit uses offline markers and 48px nearest hit; point popup uses only its own pid
+PASS renderer and popup isolate independent points and cluster popups from the same layout API
+PASS independent markers use offline X/Y, stable pid order and deterministic 58px collision offsets
+PASS map/floor/filter/zoom transitions clear popup kind, pid, cell, grid, offset and chest index
+PASS new map-feature sources have no guest memory/save, host-sim or WSL dependency
+PASS manifest builder and package verifier are wired to .17 diagnostics and candidate
+SUMMARY 32/32 passed

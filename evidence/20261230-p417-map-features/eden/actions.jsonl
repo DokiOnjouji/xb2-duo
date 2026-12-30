@@ -1,0 +1,49 @@
+{"kind": "tap", "label": "open-chest-205", "x": 640, "y": 426, "rc": 0, "at": "2026-12-30 16:26:32"}
+{"kind": "shot", "name": "eden-01-chest-popup.png", "bytes": 239367, "sha256": "40d565d3c79eb2f9ee49a80eb65a41d3df7cb01e429a1e10814d339d09f651bb", "at": "2026-12-30 16:26:33"}
+{"kind": "tap", "label": "mark-205", "x": 1150, "y": 523, "rc": 0, "at": "2026-12-30 16:26:33"}
+{"kind": "shot", "name": "eden-02-chest-marked-popup.png", "bytes": 239668, "sha256": "b22e1a74096efbbf967456b78b30a6083b6e572363758c7d6e6d0f38cdf3e609", "at": "2026-12-30 16:26:35"}
+{"kind": "tap", "label": "close-popup", "x": 1196, "y": 385, "rc": 0, "at": "2026-12-30 16:26:36"}
+{"kind": "shot", "name": "eden-03-map-marked.png", "bytes": 239787, "sha256": "bcff59a465640fa9c0d6a9a5878b524f6b34323dd095de18965d48551de90c82", "at": "2026-12-30 16:26:37"}
+{"kind": "tap", "label": "reopen-205", "x": 636, "y": 428, "rc": 0, "at": "2026-12-30 16:26:37"}
+{"kind": "shot", "name": "eden-04-reopen-opened.png", "bytes": 239668, "sha256": "b22e1a74096efbbf967456b78b30a6083b6e572363758c7d6e6d0f38cdf3e609", "at": "2026-12-30 16:26:38"}
+{"kind": "tap", "label": "unmark-205", "x": 1149, "y": 533, "rc": 0, "at": "2026-12-30 16:26:39"}
+{"kind": "shot", "name": "eden-05-cancelled-popup.png", "bytes": 239367, "sha256": "40d565d3c79eb2f9ee49a80eb65a41d3df7cb01e429a1e10814d339d09f651bb", "at": "2026-12-30 16:26:40"}
+{"kind": "tap", "label": "close-after-cancel", "x": 1196, "y": 385, "rc": 0, "at": "2026-12-30 16:26:40"}
+{"kind": "shot", "name": "eden-06-map-unmarked.png", "bytes": 238805, "sha256": "838e97d49e7923a90a8a9243db94bd2163e85b5e3b60b40385d3914263ae240a", "at": "2026-12-30 16:26:41"}
+{"kind": "tap", "label": "reopen-for-remark", "x": 636, "y": 428, "rc": 0, "at": "2026-12-30 16:26:42"}
+{"kind": "tap", "label": "mark-205-again", "x": 1149, "y": 533, "rc": 0, "at": "2026-12-30 16:26:43"}
+{"kind": "shot", "name": "eden-07-remark-popup.png", "bytes": 239668, "sha256": "b22e1a74096efbbf967456b78b30a6083b6e572363758c7d6e6d0f38cdf3e609", "at": "2026-12-30 16:26:45"}
+{"kind": "tap", "label": "close-after-remark", "x": 1196, "y": 385, "rc": 0, "at": "2026-12-30 16:26:45"}
+{"kind": "shot", "name": "eden-08-map-marked-before-restart.png", "bytes": 239787, "sha256": "bcff59a465640fa9c0d6a9a5878b524f6b34323dd095de18965d48551de90c82", "at": "2026-12-30 16:26:46"}
+{"kind": "tap", "label": "open-independent-213", "x": 411, "y": 345, "rc": 0, "at": "2026-12-30 16:28:40"}
+{"kind": "shot", "name": "eden-14-independent-popup.png", "bytes": 237354, "sha256": "142242b8ed286abd6821e7ffc8ae5acf553481926ba0b154c0bbb2cfd9253ad0", "at": "2026-12-30 16:28:41"}
+{"kind": "tap", "label": "mark-independent-213", "x": 1148, "y": 534, "rc": 0, "at": "2026-12-30 16:28:41"}
+{"kind": "shot", "name": "eden-15-independent-213-marked-popup.png", "bytes": 237651, "sha256": "90045688c472de2a8d2d8b5fb1971f8ea22264ed7332fd9ffe58a8b9229def2a", "at": "2026-12-30 16:28:43"}
+{"kind": "tap", "label": "close-independent-popup", "x": 1196, "y": 385, "rc": 0, "at": "2026-12-30 16:28:44"}
+{"kind": "shot", "name": "eden-16-split-two-open.png", "bytes": 222099, "sha256": "aecf7f4650ab8efcc1670142f193614242bf272ac91aeb24b4403f734207fbfd", "at": "2026-12-30 16:28:45"}
+{"kind": "shell", "command": "sh /data/local/tmp/p417_pinch_in.sh", "rc": 0, "at": "2026-12-30 16:29:09"}
+{"kind": "shot", "name": "eden-17-reaggregated.png", "bytes": 239787, "sha256": "bcff59a465640fa9c0d6a9a5878b524f6b34323dd095de18965d48551de90c82", "at": "2026-12-30 16:29:12"}
+{"kind": "shell", "command": "input -d 2 tap 550 438", "rc": 0, "at": "2026-12-30 16:29:12"}
+{"kind": "tap", "label": "open-cluster-partial", "x": 550, "y": 438, "at": "2026-12-30 16:29:12"}
+{"kind": "shot", "name": "eden-18-cluster-popup-partial.png", "bytes": 257087, "sha256": "dc8b45b10825f415faea21e68834f401f08bc9d48a8d5769e0cbacbeefbf9dfb", "at": "2026-12-30 16:29:13"}
+{"kind": "shell", "command": "input -d 2 tap 1196 325", "rc": 0, "at": "2026-12-30 16:29:14"}
+{"kind": "tap", "label": "close-cluster", "x": 1196, "y": 325, "at": "2026-12-30 16:29:14"}
+{"kind": "shell", "command": "sh /data/local/tmp/p417_pinch_out.sh", "rc": 0, "at": "2026-12-30 16:29:18"}
+{"kind": "shot", "name": "eden-19-resplit.png", "bytes": 222099, "sha256": "aecf7f4650ab8efcc1670142f193614242bf272ac91aeb24b4403f734207fbfd", "at": "2026-12-30 16:29:20"}
+{"kind": "shell", "command": "input -d 2 tap 326 433", "rc": 0, "at": "2026-12-30 16:29:20"}
+{"kind": "tap", "label": "open-independent-before-filter", "x": 326, "y": 433, "at": "2026-12-30 16:29:20"}
+{"kind": "shot", "name": "eden-20-popup-before-filter.png", "bytes": 222099, "sha256": "aecf7f4650ab8efcc1670142f193614242bf272ac91aeb24b4403f734207fbfd", "at": "2026-12-30 16:29:22"}
+{"kind": "shell", "command": "input -d 2 tap 400 137", "rc": 0, "at": "2026-12-30 16:29:22"}
+{"kind": "tap", "label": "switch-filter-all", "x": 400, "y": 137, "at": "2026-12-30 16:29:22"}
+{"kind": "shot", "name": "eden-21-filter-cleared-popup.png", "bytes": 344205, "sha256": "190c7fdb55222b6be3314087e1380b784d24f8074e7ebddc5dc0727bd26d0f8c", "at": "2026-12-30 16:29:23"}
+{"kind": "shell", "command": "input -d 2 tap 979 137", "rc": 0, "at": "2026-12-30 16:29:24"}
+{"kind": "tap", "label": "switch-back-collect", "x": 979, "y": 137, "at": "2026-12-30 16:29:24"}
+{"kind": "shell", "command": "input -d 2 tap 979 137", "rc": 0, "at": "2026-12-30 16:29:25"}
+{"kind": "tap", "label": "close-filter-menu", "x": 979, "y": 137, "at": "2026-12-30 16:29:25"}
+{"kind": "shot", "name": "eden-22-filter-back.png", "bytes": 222099, "sha256": "aecf7f4650ab8efcc1670142f193614242bf272ac91aeb24b4403f734207fbfd", "at": "2026-12-30 16:29:26"}
+{"kind": "tap", "label": "open-popup-before-map-picker", "x": 326, "y": 433, "at": "2026-12-30 16:31:01"}
+{"kind": "shot", "name": "eden-23-popup-before-map-picker.png", "bytes": 222099, "sha256": "aecf7f4650ab8efcc1670142f193614242bf272ac91aeb24b4403f734207fbfd", "at": "2026-12-30 16:31:02"}
+{"kind": "tap", "label": "open-map-picker-from-popup", "x": 790, "y": 880, "at": "2026-12-30 16:31:03"}
+{"kind": "shot", "name": "eden-24-map-picker-clears-popup.png", "bytes": 296288, "sha256": "5a8d39f603ef328a61712f844bcddbe1ef41e86e146646fd7d9d97c7db36010a", "at": "2026-12-30 16:31:04"}
+{"kind": "tap", "label": "back-from-map-picker", "x": 63, "y": 130, "at": "2026-12-30 16:31:04"}
+{"kind": "shot", "name": "eden-25-return-map.png", "bytes": 222099, "sha256": "aecf7f4650ab8efcc1670142f193614242bf272ac91aeb24b4403f734207fbfd", "at": "2026-12-30 16:31:06"}

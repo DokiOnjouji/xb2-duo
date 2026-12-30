@@ -1,0 +1,9 @@
+a8498dd631a8dc45833b058ecbaab8b493f3cf608331af3a70e8c73f5996caff  out/0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip
+20972f92ee8e7acba2d26a3ea6aaa6b2c1aa0145baf48b8dd2308e154e2a3ba0  out/0100F3400332C000-XC2JP-1.1.0-map-preview.16.dsmod.zip
+d2235540a808cd5dee0cbd8afb5fedc18573394a75dd6542cb6aa9e91a9b3f32  build-release/repro-p417-final-a/out/android-arm64-v8a/0100F3400332C000.so
+63867af6fe92b4dcbc40563fb64bb7155913d987b72267fbefc5622960d94d83  diagnostics/verify_p417_changes.py
+bc3c55d6d77427422bc7f5fbdbd074852c60e89b117d7138c113189b587df5be  tests/verify_p4.py
+85976ff7448d586b6acd7a6fd91f380b4312480d6d11159d6e9ce3d8338a411d  docs/P417-DESIGN.md
+a25e8f22b4201874c463c79c7f2e8a18cdd3bda13f75e9c373b970ba1a7d8b56  docs/P417-DATA-KEYS.md
+6088ce79648475208c7035d9a6be6e4dffca51cfc9e82fcb231f286c8ad19413  evidence/20261230-p417-map-features/REPORT.md
+a5f38fb7f599e78647bf2b08a7def54acaefccd54cd3c199164966081aa7a82d  evidence/20261230-p417-map-features/MANUAL-CHECKLIST.md

@@ -1,0 +1,14 @@
+{
+  "rc": 0,
+  "stdout": "Starting: Intent { cmp=dev.nxnative.android.xc2duoqa/dev.peanuts.ctl.Command (has extras) }\r\n",
+  "stderr": "",
+  "result": {
+    "id": "p417-final-peanuts-remove",
+    "cmd": "companion",
+    "ok": false,
+    "pending": false,
+    "error": "failed",
+    "message": "close the game first. Its companion cannot be changed while the game runs.",
+    "time": 1798618073189
+  }
+}

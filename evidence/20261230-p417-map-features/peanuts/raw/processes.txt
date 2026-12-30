@@ -1,0 +1,2 @@
+u0_a155       7543  1083   18228928 202340 0                   0 S dev.nxnative.android.xc2duoqa
+u0_a155       7825  1083   24194548 2523500 0                  0 S dev.nxnative.android.xc2duoqa:game

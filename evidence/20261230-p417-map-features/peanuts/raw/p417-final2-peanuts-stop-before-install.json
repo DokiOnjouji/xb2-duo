@@ -1,0 +1,14 @@
+{
+  "rc": 0,
+  "stdout": "Starting: Intent { cmp=dev.nxnative.android.xc2duoqa/dev.peanuts.ctl.Command (has extras) }\r\n",
+  "stderr": "",
+  "result": {
+    "id": "p417-final2-peanuts-stop-before-install",
+    "cmd": "game",
+    "ok": false,
+    "pending": false,
+    "error": "not_running",
+    "message": "No game runs.",
+    "time": 1798618134929
+  }
+}

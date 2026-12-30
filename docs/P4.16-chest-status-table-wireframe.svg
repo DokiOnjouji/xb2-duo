@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+<rect width="900" height="620" fill="#0f1822"/>
+<rect x="24" y="24" width="852" height="572" rx="18" fill="#1b2a3a" stroke="#7890a4" stroke-width="2"/>
+<text x="54" y="66" fill="#f4c86a" font-size="25" font-family="sans-serif">宝箱　地点：古拉下层　地区：古拉</text>
+<rect x="54" y="92" width="792" height="444" fill="#172330" stroke="#5c6d7d"/>
+<rect x="54" y="92" width="792" height="44" fill="#26384a"/>
+<line x1="300" y1="92" x2="300" y2="536" stroke="#536879"/><line x1="420" y1="92" x2="420" y2="536" stroke="#536879"/><line x1="610" y1="92" x2="610" y2="536" stroke="#536879"/><line x1="730" y1="92" x2="730" y2="536" stroke="#536879"/>
+<g font-family="sans-serif" font-size="18" fill="#f4f7fb">
+<text x="177" y="120" text-anchor="middle">掉落物</text><text x="360" y="120" text-anchor="middle">数量</text><text x="515" y="120" text-anchor="middle">场景技能等级要求</text><text x="670" y="120" text-anchor="middle">出现条件</text><text x="788" y="120" text-anchor="middle">标记打开</text>
+<line x1="54" y1="136" x2="846" y2="136" stroke="#536879"/>
+<text x="90" y="178" fill="#71d7ff">黑石榴</text><text x="360" y="178" text-anchor="middle">1</text><text x="515" y="178" text-anchor="middle">火 Lv.2</text><text x="670" y="178" text-anchor="middle">完成事件</text><rect x="744" y="154" width="90" height="30" rx="8" fill="#355d4a"/><text x="789" y="175" text-anchor="middle" font-size="14">标记已开</text>
+<text x="90" y="224" fill="#8be28b">海胆莲花</text><text x="360" y="224" text-anchor="middle">1</text>
+<text x="90" y="270" fill="#d8b0ff">红宝石山竹</text><text x="360" y="270" text-anchor="middle">1</text>
+<text x="90" y="316" fill="#ffd36b">幸运绵兰</text><text x="360" y="316" text-anchor="middle">1</text>
+<line x1="54" y1="350" x2="846" y2="350" stroke="#536879"/>
+<text x="90" y="390" fill="#9fb0c3">点击“标记打开”单元格即可切换整座宝箱的状态</text>
+</g>
+<text x="54" y="570" fill="#9fb0c3" font-size="15" font-family="sans-serif">宝箱掉落、技能要求、出现条件和手动开启状态统一在一张两列表格中</text>
+</svg>

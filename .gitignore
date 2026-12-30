@@ -1,0 +1,12 @@
+# Built artifacts stay out of Git; the latest package is attached to the 0.01-rc pre-release.
+*.dsmod.zip
+*.so
+out/
+build-release/
+
+# Local caches and OS files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db

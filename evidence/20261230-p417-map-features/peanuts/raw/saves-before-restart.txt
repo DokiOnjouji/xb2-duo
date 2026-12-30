@@ -1,0 +1,2 @@
+122c1bb357aee24000446c942bbebcc5d01210092536801ad43e4d0ad1085fe6  /sdcard/Android/data/dev.nxnative.android.xc2duoqa/files/saves/0100F3400332C000/bf2savefile.sav
+be34be127c3a6efebb78030ad5864310b73c42ec25848341d57f68d9d8eec81e  /sdcard/Android/data/dev.nxnative.android.xc2duoqa/files/saves/0100F3400332C000/bf2option.sav

@@ -1,0 +1,4 @@
+    topResumedActivity=ActivityRecord{141495257 u0 dev.igawa6.edenduo/org.yuzu.yuzu_emu.activities.EmulationActivity t512}
+      topResumedActivity=ActivityRecord{21763404 u0 com.android.launcher3/.secondarydisplay.SecondaryDisplayLauncher t479}
+u0_a156      12862  1083  293862660 5548052 0                  0 S dev.igawa6.edenduo
+d2235540a808cd5dee0cbd8afb5fedc18573394a75dd6542cb6aa9e91a9b3f32  /sdcard/Android/data/dev.igawa6.edenduo/files/load/0100F3400332C000/XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.17/dualscreen/modules/android-arm64-v8a/0100F3400332C000.so

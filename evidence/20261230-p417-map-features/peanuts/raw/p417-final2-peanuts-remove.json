@@ -1,0 +1,18 @@
+{
+  "rc": 0,
+  "stdout": "Starting: Intent { cmp=dev.nxnative.android.xc2duoqa/dev.peanuts.ctl.Command (has extras) }\r\n",
+  "stderr": "",
+  "result": {
+    "id": "p417-final2-peanuts-remove",
+    "cmd": "companion",
+    "ok": true,
+    "pending": false,
+    "error": null,
+    "message": "Removed XC2JP 1.1.0-map-preview.17. The game and its saves stay.",
+    "time": 1798618140151,
+    "data": {
+      "package": "XC2JP",
+      "removed": "1.1.0-map-preview.17"
+    }
+  }
+}

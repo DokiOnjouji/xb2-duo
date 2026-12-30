@@ -1,0 +1,9 @@
+430: [  12.922207] Core <Info> core/mods/mod_persist.cpp:107:Restore: DSMod: flag 'xc2.chest.b10' = 1048576 (restored)
+508: [  14.889199] Core <Info> core/mods/mod_module_host.cpp:288:operator(): P4.16 chest config loaded slots=802 chunks=67 open=1 scope=local-only
+119041: [  44.355974] Core <Info> core/mods/mod_module_host.cpp:288:operator(): P4.17 zoom recompute mode=split zoom_x1000=1844 recomputes=1 popup_cleared=0
+214989: [  68.222775] Core <Info> core/mods/mod_module_host.cpp:288:operator(): P4.17 popup open mode=split grid=independent pid=23
+221357: [  69.805938] Core <Info> core/mods/mod_module_host.cpp:288:operator(): P4.16 chest manual key=ma02a_f01|0|23 entry=11634 open=1 slot=331 chunk=10 bit=21 scope=local-only
+221492: [  69.839146] Core <Info> core/mods/mod_module_host.cpp:288:operator(): P4.16 chest saved chunk=10 value=3145728 scope=host-local-config
+328561: [  96.472509] Core <Info> core/mods/mod_module_host.cpp:288:operator(): P4.17 zoom recompute mode=cluster zoom_x1000=1685 recomputes=2 popup_cleared=0
+344042: [ 100.322693] Core <Info> core/mods/mod_module_host.cpp:288:operator(): P4.17 popup open mode=cluster grid=16 cell=5,6
+360125: [ 104.322520] Core <Info> core/mods/mod_module_host.cpp:288:operator(): P4.17 zoom recompute mode=split zoom_x1000=1844 recomputes=3 popup_cleared=0

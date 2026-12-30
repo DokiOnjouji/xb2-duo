@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "source": "acceptance/P22-JP.md (P2.2 JP 3.0.1 device acceptance record)",
+  "note": "Offline replay input only. Values are transcribed from the recorded table; they are not a new capture. The host-sim puts them into synthetic memory at the P2.2 profile offsets.",
+  "title_id": "0100F3400332C000",
+  "build_prefix": "A1B349C65F6EC42D",
+  "display_version": "3.0.1",
+  "samples": [
+    {"label": "首次加载", "map_id": 2, "map_ok": true, "direct_ok": false, "cache_ok": false, "cache_agree": false, "x": null, "y": null, "z": null, "flags": 1},
+    {"label": "食堂附近", "map_id": 3, "map_ok": true, "direct_ok": true, "cache_ok": true, "cache_agree": true, "x": 17.503, "y": 15.383, "z": 6.744, "flags": 15},
+    {"label": "旅店柜台前", "map_id": 3, "map_ok": true, "direct_ok": true, "cache_ok": true, "cache_agree": true, "x": -1.265, "y": 16.052, "z": -6.874, "flags": 15},
+    {"label": "静止重复采样", "map_id": 3, "map_ok": true, "direct_ok": true, "cache_ok": true, "cache_agree": true, "x": -1.265, "y": 16.052, "z": -6.874, "flags": 15},
+    {"label": "只转镜头、隐藏小地图", "map_id": 3, "map_ok": true, "direct_ok": true, "cache_ok": true, "cache_agree": true, "x": -1.265, "y": 16.052, "z": -6.874, "flags": 15},
+    {"label": "隐藏小地图下楼到中央交易所", "map_id": 3, "map_ok": true, "direct_ok": true, "cache_ok": true, "cache_agree": true, "x": 7.374, "y": -6.0, "z": -1.63, "flags": 15}
+  ]
+}
