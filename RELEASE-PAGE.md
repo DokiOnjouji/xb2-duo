@@ -66,7 +66,7 @@ PowerShell 校验：
 - **P4.16** 模块 SHA-256：`2110cdef029b51c6e73310c95914be769e8d6743846a8eee86cdb4703996736d`。
 - **P4.15** 模块 SHA-256：`070a20703446f09c086a0f14ee2298baa23169881a42ce5a7bc22f4cdcacd919`。
 - 回滚步骤：Peanuts 通过 Companion **Install from file** 选已保留的目标 ZIP（必要时先 Remove 当前 `.17`）；Eden Duo 在附加项删除当前 P4.17 行后以 **Dual screen mods** 安装目标 ZIP。只切换双屏插件，不卸载 APK，不删除 DLC、Update 或存档。
-- 详细步骤见仓库 [INSTALL.md 的回滚章节](https://github.com/DokiOnjouji/xb2-duo/blob/main/INSTALL.md#回滚到-p415-或-p416)。`0.01-rc` 只提供最新包，故 P4.15/P4.16 不提供 GitHub 下载链接，请使用此前保留的原验收件并核对上表哈希。
+- 详细步骤见仓库 [INSTALL.md 的回滚章节](https://github.com/DokiOnjouji/xb2-duo/blob/main/INSTALL.md#6-回滚到-p415-或-p416)。`0.01-rc` 只提供最新包，故 P4.15/P4.16 不提供 GitHub 下载链接，请使用此前保留的原验收件并核对上表哈希。
 
 ## 验证结果
 

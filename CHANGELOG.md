@@ -31,7 +31,7 @@
 
 ### 校验与证据
 
-- 候选：`0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip`，40,055,754 B，SHA-256 `a8498dd631a8dc45833b058ecbaab8b493f3cf608331af3a70e8c73f5996caff`。
+- 候选：[0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.01-rc/0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip)，40,055,754 B，SHA-256 `a8498dd631a8dc45833b058ecbaab8b493f3cf608331af3a70e8c73f5996caff`。
 - 模块：172,984 B，SHA-256 `d2235540a808cd5dee0cbd8afb5fedc18573394a75dd6542cb6aa9e91a9b3f32`。
 - 两次独立 Windows Zig 0.13.0 构建 A/B 字节一致；包完整性门禁 43/43、P4.17 功能/几何门禁 32/32、槽位键表测试 6/6。
 - Peanuts QA 0.2.2.1 与 Eden Duo 1.4.2 实机通过标记/取消、重启保持、放大拆分、独立点点击/状态、重新聚合、再次拆分，以及切图/切楼层/筛选清理等已执行项；游戏存档哈希未变。原生日志：Eden `z=1.844` 拆分、`z=1.685` 聚合、`Restore ... b10=1048576`。详见 [实现与实机报告](evidence/20261230-p417-map-features/REPORT.md) 与 [人工核验清单](evidence/20261230-p417-map-features/MANUAL-CHECKLIST.md)。
@@ -39,7 +39,7 @@
 ### Upgrade / rollback
 
 - 覆盖安装：只导入 `.dsmod.zip`，保留游戏/DLC/Update/存档；宿主本地配置与 `.16` 的槽位/位图格式兼容。
-- 回滚：P4.16 `20972f92…` 保留宝箱手动状态与旧九列宝箱表；P4.15 `bc3b8493…` 为九列稳定基线，不含 .16/.17 附加功能。完整操作见 [INSTALL.md](INSTALL.md#回滚到-p415-或-p416)。
+- 回滚：P4.16 `20972f92…` 保留宝箱手动状态与旧九列宝箱表；P4.15 `bc3b8493…` 为九列稳定基线，不含 .16/.17 附加功能。完整操作见 [INSTALL.md](INSTALL.md#6-回滚到-p415-或-p416)。
 - 本轮按维护者指示，将最新 P4.17 包作为 **`0.01-rc` 预发布**提供：<https://github.com/DokiOnjouji/xb2-duo/releases/tag/0.01-rc>。`0.01-rc` 是预发布，不是稳定 Release；回滚包 P4.16/P4.15 不随此预发布提供，也不提交到 Git。包内 manifest 保留构建时 `release_usable:false`，未重新构建改包。
 
 ## 1.1.0-map-preview.16 — 2026-12-30
@@ -63,4 +63,4 @@
 
 ## 更早的 P4 预览版本
 
-`1.1.0-map-preview.1` 至 `1.1.0-map-preview.14` 为同一 P4 本地预览系列的历史迭代，逐步完善 90 张地图/本地资料、资源增强（`xc2-local`）、离线底图与本地资料索引、地图筛选/标点弹层/底部三列布局等；其中部分早期候选不再随当前 Release 提供下载。P4.17 采用的正式回滚目标为 **P4.16** 或 **P4.15**，见 [INSTALL.md](INSTALL.md#回滚到-p415-或-p416)。
+`1.1.0-map-preview.1` 至 `1.1.0-map-preview.14` 为同一 P4 本地预览系列的历史迭代，逐步完善 90 张地图/本地资料、资源增强（`xc2-local`）、离线底图与本地资料索引、地图筛选/标点弹层/底部三列布局等；其中部分早期候选不再随当前 Release 提供下载。P4.17 采用的正式回滚目标为 **P4.16** 或 **P4.15**，见 [INSTALL.md](INSTALL.md#6-回滚到-p415-或-p416)。

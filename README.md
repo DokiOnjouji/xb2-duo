@@ -84,12 +84,12 @@ try {
 
 ### 回滚摘要
 
-| 目标 | 包名 | SHA-256 |
-|---|---|---|
-| P4.16（仅宝箱手动状态，旧宝箱九列表格） | `0100F3400332C000-XC2JP-1.1.0-map-preview.16.dsmod.zip` | `20972f92ee8e7acba2d26a3ea6aaa6b2c1aa0145baf48b8dd2308e154e2a3ba0` |
-| P4.15（九列表格稳定基线，不含 .16/.17 功能） | `0100F3400332C000-XC2JP-1.1.0-map-preview.15.dsmod.zip` | `bc3b849379d79de87d19374eccf86637b5895b8fbeb5bac13683669ed3b03659` |
+| 目标 | 包名 | 大小 | 包 SHA-256 | 模块大小 | 模块 SHA-256 |
+|---|---|---:|---|---:|---|
+| P4.16（仅宝箱手动状态，旧宝箱九列表格） | `0100F3400332C000-XC2JP-1.1.0-map-preview.16.dsmod.zip` | 40,052,798 B | `20972f92ee8e7acba2d26a3ea6aaa6b2c1aa0145baf48b8dd2308e154e2a3ba0` | 168,672 B | `2110cdef029b51c6e73310c95914be769e8d6743846a8eee86cdb4703996736d` |
+| P4.15（九列表格稳定基线，不含 .16/.17 功能） | `0100F3400332C000-XC2JP-1.1.0-map-preview.15.dsmod.zip` | 40,032,688 B | `bc3b849379d79de87d19374eccf86637b5895b8fbeb5bac13683669ed3b03659` | 158,728 B | `070a20703446f09c086a0f14ee2298baa23169881a42ce5a7bc22f4cdcacd919` |
 
-两个回滚包不随 `0.01-rc` 预发布提供，也不存在于本仓库 Git 中；请使用此前保留的原验收 ZIP，并按下表哈希核对。Peanuts 通过 Companion 的 Install from file（必要时先 Remove 当前 `.17`）；Eden Duo 在附加项删除当前 P4.17 项后，以 **Dual screen mods** 安装目标 ZIP。不要删除 DLC、Update 或游戏存档；详细步骤见 [INSTALL.md](INSTALL.md#回滚到-p415-或-p416)。
+两个回滚包不随 `0.01-rc` 预发布提供，也不存在于本仓库 Git 中；请使用此前保留的原验收 ZIP，并按上表大小与哈希核对。Peanuts 通过 Companion 的 Install from file（必要时先 Remove 当前 `.17`）；Eden Duo 在附加项删除当前 P4.17 项后，以 **Dual screen mods** 安装目标 ZIP。不要删除 DLC、Update 或游戏存档；详细步骤见 [INSTALL.md](INSTALL.md#6-回滚到-p415-或-p416)。
 
 ## 验证摘要
 
