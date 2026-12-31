@@ -28,8 +28,9 @@ The P4.18 delivery line is implemented on the frozen P4.17 map/chest baseline.
   SHA-256 `07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11`;
   module size 237,832 B, SHA-256
   `36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf`.
-  `.26` is the only package attached to the `0.01-rc` pre-release; `.25`, `.24`
-  and `.17` are documented rollback targets and are not attached.
+  `.26` is attached to the new `0.0.2-rc` pre-release and the retained
+  `0.01-rc` pre-release (the same accepted ZIP bytes); `.25`, `.24` and `.17`
+  are documented rollback targets and are not attached.
 
 Design and implementation references: [P418-DOCS-IA-AND-VISUAL-DESIGN.md](docs/P418-DOCS-IA-AND-VISUAL-DESIGN.md),
 [P418-IA3-CONFIRMED-VISUAL-SPEC.md](docs/P418-IA3-CONFIRMED-VISUAL-SPEC.md), and the

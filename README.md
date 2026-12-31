@@ -28,12 +28,12 @@
 
 | 文件 | 大小 | SHA-256 |
 |---|---:|---|
-| [0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.01-rc/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip) | 40,109,810 B | `07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11` |
-| [SHA256SUMS.txt](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.01-rc/SHA256SUMS.txt) | 451 B | `6c2f1195dcc3bb34b970fb8f685c553e0a77853e5b8ed2d05d01a75e2bedbe34` |
+| [0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.0.2-rc/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip) | 40,109,810 B | `07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11` |
+| [SHA256SUMS.txt](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.0.2-rc/SHA256SUMS.txt) | 452 B | `64ea0777ee4fecdf8dbd4148e567fe3746999cebd40c36581dc9526a4de94036` |
 
 包内模块：`dualscreen/modules/android-arm64-v8a/0100F3400332C000.so`，**237,832 B**，SHA-256 `36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf`。
 
-当前 `0.01-rc` 是**预发布（pre-release）**，只提供最新 `.26` 包与校验清单；P4.18.25、P4.18.24、P4.17 回滚包不在该预发布资产中，包信息与操作步骤见 [INSTALL.md](INSTALL.md)。本包保持验收字节，不重新构建。
+当前推荐下载为 `0.0.2-rc`，是**预发布（pre-release）**，提供 `.26` 包与匹配的校验清单；原有 `0.01-rc` Release 保留不删除，ZIP 保持同一验收字节。P4.18.25、P4.18.24、P4.17 回滚包不在这些预发布资产中，包信息与操作步骤见 [INSTALL.md](INSTALL.md)。本包不重新构建。
 
 ```powershell
 $f = '0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip'

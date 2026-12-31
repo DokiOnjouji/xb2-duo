@@ -4,7 +4,7 @@
 
 > **只需要导入 `.dsmod.zip` 插件包。** 不要安装/替换 Peanuts 或 Eden 的 APK，不要修改宿主 ABI、游戏内存或游戏存档。DLC 1..6、Update 3.0.1 和现有存档保持不动。
 
-> 资源说明：P4.18.26 包保持验收字节，包内 map manifest 仍保留 `release_usable:false`。最新 `.26` 包只通过 `0.01-rc` **预发布**提供；本预发布不额外声明上游资源的再分发授权。上游资源来自项目维护者指定的 `xc2-local`（<https://xenoblade2.cn/>）。
+> 资源说明：P4.18.26 包保持验收字节，包内 map manifest 仍保留 `release_usable:false`。最新 `.26` 包通过新 `0.0.2-rc` **预发布**提供（当前推荐下载），既有 `0.01-rc` Release 保留；本预发布不额外声明上游资源的再分发授权。上游资源来自项目维护者指定的 `xc2-local`（<https://xenoblade2.cn/>）。
 
 ## 1. 下载与校验
 
@@ -13,15 +13,15 @@
 | 项目 | 值 |
 |---|---|
 | 文件 | `0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip` |
-| 预发布下载 | <https://github.com/DokiOnjouji/xb2-duo/releases/download/0.01-rc/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip> |
-| 仓库内 | 不提交 `.dsmod.zip` / `.so`；仅由 `0.01-rc` 预发布资产提供 |
+| 预发布下载 | <https://github.com/DokiOnjouji/xb2-duo/releases/download/0.0.2-rc/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip> |
+| 仓库内 | 不提交 `.dsmod.zip` / `.so`；由 `0.0.2-rc` 预发布资产提供（既有 `0.01-rc` 保留） |
 | ZIP 大小 | **40,109,810 B**（400 个成员，40 MiB 硬上限内） |
 | ZIP SHA-256 | **`07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11`** |
 | 包内模块 | `dualscreen/modules/android-arm64-v8a/0100F3400332C000.so` |
 | 模块大小 | **237,832 B** |
 | 模块 SHA-256 | **`36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf`** |
 
-校验清单：[SHA256SUMS.txt](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.01-rc/SHA256SUMS.txt)，451 B，文件本身 SHA-256 `6c2f1195dcc3bb34b970fb8f685c553e0a77853e5b8ed2d05d01a75e2bedbe34`；其内容列出上述 ZIP 与模块摘要。
+校验清单：[SHA256SUMS.txt](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.0.2-rc/SHA256SUMS.txt)，452 B，文件本身 SHA-256 `64ea0777ee4fecdf8dbd4148e567fe3746999cebd40c36581dc9526a4de94036`；其内容列出上述 ZIP 与模块摘要。
 
 ```powershell
 $f = '0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip'
@@ -49,7 +49,7 @@ try {
 } finally { $z.Dispose() }
 ```
 
-### 回滚包（不随 0.01-rc 提供）
+### 回滚包（不随 0.0.2-rc / 0.01-rc 提供）
 
 以下包仅保留在文档中，不上传到 Release 资产、不提交 Git；请使用此前保留的原验收 ZIP 并先核对大小与哈希。
 
@@ -61,7 +61,7 @@ try {
 
 - P4.18.25/P4.18.24 的原始验收宿主为正式 Peanuts 0.2.3 与 Eden Duo 1.4.2。
 - P4.17 的原始验收宿主为 **Peanuts QA 0.2.2.1** 与 Eden Duo 1.4.2；P4.17 没有在正式 Peanuts 0.2.3 上重新做回滚验收，不应把 QA 记录移作正式版证据。
-- `0.01-rc` 只提供 `.26` 包与校验清单，不提供以上回滚包的下载；只切换双屏插件，不卸载 APK，不删 DLC、Update 或存档。
+- `0.0.2-rc` 与保留的 `0.01-rc` 都只提供 `.26` 包与校验清单，不提供以上回滚包的下载；只切换双屏插件，不卸载 APK，不删 DLC、Update 或存档。
 
 ## 2. 安装前
 
@@ -181,7 +181,7 @@ P4.17 的原始验收宿主是 **Peanuts QA 0.2.2.1**，不是正式版 0.2.3。
 
 ### 6.4 再升级回 P4.18.26
 
-按第 3 节（Peanuts 正式版）或第 4 节（Eden）选择 `.26` ZIP 即可；不重装 APK，不删存档。`.25`、`.24`、`.17` 是文档记录的保留回滚包，不随 `0.01-rc` 提供下载；不可把旧版源码或旧候选当作当前资产。
+按第 3 节（Peanuts 正式版）或第 4 节（Eden）选择 `.26` ZIP 即可；不重装 APK，不删存档。`.25`、`.24`、`.17` 是文档记录的保留回滚包，不随 `0.0.2-rc` / `0.01-rc` 提供下载；不可把旧版源码或旧候选当作当前资产。
 
 ## 7. 故障排查
 
@@ -207,6 +207,6 @@ P4.17 的原始验收宿主是 **Peanuts QA 0.2.2.1**，不是正式版 0.2.3。
 
 ## 9. 发布与资源说明
 
-- GitHub 仓库：<https://github.com/DokiOnjouji/xb2-duo>；预发布：<https://github.com/DokiOnjouji/xb2-duo/releases/tag/0.01-rc>。
-- 最新包仅在 `0.01-rc` 预发布资产提供；`P4.18.25`、`P4.18.24`、`P4.17` 的包名、大小、哈希与 Peanuts/Eden 回滚步骤保留在本文件与 [RELEASE-PAGE.md](RELEASE-PAGE.md)，不随本次上传 Release 资产。
+- GitHub 仓库：<https://github.com/DokiOnjouji/xb2-duo>；当前预发布：<https://github.com/DokiOnjouji/xb2-duo/releases/tag/0.0.2-rc>（`0.01-rc` 保留）。
+- 新发布 `0.0.2-rc` 提供最新 `.26` 包与对应的 `SHA256SUMS.txt`；`0.01-rc` 保留原有的 `.26` 资产和校验清单、不删除。`P4.18.25`、`P4.18.24`、`P4.17` 的包名、大小、哈希与 Peanuts/Eden 回滚步骤保留在本文件与 [RELEASE-PAGE.md](RELEASE-PAGE.md)，不作为 `.26` 资产上传。
 - 本次发布收尾不改功能、不重新构建、不重新打包；候选保持已验收字节。包内资源授权说明不因发布而自动变更。

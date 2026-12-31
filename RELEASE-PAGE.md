@@ -1,19 +1,20 @@
-# 0.01-rc · P4.18.26 验收候选（预发布）
+# 0.0.2-rc · P4.18.26 验收候选（预发布）
 
-> **状态：`0.01-rc` 是预发布（Pre-release），不是稳定正式版。**
+> **状态：`0.0.2-rc` 是预发布（Pre-release），不是稳定正式版。**
 > 本预发布只提供最新 P4.18.26 候选包与校验清单；P4.18.25、P4.18.24、P4.17 回滚包不随本预发布提供，也不提交到仓库 Git。
+> 既有 `0.01-rc` Release 保留不删除；两个 Release 的 P4.18.26 ZIP 是相同的已验收字节。
 
 - 仓库：<https://github.com/DokiOnjouji/xb2-duo>
 - 安装、校验与回滚：[INSTALL.md](https://github.com/DokiOnjouji/xb2-duo/blob/main/INSTALL.md)
 - 版本索引：[CHANGELOG.md](https://github.com/DokiOnjouji/xb2-duo/blob/main/CHANGELOG.md)
 - 验收证据索引：[evidence/README.md](https://github.com/DokiOnjouji/xb2-duo/blob/main/evidence/README.md)
 
-## 下载（0.01-rc 预发布）
+## 下载（0.0.2-rc 预发布）
 
 | 用途 | 文件（点击下载） | 大小 | SHA-256 |
 |---|---|---:|---|
-| **P4.18.26 最新候选** | [0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.01-rc/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip) | 40,109,810 B | `07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11` |
-| 校验清单 | [SHA256SUMS.txt](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.01-rc/SHA256SUMS.txt) | 451 B | 文件本身 SHA-256 `6c2f1195dcc3bb34b970fb8f685c553e0a77853e5b8ed2d05d01a75e2bedbe34`；内容含 P4.18.26 包与模块摘要 |
+| **P4.18.26 最新候选** | [0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.0.2-rc/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip) | 40,109,810 B | `07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11` |
+| 校验清单 | [SHA256SUMS.txt](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.0.2-rc/SHA256SUMS.txt) | 452 B | 文件本身 SHA-256 `64ea0777ee4fecdf8dbd4148e567fe3746999cebd40c36581dc9526a4de94036`；内容含 P4.18.26 包与模块摘要 |
 
 - 包内模块：`dualscreen/modules/android-arm64-v8a/0100F3400332C000.so`，**237,832 B**，SHA-256 `36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf`。
 - 包文件为已验收候选的原始字节，未重新构建、未重新打包。ZIP 共 400 个成员，在 40 MiB 硬上限内。
@@ -97,7 +98,7 @@ PowerShell 校验：
 
 ## 回滚与历史版本
 
-### 回滚包（不随 0.01-rc 预发布提供）
+### 回滚包（不随 0.0.2-rc / 0.01-rc 预发布提供）
 
 以下三个包只保留在文档记录中，不上传到 GitHub Release / Git；回滚时请使用此前保留的原验收 ZIP，先核对大小、ZIP SHA-256 和模块 SHA-256。
 
@@ -113,7 +114,7 @@ PowerShell 校验：
 2. **Peanuts 正式版 0.2.3（回 P4.18.25 或 P4.18.24）**：把保留的目标 ZIP 放到设备 `Download` 并核对上表哈希；用正式包内置官方控制接口执行 `cmd=companion do=install`（路径替换为目标 ZIP），确认 `installed.json`/ Companion 显示目标版本。若提示同版本已有不同构建，先按界面只移除当前双屏 Companion，再安装目标 ZIP。正式 Peanuts 0.2.3 没有恢复 P4.17 的原始验收支持；P4.17 回滚使用原 Peanuts QA 0.2.2.1。
 3. **Peanuts QA 0.2.2.1（仅回 P4.17）**：在 QA 的 Companion / Add-ons UI 选择 `…preview.17.dsmod.zip` 安装；或使用其同版内置控制接口。不要在正式 Peanuts 0.2.3 上把 `.17` 当作已验证回滚目标。
 4. **Eden Duo 1.4.2（回 P4.18.25、P4.18.24 或 P4.17）**：正常退出模拟 → 长按游戏卡 → 附加项 → 仅删除当前 `.26` 这一行 → `＋ 安装` → `Dual screen mods` → 在 DocumentsUI 选择保留的目标 ZIP（如 `.25`、`.24` 或 `.17`）→ 确认只存在目标版本这一行 → 返回详情用原自定义配置启动。DLC 1..6 与 Update 3.0.1 不动。
-5. 启动后辅助屏页眉版本应变为目标版本。回滚只更换双屏插件；不重装宿主 APK，不删游戏、DLC、Update 或存档。回滚包不在 `0.01-rc` 下载链接中。
+5. 启动后辅助屏页眉版本应变为目标版本。回滚只更换双屏插件；不重装宿主 APK，不删游戏、DLC、Update 或存档。回滚包不在 `0.0.2-rc` 或 `0.01-rc` 的下载链接中。
 6. 重新升级回 `.26` 时按 [INSTALL.md](https://github.com/DokiOnjouji/xb2-duo/blob/main/INSTALL.md) 选择当前 Release ZIP；无需重装 APK 或清存档。
 
 ### P4.18.25 搜索 hidden 过滤修复
@@ -142,7 +143,7 @@ PowerShell 校验：
 
 ## 已知边界
 
-- 仅提供预发布；当前没有稳定正式版 Release 承诺。`0.01-rc` 只含 `.26` ZIP 与校验清单，回滚包请保留此前原验收件。
+- 仅提供预发布；当前没有稳定正式版 Release 承诺。`0.0.2-rc` 只含 `.26` ZIP 与校验清单，回滚包请保留此前原验收件。
 - 不恢复玩家定位、运行时坐标、地图人物追踪、任务追踪、内存/存档读写或额外 APK；无运行时坐标时不能声称人物位置/自动跟随。
 - 物品稀有度仅在源记录含 `稀有度` 字段时显示；P4.18 回归审计记录到 2,573 条物品中有 552 条源记录没有该字段，因此无徽章，未伪造稀有度。武器 1,403 条源记录无稀有度字段，界面不显示也不伪造。
 - 采集点/打捞点的“同一坐标多条目”没有真实数据样本可触发；已验证的是不同真实标点的完整弹窗和单点/集合路径。地图资料条目无对应点位时显示明确提示。
@@ -151,6 +152,6 @@ PowerShell 校验：
 ## 发布说明
 
 - 仓库 `main` 保存 P4.18.26 源码、规格、测试、实现说明、双端验收报告和证据索引；**不提交 `.dsmod.zip`、`.so`、`out/` 或 `build-release/`**。
-- 最新 `.26` 包与 `SHA256SUMS.txt` 仅在 `0.01-rc` 预发布资产中提供；P4.18.25、P4.18.24、P4.17 的包名/大小/哈希与回滚步骤保留在文档中，不作为 `.26` 资产上传。
+- 新发布 `0.0.2-rc` 提供 `.26` 包与为本次发布生成的 `SHA256SUMS.txt`；既有 `0.01-rc` 保留其原始 `.26` 资产和校验清单。P4.18.25、P4.18.24、P4.17 的包名/大小/哈希与回滚步骤保留在文档中，不作为 `.26` 资产上传。
 - 源码、测试、资料页实现与证据覆盖：`native/`、`tools/`、`tests/`、`docs/P418-*`、`evidence/20261231-p418-p26-*`；实现说明入口见 [P4.18 资料页设计](https://github.com/DokiOnjouji/xb2-duo/blob/main/docs/P418-DOCS-IA-AND-VISUAL-DESIGN.md)。
 - P4.18.26 候选包保持原验收字节；发布收尾不改功能、不重新构建、不重新打包、不重新安装。完整验证历史、实机日志和截图见 [证据索引](https://github.com/DokiOnjouji/xb2-duo/blob/main/evidence/README.md)。
