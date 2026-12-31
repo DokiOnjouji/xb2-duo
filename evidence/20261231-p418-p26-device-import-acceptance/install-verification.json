@@ -1,0 +1,98 @@
+{
+  "schema": "xc2duo-p418-p26-device-import-acceptance@1",
+  "date": "2026-12-31",
+  "candidate": {
+    "name": "0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+    "bytes": 40109810,
+    "sha256": "07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11",
+    "device_download_path": "/sdcard/Download/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+    "device_download_sha256": "07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11",
+    "transfer_evidence": "peanuts/raw/01-push-and-sha.txt"
+  },
+  "device": {
+    "serial": "8707947a",
+    "model": "Retroid Pocket Duo Lite Plus",
+    "android": "16",
+    "order": [
+      "Peanuts 0.2.3 completed and exited",
+      "Eden Duo 1.4.2 then imported and verified"
+    ],
+    "host_adb": "37.0.3 (1.0.41)",
+    "initial_adb_issue": "device had entered Bootloader mode (USB PID 4EE2); user manually returned it to Android. No reboot command was issued by agent."
+  },
+  "peanuts": {
+    "host_package": "dev.nxnative.android.peanuts",
+    "host_version": "0.2.3",
+    "host_version_code": 200300,
+    "install_method": "official dev.peanuts.ctl.Command cmd=companion do=install",
+    "status_result": {
+      "id": "p418-p26-reimport-acceptance",
+      "cmd": "companion",
+      "ok": true,
+      "pending": false,
+      "error": null,
+      "message": "XC2-Duo P4 Map Preview Companion version 1.1.0-map-preview.26 is installed already for Xenoblade Chronicles 2 (Japan). Nothing changed.",
+      "time": 1798730468910,
+      "data": {
+        "title_id": "0100F3400332C000",
+        "name": "XC2-Duo P4 Map Preview Companion",
+        "package": "XC2JP",
+        "version": "1.1.0-map-preview.26",
+        "was": "1.1.0-map-preview.26",
+        "changed": false,
+        "in_library": true,
+        "built": true
+      }
+    },
+    "active_version": "1.1.0-map-preview.26",
+    "installed_json_version": "1.1.0-map-preview.26",
+    "package_json_version": "1.1.0-map-preview.26",
+    "module_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+    "module_matches_candidate": true,
+    "doc_index_sha256": "a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb",
+    "salvage_tables_sha256": "22fc9f8d300c786e374c844d5d520eb0df463004210d3525631cf5b674b85230",
+    "resources_unchanged_before_after": true,
+    "saves_unchanged_before_after": true,
+    "note": "Device was already at .26 from the preceding acceptance; the explicit re-import call was accepted and returned changed=false (already installed). This round verifies idempotent re-import.",
+    "package_json_evidence": "peanuts/raw/04-package-json.txt"
+  },
+  "eden": {
+    "host_package": "dev.igawa6.edenduo",
+    "host_version": "1.4.2",
+    "host_version_code": 34585356,
+    "install_method": "normal UI: game details -> Add-ons -> Install -> Dual screen mods -> DocumentsUI search map-preview.26 -> select ZIP",
+    "active_load_dirs": [
+      "XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.26"
+    ],
+    "addons_before": "eden/shots/e26i-02-addons-before.png",
+    "addons_after": "eden/shots/e26i-10-addons-after-import.png",
+    "addons_before_after_identical": true,
+    "module_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+    "module_matches_candidate": true,
+    "doc_index_sha256": "a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb",
+    "salvage_tables_sha256": "22fc9f8d300c786e374c844d5d520eb0df463004210d3525631cf5b674b85230",
+    "resources_unchanged_before_after": true,
+    "persist_sha256": "36ddc381fcedf4a4b56a79523d190fee646fb4f97bdc94705aedff13cfa53253",
+    "persist_and_saves_unchanged_before_after": true,
+    "note": "Device was already at .26; the normal DocumentsUI flow selected the same ZIP and returned to a single .26 add-on row; no duplicate directory and no hash change.",
+    "package_json_evidence": "eden/raw/package-json.txt"
+  },
+  "final_state": {
+    "source": "raw/device-state-final.txt",
+    "peanuts_process_absent": true,
+    "eden_foreground": "MainActivity",
+    "eden_pid": 22611,
+    "stay_on_while_plugged_in_restored_to_original": 0,
+    "notes": [
+      "Peanuts: official game do=stop then host force-stop; no process remaining before Eden started.",
+      "Eden: exited via in-game side menu \"退出模拟\"; top is MainActivity.",
+      "ADB wake keeping settings global stay_on_while_plugged_in was 0 at baseline, changed to 15 for the long test, and restored to 0."
+    ]
+  },
+  "notes": "This round did not build, modify source, install host APKs, use host-sim/WSL, or reboot the device. ADB serial was used and the imported device files match the pre-existing candidate .26.",
+  "package_json_verified": {
+    "peanuts_version": "1.1.0-map-preview.26",
+    "eden_version": "1.1.0-map-preview.26",
+    "note": "The version fields in each active package.json are .26. This check is independent of the binary module SHA-256 comparison."
+  }
+}

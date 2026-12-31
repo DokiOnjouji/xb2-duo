@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P4 1.1.0-map-preview.17 structure, real resource integrity, budget and read-only audit."""
+"""P4.18 1.1.0-map-preview.26 structure, real resource integrity, budget and read-only audit."""
 from __future__ import annotations
 
 import hashlib
@@ -20,7 +20,8 @@ BUILD = PLUGINS / "build-release/XC2JP"
 if str(PLUGINS / "tools") not in sys.path:
     sys.path.insert(0, str(PLUGINS / "tools"))
 import p4_chestmarks as chestmarks  # noqa: E402
-ZIP_NAME = "0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip"
+ZIP_NAME = "0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip"
+PKG_VERSION = "1.1.0-map-preview.26"
 TITLE = "0100F3400332C000"
 PREFIX = "A1B349C65F6EC42D"
 SO_NAME = f"dualscreen/modules/android-arm64-v8a/{TITLE}.so"
@@ -52,7 +53,7 @@ def main():
     zip_path = OUT / ZIP_NAME
     raw = zip_path.read_bytes()
     br = json.loads((BUILD / "build.json").read_text(encoding="utf-8"))
-    ck(br.get("version") == SPEC["candidate_version"] and br.get("candidate") == ZIP_NAME and
+    ck(br.get("version") == PKG_VERSION and br.get("candidate") == ZIP_NAME and
        br.get("functional_baseline") == "1.0.0" and br.get("candidate_bytes") == len(raw) and
        br.get("candidate_sha256") == sha(raw),
        "candidate identity matches isolated build record",
@@ -81,11 +82,12 @@ def main():
         PREFIX_MAP + "catalog.bin", PREFIX_MAP + "manifest.json",
         PREFIX_MAP + "point-details.bin", PREFIX_MAP + "chest-marks.bin",
         PREFIX_LOCAL + "catalog.bin", PREFIX_LOCAL + "doc-index.bin",
+        PREFIX_LOCAL + "salvage-tables.bin",
         PREFIX_LOCAL + "manifest.json",
         *expected_map_rasters, *expected_local_images, *expected_local_sources,
     ])
     ck(set(names) == set(expected_data + expected_non) and len(expected_data) == 262,
-       f"{len(expected_data + expected_non)} members: 262 inherited data/font + 5 inherited metadata/module + 4 map meta + {len(SPEC['windows'])} map rasters + 3 local meta/index + {len(expected_local_images)} local images + 2 source snapshots",
+        f"{len(expected_data + expected_non)} members: 262 inherited data/font + 5 inherited metadata/module + 4 map meta + {len(SPEC['windows'])} map rasters + 4 local meta/index + {len(expected_local_images)} local images + 2 source snapshots",
        len(names))
     chest_records = chestmarks.verify(PLUGINS / "spec/chest-marks-v1.json",
                                       PLUGINS / "shared/data")
@@ -116,10 +118,10 @@ def main():
     libs = mod.get("libraries", {})
     so_bytes = z.read(SO_NAME)
     ck(pkg.get("format") == 1 and pkg.get("type") == "dual-screen-mod" and
-       pkg.get("title_id") == TITLE and pkg.get("version") == SPEC["candidate_version"] and
+       pkg.get("title_id") == TITLE and pkg.get("version") == PKG_VERSION and
        pkg.get("name") == "XC2-Duo P4 Map Preview Companion" and
        pkg.get("min_runtime") == 25 and pkg.get("requires_module") is True,
-        "package.json: independent P4 .17 preview version/name, JP title, runtime 25")
+         "package.json: independent P4.18 preview version/name, JP title, runtime 25")
     ck(mod.get("abi") == 1 and mod.get("build_ids") == [PREFIX] and
        set(libs) == {"android-arm64-v8a"} and
        libs["android-arm64-v8a"].get("path") == SO_NAME.removeprefix("dualscreen/") and
@@ -448,6 +450,37 @@ def main():
        "doc-index has 8833 unique valid records, audited first entries and raw blade sub counts",
        (len(dids), first_by_bucket.get(0), first_by_bucket.get(1), first_by_bucket.get(6)))
 
+    # ---- P4.18 salvage tables resource: 41 source entries / 683 source tables -------
+    sv = z.read(PREFIX_LOCAL + "salvage-tables.bin")
+    st = lm["salvage_tables"]
+    (smagic, sver, sent, spp, scell, sstr, seoff, spoff, scoff, ssoff,
+     stotal, scrc) = struct.unpack_from("<8sIIIIIIIIIII", sv, 0)
+    srows = 0
+    scols = {}
+    svalid = (smagic == b"X2P4SLG1" and sver == 1 and sent == 41 and spp == 683 and
+              scell == 8074 and sstr > 0 and seoff == 64 and
+              spoff == seoff + sent * 16 and scoff == spoff + spp * 48 and
+              ssoff == scoff + scell * 8 and stotal == len(sv) and
+              ssoff + sstr == stotal and
+              scrc == (zlib.crc32(sv[64:]) & 0xffffffff))
+    if svalid:
+        for spi in range(spp):
+            fcell, rct, cols, resv = struct.unpack_from("<IIHH", sv, spoff + spi * 48)
+            if cols not in (2, 4, 6) or fcell + rct * cols > scell or resv != 0:
+                svalid = False
+                break
+            srows += rct
+            scols[cols] = scols.get(cols, 0) + 1
+    ck(svalid and srows == 1984 and scols == {2: 225, 4: 229, 6: 229} and
+       st.get("bytes") == len(sv) and st.get("sha256") == sha(sv) and
+       st.get("crc32") == f"{scrc:08x}" and st.get("entry_count") == sent and
+       st.get("page_count") == spp and st.get("row_count") == srows and
+       st.get("cell_count") == scell and
+       st.get("column_counts") == {str(k): v for k, v in sorted(scols.items())} and
+       sv[8:12] == bytes([1, 0, 0, 0]),
+       "salvage-tables.bin X2P4SLG1 header/CRC/SHA/counts: 41 entries, 683 tables, 1984 rows, 2/4/6 columns",
+       (len(sv), f"{scrc:08x}", sent, spp, scell, srows))
+
     asset_members = [n for n in names if n.startswith(PREFIX_MAP + "rasters/") or n.startswith(PREFIX_LOCAL)]
     asset_deflated = sum(infos[n].compress_size for n in asset_members)
     asset_raw = sum(infos[n].file_size for n in asset_members)
@@ -490,7 +523,8 @@ def main():
        "file:map-enhancement/point-details.bin" in read_paths and
        "file:local-enhancement/catalog.bin" in read_paths and
        "file:local-enhancement/images/" in read_paths and
-       "file:local-enhancement/doc-index.bin" in read_paths,
+       "file:local-enhancement/doc-index.bin" in read_paths and
+       "file:local-enhancement/salvage-tables.bin" in read_paths,
        "all literal package reads stay in file:data/, file:map-enhancement/ or file:local-enhancement/",
        read_paths)
 
@@ -514,6 +548,7 @@ def main():
               "manifest_sha256": sha(me),
               "local_catalog_sha256": sha(lcat), "local_catalog_bytes": len(lcat),
               "doc_index_sha256": sha(docidx), "doc_index_bytes": len(docidx),
+              "salvage_tables_sha256": sha(sv), "salvage_tables_bytes": len(sv),
               "budget": budget,
               "baseline": {"p3_formal_sha256": fsha, "p3_rc1_sha256": rsha,
                            "p3_module_sha256": p3mod_sha},

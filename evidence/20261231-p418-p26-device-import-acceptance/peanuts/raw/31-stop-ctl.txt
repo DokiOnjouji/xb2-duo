@@ -1,0 +1,1 @@
+Starting: Intent { cmp=dev.nxnative.android.peanuts/dev.peanuts.ctl.Command (has extras) }

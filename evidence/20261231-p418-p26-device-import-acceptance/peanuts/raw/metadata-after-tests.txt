@@ -1,0 +1,18 @@
+== package ==
+versionCode=200300 minSdk=31 targetSdk=35
+versionName=0.2.3
+== installed.json ==
+{
+  "version": "1.1.0-map-preview.26",
+  "tag": "file",
+  "url": "file:0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+  "verified": false
+}
+== active module sha256 ==
+36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf  /sdcard/Android/data/dev.nxnative.android.peanuts/files/packs/peanuts/XC2JP/dualscreen/modules/android-arm64-v8a/0100F3400332C000.so
+== resources sha256 ==
+a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb  /sdcard/Android/data/dev.nxnative.android.peanuts/files/packs/peanuts/XC2JP/dualscreen/local-enhancement/doc-index.bin
+22fc9f8d300c786e374c844d5d520eb0df463004210d3525631cf5b674b85230  /sdcard/Android/data/dev.nxnative.android.peanuts/files/packs/peanuts/XC2JP/dualscreen/local-enhancement/salvage-tables.bin
+== saves sha256 ==
+663cbb0b5e1efefbf51011b2b1d0c4065ed200b24b0f69349884453691b95916  /sdcard/Android/data/dev.nxnative.android.peanuts/files/saves/0100F3400332C000/bf2savefile.sav
+be34be127c3a6efebb78030ad5864310b73c42ec25848341d57f68d9d8eec81e  /sdcard/Android/data/dev.nxnative.android.peanuts/files/saves/0100F3400332C000/bf2option.sav

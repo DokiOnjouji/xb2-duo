@@ -1,0 +1,20 @@
+== package ==
+versionCode=34585356 minSdk=33 targetSdk=36
+versionName=1.4.2
+== load files ==
+XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.26
+== loaded module sha256 ==
+36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf  /sdcard/Android/data/dev.igawa6.edenduo/files/load/0100F3400332C000/XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.26/dualscreen/modules/android-arm64-v8a/0100F3400332C000.so
+== resources sha256 ==
+a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb  /sdcard/Android/data/dev.igawa6.edenduo/files/load/0100F3400332C000/XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.26/dualscreen/local-enhancement/doc-index.bin
+22fc9f8d300c786e374c844d5d520eb0df463004210d3525631cf5b674b85230  /sdcard/Android/data/dev.igawa6.edenduo/files/load/0100F3400332C000/XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.26/dualscreen/local-enhancement/salvage-tables.bin
+== persist sha256 after tests ==
+36ddc381fcedf4a4b56a79523d190fee646fb4f97bdc94705aedff13cfa53253  /sdcard/Android/data/dev.igawa6.edenduo/files/dualscreen/persist/0100F3400332C000/XC2-Duo_P4_Map_Preview.json
+== saves after tests ==
+6e434c894c7606c28938b17a43514c7d4cd06831d3dfcf71c775a5967599f4b4  /sdcard/Android/data/dev.igawa6.edenduo/files/nand/system/save/8000000000000010/su/avators/profiles.dat
+190fd741885b25b352c079977585331efa9452e3d41699ed407d96b6d62ee23b  /sdcard/Android/data/dev.igawa6.edenduo/files/nand/system/save/8000000000000050/settings.dat
+1223af06bc943cadd47b5256280367916dd6f8ab0995f9c2e55dd65ff9e653be  /sdcard/Android/data/dev.igawa6.edenduo/files/nand/system/save/8000000000000052/settings.dat
+4a9b318de83721991fb406e3ba49d4a829bceb839ae047a4fa86d290c33800db  /sdcard/Android/data/dev.igawa6.edenduo/files/nand/system/save/8000000000000053/settings.dat
+58cb109aaed069af1c3bef2c2d984c4c60a2f61aedb3bbba5ed68ae3f5eb5cc2  /sdcard/Android/data/dev.igawa6.edenduo/files/nand/system/save/8000000000000054/settings.dat
+be34be127c3a6efebb78030ad5864310b73c42ec25848341d57f68d9d8eec81e  /sdcard/Android/data/dev.igawa6.edenduo/files/nand/user/save/0000000000000000/D0F68E78A90F3A8CB6FF3341D59BD5BE/0100F3400332C000/bf2option.sav
+d1b2e22273b98cc5d74c180f61b9b63be14c1b4e4c98bae222d6fc86dbadac40  /sdcard/Android/data/dev.igawa6.edenduo/files/nand/user/save/0000000000000000/D0F68E78A90F3A8CB6FF3341D59BD5BE/0100F3400332C000/bf2savefile.sav

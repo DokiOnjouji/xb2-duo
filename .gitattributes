@@ -12,3 +12,7 @@
 *.png binary
 *.gz binary
 *.bin binary
+
+# Verification evidence is stored byte-exact: each evidence directory ships
+# its own SHA-256 manifest over the original logs, JSON, scripts and images.
+evidence/** -text

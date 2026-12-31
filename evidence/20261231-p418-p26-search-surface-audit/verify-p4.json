@@ -1,0 +1,3731 @@
+{
+  "schema": "xc2duo-p4-verify@3",
+  "candidate": "0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+  "bytes": 40109810,
+  "sha256": "07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11",
+  "candidate_module_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+  "catalog_sha256": "a37424bc1e4ab0018dd275bc6118dcaeb8f5eea1e6af6b89e4c2a5e2318c8500",
+  "catalog_bytes": 17312,
+  "manifest_sha256": "462dba5480442a01490bea4fff664801bb4efc9f283bbe094708596b9e3286b0",
+  "local_catalog_sha256": "8559319e948ceea8aa076a39b64f0836a1b6d2e0f359641af8ea3ad36cfca4d2",
+  "local_catalog_bytes": 1017754,
+  "doc_index_sha256": "a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb",
+  "doc_index_bytes": 424595,
+  "salvage_tables_sha256": "22fc9f8d300c786e374c844d5d520eb0df463004210d3525631cf5b674b85230",
+  "salvage_tables_bytes": 125743,
+  "budget": {
+    "baseline_formal_bytes": 16132360,
+    "candidate_bytes": 40109810,
+    "candidate_minus_formal_bytes": 23977450,
+    "catalog_bytes": 17312,
+    "manifest_bytes": 186296,
+    "point_details_bytes": 143413,
+    "point_details_deflated_bytes": 27519,
+    "ninety_source_resolution_raw_rgba_bytes": 176694352,
+    "ninety_source_resolution_raw_rgba_mib": 168.509,
+    "actual_asset_members": 129,
+    "actual_asset_raw_bytes": 190715975,
+    "actual_asset_deflated_bytes": 23819509,
+    "actual_asset_deflated_mib": 22.716,
+    "asset_compressed_budget_bytes": 25165824,
+    "total_zip_hard_cap_bytes": 41943040,
+    "two_slot_lru_raw_bytes": 10560000,
+    "tick_verify_buffer_bytes": 5280000,
+    "local_image_buffer_bytes": 360000
+  },
+  "baseline": {
+    "p3_formal_sha256": "f28e1f9162942ae4f7a0b01783f4717f81011a1ff88cc61a13719dc20ed44bb5",
+    "p3_rc1_sha256": "ddfb70b509e9297831de59ee268ac15bad4837444a198a67f4892d3879b5c79c",
+    "p3_module_sha256": "bc1dcbfe6b8ead6a921a45a7f321162cde313dccb77f7c1c36d37413e41431c7"
+  },
+  "records": [
+    [
+      "f01",
+      3,
+      1,
+      6,
+      440,
+      481,
+      1,
+      389028704,
+      "38e086f834b8"
+    ],
+    [
+      "f03",
+      3,
+      2,
+      6,
+      304,
+      160,
+      1,
+      4269588014,
+      "ed80e3a8ab9f"
+    ],
+    [
+      "f05",
+      3,
+      3,
+      6,
+      512,
+      277,
+      1,
+      824950366,
+      "57b9e7d7652b"
+    ],
+    [
+      "f06",
+      3,
+      4,
+      6,
+      176,
+      105,
+      1,
+      1587959061,
+      "315617b2ea80"
+    ],
+    [
+      "f07",
+      3,
+      5,
+      6,
+      104,
+      66,
+      1,
+      2805292649,
+      "1f7cb6596e2f"
+    ],
+    [
+      "f08",
+      3,
+      6,
+      6,
+      192,
+      84,
+      1,
+      341516269,
+      "1d860935d89a"
+    ],
+    [
+      "c03",
+      6,
+      3,
+      4,
+      1100,
+      648,
+      1,
+      4127621591,
+      "dde3ab36c984"
+    ],
+    [
+      "g02",
+      6,
+      1,
+      2,
+      1100,
+      735,
+      1,
+      3477736689,
+      "0e09516f4606"
+    ],
+    [
+      "g05",
+      6,
+      2,
+      2,
+      1100,
+      526,
+      1,
+      910293519,
+      "ce0a125c4fd5"
+    ],
+    [
+      "t11",
+      41,
+      1,
+      2,
+      1100,
+      872,
+      1,
+      3461345042,
+      "aac87788dee5"
+    ],
+    [
+      "t12",
+      41,
+      2,
+      2,
+      1100,
+      872,
+      1,
+      1064765301,
+      "ea36efe02179"
+    ],
+    [
+      "t82",
+      40,
+      1,
+      8,
+      790,
+      1200,
+      1,
+      3089363386,
+      "13006871a380"
+    ],
+    [
+      "t83",
+      40,
+      2,
+      8,
+      792,
+      1056,
+      1,
+      2275707823,
+      "b966df9bec62"
+    ],
+    [
+      "t84",
+      40,
+      3,
+      8,
+      1062,
+      1200,
+      1,
+      2794588715,
+      "4be3117c566d"
+    ],
+    [
+      "t85",
+      40,
+      4,
+      8,
+      776,
+      1022,
+      1,
+      995831786,
+      "9683ce85d7bb"
+    ],
+    [
+      "t86",
+      40,
+      5,
+      8,
+      440,
+      1061,
+      1,
+      2574304737,
+      "2fbb1aa2164e"
+    ],
+    [
+      "t87",
+      40,
+      6,
+      8,
+      464,
+      579,
+      1,
+      2430864354,
+      "0885b8a98b69"
+    ],
+    [
+      "t88",
+      40,
+      7,
+      8,
+      504,
+      915,
+      1,
+      1617504047,
+      "f4c4005b0f8d"
+    ],
+    [
+      "t89",
+      40,
+      8,
+      8,
+      576,
+      766,
+      1,
+      1466037712,
+      "1c5b768281e5"
+    ],
+    [
+      "b06",
+      0,
+      1,
+      1,
+      160,
+      100,
+      1,
+      4214746016,
+      "55d2df62b578"
+    ],
+    [
+      "b07",
+      0,
+      1,
+      1,
+      160,
+      100,
+      1,
+      525753952,
+      "919c5aa16b69"
+    ],
+    [
+      "b08",
+      0,
+      1,
+      1,
+      440,
+      296,
+      1,
+      2070301446,
+      "9afc23694a2f"
+    ],
+    [
+      "b09",
+      0,
+      1,
+      1,
+      392,
+      76,
+      1,
+      2598675318,
+      "c82ee5e66d4e"
+    ],
+    [
+      "b10",
+      0,
+      1,
+      1,
+      392,
+      180,
+      1,
+      4257404647,
+      "622ad5f6470f"
+    ],
+    [
+      "b13",
+      0,
+      1,
+      1,
+      296,
+      407,
+      1,
+      4215913266,
+      "0c2024ff72b3"
+    ],
+    [
+      "b14",
+      0,
+      1,
+      1,
+      296,
+      461,
+      1,
+      2192765195,
+      "9808bddb945a"
+    ],
+    [
+      "b16",
+      0,
+      1,
+      1,
+      1100,
+      648,
+      1,
+      3345570262,
+      "883b489220f8"
+    ],
+    [
+      "b17",
+      0,
+      1,
+      1,
+      1100,
+      820,
+      1,
+      1619230904,
+      "7d3319e78427"
+    ],
+    [
+      "b19",
+      0,
+      1,
+      1,
+      1100,
+      735,
+      1,
+      1934000536,
+      "e535610af401"
+    ],
+    [
+      "b21",
+      0,
+      1,
+      1,
+      120,
+      170,
+      1,
+      3297156030,
+      "05955df56374"
+    ],
+    [
+      "b22",
+      0,
+      1,
+      1,
+      336,
+      534,
+      1,
+      3250014290,
+      "6045ed8882db"
+    ],
+    [
+      "b23",
+      0,
+      1,
+      1,
+      584,
+      356,
+      1,
+      3214466157,
+      "60391549021e"
+    ],
+    [
+      "b24",
+      0,
+      1,
+      1,
+      520,
+      270,
+      1,
+      2946803503,
+      "1c0d45b557a9"
+    ],
+    [
+      "b25",
+      0,
+      1,
+      1,
+      401,
+      1200,
+      1,
+      1102362096,
+      "47bdb4110cc2"
+    ],
+    [
+      "b26",
+      0,
+      1,
+      1,
+      968,
+      435,
+      1,
+      3083852210,
+      "a6b9daba6053"
+    ],
+    [
+      "b27",
+      0,
+      1,
+      1,
+      728,
+      503,
+      1,
+      2010574800,
+      "1a01606506bc"
+    ],
+    [
+      "b28",
+      0,
+      1,
+      1,
+      184,
+      654,
+      1,
+      349965732,
+      "318a788fcc27"
+    ],
+    [
+      "b29",
+      0,
+      1,
+      1,
+      400,
+      432,
+      1,
+      1199486563,
+      "08b3a879e09d"
+    ],
+    [
+      "b30",
+      0,
+      1,
+      1,
+      892,
+      1200,
+      1,
+      2639726373,
+      "f9b4052ded67"
+    ],
+    [
+      "b31",
+      0,
+      1,
+      1,
+      200,
+      789,
+      1,
+      3471322263,
+      "bd4d826771d3"
+    ],
+    [
+      "b32",
+      0,
+      1,
+      1,
+      1100,
+      585,
+      1,
+      1535323024,
+      "84f5d2a3660c"
+    ],
+    [
+      "b33",
+      0,
+      1,
+      1,
+      287,
+      1200,
+      1,
+      2486670677,
+      "5954af88e193"
+    ],
+    [
+      "b34",
+      0,
+      1,
+      1,
+      287,
+      1200,
+      1,
+      2113828999,
+      "d4220f5ce131"
+    ],
+    [
+      "b35",
+      0,
+      1,
+      1,
+      120,
+      540,
+      1,
+      403852470,
+      "7340492b082b"
+    ],
+    [
+      "b36",
+      0,
+      1,
+      1,
+      832,
+      560,
+      1,
+      2122872720,
+      "05304293306e"
+    ],
+    [
+      "b37",
+      0,
+      1,
+      1,
+      1000,
+      600,
+      1,
+      3885136157,
+      "dd20ef47eac0"
+    ],
+    [
+      "b38",
+      0,
+      1,
+      1,
+      968,
+      809,
+      1,
+      746692533,
+      "7da46bbb3c4f"
+    ],
+    [
+      "b39",
+      0,
+      1,
+      1,
+      990,
+      1200,
+      1,
+      644524392,
+      "02673b5ad25b"
+    ],
+    [
+      "b40",
+      0,
+      1,
+      1,
+      1100,
+      802,
+      1,
+      989903644,
+      "5ad09e268278"
+    ],
+    [
+      "b41",
+      0,
+      1,
+      1,
+      1100,
+      860,
+      1,
+      2167650233,
+      "ad99404b695f"
+    ],
+    [
+      "b42",
+      0,
+      1,
+      1,
+      735,
+      1200,
+      1,
+      2154654849,
+      "0b218f14db18"
+    ],
+    [
+      "b43",
+      0,
+      1,
+      1,
+      1100,
+      672,
+      1,
+      907140444,
+      "18e8f4f8aeb5"
+    ],
+    [
+      "b44",
+      0,
+      1,
+      1,
+      600,
+      920,
+      1,
+      1763114379,
+      "8b7a3fa52654"
+    ],
+    [
+      "b45",
+      0,
+      1,
+      1,
+      1100,
+      413,
+      1,
+      513386371,
+      "9aed0715c007"
+    ],
+    [
+      "b46",
+      0,
+      1,
+      1,
+      224,
+      501,
+      1,
+      2256562670,
+      "67063a2f48ee"
+    ],
+    [
+      "b47",
+      0,
+      1,
+      1,
+      960,
+      1200,
+      1,
+      2492842402,
+      "cb63c921ed03"
+    ],
+    [
+      "b48",
+      0,
+      1,
+      1,
+      1100,
+      1055,
+      1,
+      1335242583,
+      "4aa4098cfa63"
+    ],
+    [
+      "b49",
+      0,
+      1,
+      1,
+      1100,
+      269,
+      1,
+      1275265568,
+      "65584620d5a0"
+    ],
+    [
+      "b50",
+      0,
+      1,
+      1,
+      464,
+      456,
+      1,
+      3446150572,
+      "75fcc1a88478"
+    ],
+    [
+      "b51",
+      0,
+      1,
+      1,
+      400,
+      240,
+      1,
+      2135304420,
+      "625de106e53f"
+    ],
+    [
+      "b52",
+      0,
+      1,
+      1,
+      264,
+      240,
+      1,
+      3742662327,
+      "095c72a1d2e5"
+    ],
+    [
+      "b53",
+      0,
+      1,
+      1,
+      680,
+      240,
+      1,
+      3571802773,
+      "420c3cdf7162"
+    ],
+    [
+      "b54",
+      0,
+      1,
+      1,
+      400,
+      240,
+      1,
+      3420085440,
+      "ce76eafe823c"
+    ],
+    [
+      "b55",
+      0,
+      1,
+      1,
+      1100,
+      877,
+      1,
+      2905964040,
+      "92bc10250aa1"
+    ],
+    [
+      "b56",
+      0,
+      1,
+      1,
+      1100,
+      1047,
+      1,
+      4197811488,
+      "1b96b7073f80"
+    ],
+    [
+      "b57",
+      0,
+      1,
+      1,
+      664,
+      800,
+      1,
+      2680053347,
+      "f11d0effb8d2"
+    ],
+    [
+      "b58",
+      0,
+      1,
+      1,
+      1100,
+      910,
+      1,
+      3951278424,
+      "f834adf85d10"
+    ],
+    [
+      "b59",
+      0,
+      1,
+      1,
+      360,
+      758,
+      1,
+      3137812874,
+      "989e74332e6a"
+    ],
+    [
+      "b60",
+      0,
+      1,
+      1,
+      243,
+      1200,
+      1,
+      3063285599,
+      "dd494f5db085"
+    ],
+    [
+      "b61",
+      0,
+      1,
+      1,
+      688,
+      857,
+      1,
+      1434140330,
+      "bfb73e8019f7"
+    ],
+    [
+      "b62",
+      0,
+      1,
+      1,
+      807,
+      1200,
+      1,
+      2604618831,
+      "4ca43e82f8ed"
+    ],
+    [
+      "b63",
+      0,
+      1,
+      1,
+      472,
+      1098,
+      1,
+      2366751138,
+      "2c399103afa7"
+    ],
+    [
+      "b64",
+      0,
+      1,
+      1,
+      684,
+      1200,
+      1,
+      3300793574,
+      "063044ce843b"
+    ],
+    [
+      "b65",
+      0,
+      1,
+      1,
+      696,
+      484,
+      1,
+      1612906190,
+      "34c53c7b6aa0"
+    ],
+    [
+      "b66",
+      0,
+      1,
+      1,
+      696,
+      484,
+      1,
+      1655518243,
+      "7086e3930fc6"
+    ],
+    [
+      "b67",
+      0,
+      1,
+      1,
+      248,
+      197,
+      1,
+      2412776442,
+      "61fccc989c1d"
+    ],
+    [
+      "b68",
+      0,
+      1,
+      1,
+      502,
+      1200,
+      1,
+      945118117,
+      "32fb4a46b772"
+    ],
+    [
+      "b69",
+      0,
+      1,
+      1,
+      768,
+      1015,
+      1,
+      3311822395,
+      "1ee21bb686ba"
+    ],
+    [
+      "b70",
+      0,
+      1,
+      1,
+      872,
+      1130,
+      1,
+      3457834637,
+      "f783f4761390"
+    ],
+    [
+      "b71",
+      0,
+      1,
+      1,
+      560,
+      367,
+      1,
+      2809862711,
+      "b6c8c426ab86"
+    ],
+    [
+      "b72",
+      0,
+      1,
+      1,
+      296,
+      260,
+      1,
+      2367075746,
+      "adedae6d797c"
+    ],
+    [
+      "b73",
+      0,
+      1,
+      1,
+      552,
+      657,
+      1,
+      1799616831,
+      "7cc4cadb669e"
+    ],
+    [
+      "b74",
+      0,
+      1,
+      1,
+      632,
+      1020,
+      1,
+      3623258291,
+      "e1985c916f59"
+    ],
+    [
+      "b75",
+      0,
+      1,
+      1,
+      1100,
+      476,
+      1,
+      4010072679,
+      "db6204d8ecca"
+    ],
+    [
+      "b76",
+      0,
+      1,
+      1,
+      680,
+      561,
+      1,
+      239888135,
+      "0710e2df24d4"
+    ],
+    [
+      "b77",
+      0,
+      1,
+      1,
+      816,
+      218,
+      1,
+      2712102291,
+      "de0dd4bbba0a"
+    ],
+    [
+      "b78",
+      0,
+      1,
+      1,
+      240,
+      860,
+      1,
+      3985161104,
+      "df6d798352a4"
+    ],
+    [
+      "b79",
+      0,
+      1,
+      1,
+      775,
+      1200,
+      1,
+      4271221116,
+      "16503d9b3a11"
+    ],
+    [
+      "b80",
+      0,
+      1,
+      1,
+      904,
+      800,
+      1,
+      3898154525,
+      "1a689663c5ad"
+    ],
+    [
+      "b81",
+      0,
+      1,
+      1,
+      1100,
+      1153,
+      1,
+      2428683167,
+      "1f0ec204da3e"
+    ]
+  ],
+  "local_records": [
+    {
+      "id": 3208,
+      "title": "焰",
+      "flags": 0,
+      "bytes": 11005,
+      "image": false
+    },
+    {
+      "id": 3211,
+      "title": "焰/牵绊圆环",
+      "flags": 0,
+      "bytes": 4177,
+      "image": false
+    },
+    {
+      "id": 3212,
+      "title": "光",
+      "flags": 0,
+      "bytes": 9007,
+      "image": false
+    },
+    {
+      "id": 3213,
+      "title": "光/牵绊圆环",
+      "flags": 0,
+      "bytes": 4164,
+      "image": false
+    },
+    {
+      "id": 3214,
+      "title": "白虎",
+      "flags": 0,
+      "bytes": 8532,
+      "image": false
+    },
+    {
+      "id": 3216,
+      "title": "花JS",
+      "flags": 0,
+      "bytes": 8679,
+      "image": false
+    },
+    {
+      "id": 3217,
+      "title": "花JS/牵绊圆环",
+      "flags": 0,
+      "bytes": 4088,
+      "image": false
+    },
+    {
+      "id": 3218,
+      "title": "白虎/牵绊圆环",
+      "flags": 0,
+      "bytes": 4177,
+      "image": false
+    },
+    {
+      "id": 3219,
+      "title": "花JK",
+      "flags": 0,
+      "bytes": 8643,
+      "image": false
+    },
+    {
+      "id": 3222,
+      "title": "第1000次迟到",
+      "flags": 0,
+      "bytes": 1045,
+      "image": false
+    },
+    {
+      "id": 3226,
+      "title": "捉迷藏",
+      "flags": 0,
+      "bytes": 699,
+      "image": false
+    },
+    {
+      "id": 3227,
+      "title": "下落不明的诺彭",
+      "flags": 0,
+      "bytes": 983,
+      "image": false
+    },
+    {
+      "id": 3228,
+      "title": "不会游泳的少年",
+      "flags": 0,
+      "bytes": 660,
+      "image": false
+    },
+    {
+      "id": 3229,
+      "title": "丢失的宝物",
+      "flags": 0,
+      "bytes": 825,
+      "image": false
+    },
+    {
+      "id": 3230,
+      "title": "乌摩恩重振旗鼓",
+      "flags": 0,
+      "bytes": 1208,
+      "image": false
+    },
+    {
+      "id": 3231,
+      "title": "人人最初都是新手",
+      "flags": 0,
+      "bytes": 961,
+      "image": false
+    },
+    {
+      "id": 3232,
+      "title": "佣兵团的模仿者",
+      "flags": 0,
+      "bytes": 805,
+      "image": false
+    },
+    {
+      "id": 3233,
+      "title": "佣兵的规矩",
+      "flags": 0,
+      "bytes": 1249,
+      "image": false
+    },
+    {
+      "id": 3234,
+      "title": "侦察兵",
+      "flags": 0,
+      "bytes": 1563,
+      "image": false
+    },
+    {
+      "id": 3235,
+      "title": "冻成冰块的御刃者",
+      "flags": 0,
+      "bytes": 685,
+      "image": false
+    },
+    {
+      "id": 3236,
+      "title": "凯尼蒂亚的烦恼",
+      "flags": 0,
+      "bytes": 580,
+      "image": false
+    },
+    {
+      "id": 3237,
+      "title": "切磋比试",
+      "flags": 0,
+      "bytes": 1368,
+      "image": false
+    },
+    {
+      "id": 3238,
+      "title": "到货时间未定",
+      "flags": 0,
+      "bytes": 651,
+      "image": false
+    },
+    {
+      "id": 3239,
+      "title": "制作迷恋药",
+      "flags": 0,
+      "bytes": 777,
+      "image": false
+    },
+    {
+      "id": 3240,
+      "title": "光天化日",
+      "flags": 0,
+      "bytes": 1048,
+      "image": false
+    },
+    {
+      "id": 3241,
+      "title": "再会",
+      "flags": 1,
+      "bytes": 2127,
+      "image": true
+    },
+    {
+      "id": 3242,
+      "title": "协助执笔",
+      "flags": 0,
+      "bytes": 1280,
+      "image": false
+    },
+    {
+      "id": 3243,
+      "title": "协助煮饭",
+      "flags": 0,
+      "bytes": 792,
+      "image": false
+    },
+    {
+      "id": 3244,
+      "title": "双亲之仇",
+      "flags": 1,
+      "bytes": 2118,
+      "image": true
+    },
+    {
+      "id": 3245,
+      "title": "反帝国组织的调查",
+      "flags": 0,
+      "bytes": 1645,
+      "image": false
+    },
+    {
+      "id": 3246,
+      "title": "古代诺彭族的壁画",
+      "flags": 0,
+      "bytes": 1840,
+      "image": false
+    },
+    {
+      "id": 3247,
+      "title": "名流帽",
+      "flags": 0,
+      "bytes": 1693,
+      "image": false
+    },
+    {
+      "id": 3248,
+      "title": "向帝都进发",
+      "flags": 0,
+      "bytes": 570,
+      "image": false
+    },
+    {
+      "id": 3249,
+      "title": "善有善报",
+      "flags": 0,
+      "bytes": 642,
+      "image": false
+    },
+    {
+      "id": 3250,
+      "title": "回忆中的什锦面",
+      "flags": 0,
+      "bytes": 667,
+      "image": false
+    },
+    {
+      "id": 3251,
+      "title": "圣歌队的梅丽卡",
+      "flags": 0,
+      "bytes": 776,
+      "image": false
+    },
+    {
+      "id": 3252,
+      "title": "在世界树遇难",
+      "flags": 0,
+      "bytes": 1110,
+      "image": false
+    },
+    {
+      "id": 3253,
+      "title": "壁画之谜",
+      "flags": 1,
+      "bytes": 2435,
+      "image": true
+    },
+    {
+      "id": 3254,
+      "title": "好搭档",
+      "flags": 0,
+      "bytes": 593,
+      "image": false
+    },
+    {
+      "id": 3255,
+      "title": "宫比罗的过去·共和国篇",
+      "flags": 0,
+      "bytes": 434,
+      "image": false
+    },
+    {
+      "id": 3256,
+      "title": "宫比罗的过去·幻之国篇",
+      "flags": 0,
+      "bytes": 606,
+      "image": false
+    },
+    {
+      "id": 3257,
+      "title": "宫比罗的过去·群岛篇",
+      "flags": 0,
+      "bytes": 632,
+      "image": false
+    },
+    {
+      "id": 3258,
+      "title": "宫比罗的过去·遗迹篇",
+      "flags": 0,
+      "bytes": 729,
+      "image": false
+    },
+    {
+      "id": 3259,
+      "title": "家具工匠的烦恼",
+      "flags": 1,
+      "bytes": 1010,
+      "image": true
+    },
+    {
+      "id": 3260,
+      "title": "小小战争",
+      "flags": 1,
+      "bytes": 719,
+      "image": true
+    },
+    {
+      "id": 3261,
+      "title": "少年与孩子王",
+      "flags": 0,
+      "bytes": 649,
+      "image": false
+    },
+    {
+      "id": 3262,
+      "title": "少年的倔强",
+      "flags": 0,
+      "bytes": 990,
+      "image": false
+    },
+    {
+      "id": 3263,
+      "title": "尤迪肯姆的遗产",
+      "flags": 0,
+      "bytes": 820,
+      "image": false
+    },
+    {
+      "id": 3264,
+      "title": "学校",
+      "flags": 0,
+      "bytes": 2159,
+      "image": false
+    },
+    {
+      "id": 3265,
+      "title": "寻找历史老师",
+      "flags": 1,
+      "bytes": 1060,
+      "image": true
+    },
+    {
+      "id": 3266,
+      "title": "寻找国语·文学的老师",
+      "flags": 1,
+      "bytes": 884,
+      "image": true
+    },
+    {
+      "id": 3267,
+      "title": "寻找科学·数学的老师",
+      "flags": 1,
+      "bytes": 1042,
+      "image": true
+    },
+    {
+      "id": 3268,
+      "title": "工匠的灾难",
+      "flags": 0,
+      "bytes": 1114,
+      "image": false
+    },
+    {
+      "id": 3269,
+      "title": "巨匠的饰品",
+      "flags": 0,
+      "bytes": 787,
+      "image": false
+    },
+    {
+      "id": 3270,
+      "title": "巨神兽的研究者",
+      "flags": 0,
+      "bytes": 1140,
+      "image": false
+    },
+    {
+      "id": 3271,
+      "title": "巴恩的报复",
+      "flags": 1,
+      "bytes": 1126,
+      "image": true
+    },
+    {
+      "id": 3272,
+      "title": "巴恩的秘密财产！？",
+      "flags": 0,
+      "bytes": 1678,
+      "image": false
+    },
+    {
+      "id": 3273,
+      "title": "废弃工厂探险团",
+      "flags": 1,
+      "bytes": 1208,
+      "image": true
+    },
+    {
+      "id": 3274,
+      "title": "花JD",
+      "flags": 0,
+      "bytes": 8906,
+      "image": false
+    },
+    {
+      "id": 3275,
+      "title": "弄坏起重机的人是谁",
+      "flags": 0,
+      "bytes": 1183,
+      "image": false
+    },
+    {
+      "id": 3276,
+      "title": "式的密码调查",
+      "flags": 0,
+      "bytes": 848,
+      "image": false
+    },
+    {
+      "id": 3277,
+      "title": "花JD/牵绊圆环",
+      "flags": 0,
+      "bytes": 4227,
+      "image": false
+    },
+    {
+      "id": 3278,
+      "title": "朱雀",
+      "flags": 0,
+      "bytes": 8425,
+      "image": false
+    },
+    {
+      "id": 3279,
+      "title": "朱雀/牵绊圆环",
+      "flags": 0,
+      "bytes": 4034,
+      "image": false
+    },
+    {
+      "id": 3280,
+      "title": "迦具土",
+      "flags": 0,
+      "bytes": 7883,
+      "image": false
+    },
+    {
+      "id": 3281,
+      "title": "打倒比汉克",
+      "flags": 0,
+      "bytes": 564,
+      "image": false
+    },
+    {
+      "id": 3282,
+      "title": "打倒瓦甘",
+      "flags": 0,
+      "bytes": 597,
+      "image": false
+    },
+    {
+      "id": 3283,
+      "title": "打倒阿罗达",
+      "flags": 0,
+      "bytes": 601,
+      "image": false
+    },
+    {
+      "id": 3284,
+      "title": "迦具土/牵绊圆环",
+      "flags": 0,
+      "bytes": 3909,
+      "image": false
+    },
+    {
+      "id": 3285,
+      "title": "打捞员之王",
+      "flags": 1,
+      "bytes": 1492,
+      "image": true
+    },
+    {
+      "id": 3286,
+      "title": "彩歌",
+      "flags": 0,
+      "bytes": 7740,
+      "image": false
+    },
+    {
+      "id": 3287,
+      "title": "彩歌/牵绊圆环",
+      "flags": 0,
+      "bytes": 3740,
+      "image": false
+    },
+    {
+      "id": 3288,
+      "title": "尼娅",
+      "flags": 0,
+      "bytes": 8250,
+      "image": false
+    },
+    {
+      "id": 3289,
+      "title": "托里格基地前的骚动",
+      "flags": 0,
+      "bytes": 634,
+      "image": false
+    },
+    {
+      "id": 3290,
+      "title": "托里格的起重机破坏事件",
+      "flags": 0,
+      "bytes": 752,
+      "image": false
+    },
+    {
+      "id": 3291,
+      "title": "尼娅/牵绊圆环",
+      "flags": 0,
+      "bytes": 4431,
+      "image": false
+    },
+    {
+      "id": 3292,
+      "title": "绵津见",
+      "flags": 0,
+      "bytes": 7922,
+      "image": false
+    },
+    {
+      "id": 3293,
+      "title": "托里格警卫团的委托",
+      "flags": 1,
+      "bytes": 1075,
+      "image": true
+    },
+    {
+      "id": 3294,
+      "title": "托里格镇的起重机修理",
+      "flags": 0,
+      "bytes": 587,
+      "image": false
+    },
+    {
+      "id": 3295,
+      "title": "绵津见/牵绊圆环",
+      "flags": 0,
+      "bytes": 3641,
+      "image": false
+    },
+    {
+      "id": 3296,
+      "title": "扩散传言",
+      "flags": 0,
+      "bytes": 1950,
+      "image": false
+    },
+    {
+      "id": 3297,
+      "title": "抛弃故乡",
+      "flags": 1,
+      "bytes": 1351,
+      "image": true
+    },
+    {
+      "id": 3298,
+      "title": "艾尔玛",
+      "flags": 0,
+      "bytes": 10558,
+      "image": false
+    },
+    {
+      "id": 3299,
+      "title": "护送货物",
+      "flags": 0,
+      "bytes": 1010,
+      "image": false
+    },
+    {
+      "id": 3300,
+      "title": "抱头烦恼的商人",
+      "flags": 0,
+      "bytes": 750,
+      "image": false
+    },
+    {
+      "id": 3301,
+      "title": "持续运转的系统",
+      "flags": 0,
+      "bytes": 519,
+      "image": false
+    },
+    {
+      "id": 3302,
+      "title": "搜寻密探",
+      "flags": 0,
+      "bytes": 1013,
+      "image": false
+    },
+    {
+      "id": 3303,
+      "title": "改造云海罗盘",
+      "flags": 0,
+      "bytes": 805,
+      "image": false
+    },
+    {
+      "id": 3304,
+      "title": "无凭无据的疑心",
+      "flags": 0,
+      "bytes": 713,
+      "image": false
+    },
+    {
+      "id": 3305,
+      "title": "斯佩比亚温泉旅行",
+      "flags": 0,
+      "bytes": 1135,
+      "image": false
+    },
+    {
+      "id": 3306,
+      "title": "最棒的佣兵团",
+      "flags": 0,
+      "bytes": 1494,
+      "image": false
+    },
+    {
+      "id": 3307,
+      "title": "梅尔可利贝的强敌",
+      "flags": 0,
+      "bytes": 1113,
+      "image": false
+    },
+    {
+      "id": 3308,
+      "title": "母女和无赖",
+      "flags": 0,
+      "bytes": 511,
+      "image": false
+    },
+    {
+      "id": 3309,
+      "title": "汇款流程",
+      "flags": 0,
+      "bytes": 1361,
+      "image": false
+    },
+    {
+      "id": 3310,
+      "title": "八重切",
+      "flags": 0,
+      "bytes": 10275,
+      "image": false
+    },
+    {
+      "id": 3311,
+      "title": "洁尔奈与肖恩",
+      "flags": 1,
+      "bytes": 580,
+      "image": true
+    },
+    {
+      "id": 3312,
+      "title": "深受欢迎的糕点师",
+      "flags": 0,
+      "bytes": 916,
+      "image": false
+    },
+    {
+      "id": 3313,
+      "title": "深夜中的食堂",
+      "flags": 0,
+      "bytes": 846,
+      "image": false
+    },
+    {
+      "id": 3314,
+      "title": "清理怪物1",
+      "flags": 0,
+      "bytes": 427,
+      "image": false
+    },
+    {
+      "id": 3315,
+      "title": "清理怪物2",
+      "flags": 0,
+      "bytes": 439,
+      "image": false
+    },
+    {
+      "id": 3316,
+      "title": "清理怪物3",
+      "flags": 0,
+      "bytes": 457,
+      "image": false
+    },
+    {
+      "id": 3317,
+      "title": "满载增幅器的沉船",
+      "flags": 0,
+      "bytes": 767,
+      "image": false
+    },
+    {
+      "id": 3318,
+      "title": "火鸡人讨伐",
+      "flags": 0,
+      "bytes": 632,
+      "image": false
+    },
+    {
+      "id": 3319,
+      "title": "物资危机",
+      "flags": 0,
+      "bytes": 1431,
+      "image": false
+    },
+    {
+      "id": 3320,
+      "title": "八重切/牵绊圆环",
+      "flags": 0,
+      "bytes": 5291,
+      "image": false
+    },
+    {
+      "id": 3321,
+      "title": "生态调查",
+      "flags": 0,
+      "bytes": 605,
+      "image": false
+    },
+    {
+      "id": 3322,
+      "title": "神秘便笺",
+      "flags": 1,
+      "bytes": 795,
+      "image": true
+    },
+    {
+      "id": 3323,
+      "title": "神秘的启动代码",
+      "flags": 0,
+      "bytes": 1136,
+      "image": false
+    },
+    {
+      "id": 3324,
+      "title": "菲奥伦",
+      "flags": 0,
+      "bytes": 9655,
+      "image": false
+    },
+    {
+      "id": 3325,
+      "title": "离别赠礼",
+      "flags": 0,
+      "bytes": 1788,
+      "image": false
+    },
+    {
+      "id": 3326,
+      "title": "第一次旅行",
+      "flags": 0,
+      "bytes": 641,
+      "image": false
+    },
+    {
+      "id": 3327,
+      "title": "紧急情况！？",
+      "flags": 0,
+      "bytes": 1108,
+      "image": false
+    },
+    {
+      "id": 3328,
+      "title": "繁星之夜",
+      "flags": 0,
+      "bytes": 1368,
+      "image": false
+    },
+    {
+      "id": 3329,
+      "title": "考尔的病",
+      "flags": 0,
+      "bytes": 1900,
+      "image": false
+    },
+    {
+      "id": 3330,
+      "title": "花的魔改造",
+      "flags": 0,
+      "bytes": 1646,
+      "image": false
+    },
+    {
+      "id": 3331,
+      "title": "菲奥伦/牵绊圆环",
+      "flags": 0,
+      "bytes": 4769,
+      "image": false
+    },
+    {
+      "id": 3332,
+      "title": "莫尔斯的特产",
+      "flags": 0,
+      "bytes": 935,
+      "image": false
+    },
+    {
+      "id": 3333,
+      "title": "被偷走的回忆",
+      "flags": 0,
+      "bytes": 744,
+      "image": false
+    },
+    {
+      "id": 3334,
+      "title": "走在前面的她",
+      "flags": 0,
+      "bytes": 952,
+      "image": false
+    },
+    {
+      "id": 3335,
+      "title": "过去的光辉",
+      "flags": 0,
+      "bytes": 592,
+      "image": false
+    },
+    {
+      "id": 3336,
+      "title": "迈向佣兵团的顶点",
+      "flags": 0,
+      "bytes": 575,
+      "image": false
+    },
+    {
+      "id": 3337,
+      "title": "这样就好嗼",
+      "flags": 0,
+      "bytes": 771,
+      "image": false
+    },
+    {
+      "id": 3338,
+      "title": "追求新天地",
+      "flags": 0,
+      "bytes": 993,
+      "image": false
+    },
+    {
+      "id": 3339,
+      "title": "追踪机密文件！",
+      "flags": 0,
+      "bytes": 1069,
+      "image": false
+    },
+    {
+      "id": 3340,
+      "title": "遭受袭击的诺彭商人",
+      "flags": 0,
+      "bytes": 611,
+      "image": false
+    },
+    {
+      "id": 3341,
+      "title": "铁匠的爱好",
+      "flags": 0,
+      "bytes": 795,
+      "image": false
+    },
+    {
+      "id": 3342,
+      "title": "长不大的蔬菜",
+      "flags": 0,
+      "bytes": 1316,
+      "image": false
+    },
+    {
+      "id": 3343,
+      "title": "阿伐利缇亚的真相",
+      "flags": 0,
+      "bytes": 1637,
+      "image": false
+    },
+    {
+      "id": 3344,
+      "title": "阿卡狄亚的教义",
+      "flags": 0,
+      "bytes": 776,
+      "image": false
+    },
+    {
+      "id": 3345,
+      "title": "集合吧！诺彭币",
+      "flags": 1,
+      "bytes": 1928,
+      "image": true
+    },
+    {
+      "id": 3346,
+      "title": "音讯不明",
+      "flags": 0,
+      "bytes": 1805,
+      "image": false
+    },
+    {
+      "id": 3347,
+      "title": "飞向憧憬的天空",
+      "flags": 0,
+      "bytes": 1093,
+      "image": false
+    },
+    {
+      "id": 3348,
+      "title": "鲜艳的水果馅饼",
+      "flags": 1,
+      "bytes": 906,
+      "image": true
+    },
+    {
+      "id": 3349,
+      "title": "鲜艳的颜料",
+      "flags": 0,
+      "bytes": 624,
+      "image": false
+    },
+    {
+      "id": 3350,
+      "title": "搜寻吉西西",
+      "flags": 0,
+      "bytes": 698,
+      "image": false
+    },
+    {
+      "id": 3351,
+      "title": "搜寻奥莱克",
+      "flags": 0,
+      "bytes": 683,
+      "image": false
+    },
+    {
+      "id": 3352,
+      "title": "搜寻萨拉夫",
+      "flags": 0,
+      "bytes": 673,
+      "image": false
+    },
+    {
+      "id": 3353,
+      "title": "乌摩恩的船",
+      "flags": 0,
+      "bytes": 692,
+      "image": false
+    },
+    {
+      "id": 3354,
+      "title": "凡达姆的意志",
+      "flags": 0,
+      "bytes": 566,
+      "image": false
+    },
+    {
+      "id": 3355,
+      "title": "尼娅的情报收集",
+      "flags": 0,
+      "bytes": 552,
+      "image": false
+    },
+    {
+      "id": 3356,
+      "title": "巴恩的阴谋",
+      "flags": 0,
+      "bytes": 622,
+      "image": false
+    },
+    {
+      "id": 3357,
+      "title": "获得完美测距传感器",
+      "flags": 0,
+      "bytes": 577,
+      "image": false
+    },
+    {
+      "id": 3358,
+      "title": "获得转轮连接器",
+      "flags": 0,
+      "bytes": 533,
+      "image": false
+    },
+    {
+      "id": 3359,
+      "title": "菊的去向",
+      "flags": 0,
+      "bytes": 1103,
+      "image": false
+    },
+    {
+      "id": 3360,
+      "title": "追逐扒手少年",
+      "flags": 0,
+      "bytes": 686,
+      "image": false
+    },
+    {
+      "id": 3361,
+      "title": "重要工作之前",
+      "flags": 0,
+      "bytes": 748,
+      "image": false
+    },
+    {
+      "id": 3374,
+      "title": "一窝之鸟",
+      "flags": 1,
+      "bytes": 1701,
+      "image": true
+    },
+    {
+      "id": 3375,
+      "title": "七冰的挑战",
+      "flags": 0,
+      "bytes": 2470,
+      "image": false
+    },
+    {
+      "id": 3376,
+      "title": "久旱逢甘霖",
+      "flags": 0,
+      "bytes": 1404,
+      "image": false
+    },
+    {
+      "id": 3377,
+      "title": "云伴月 风拂花",
+      "flags": 0,
+      "bytes": 1412,
+      "image": false
+    },
+    {
+      "id": 3378,
+      "title": "人造的生命",
+      "flags": 0,
+      "bytes": 1197,
+      "image": false
+    },
+    {
+      "id": 3379,
+      "title": "余恨",
+      "flags": 0,
+      "bytes": 1093,
+      "image": false
+    },
+    {
+      "id": 3380,
+      "title": "制裁",
+      "flags": 0,
+      "bytes": 2004,
+      "image": false
+    },
+    {
+      "id": 3381,
+      "title": "全新的力量",
+      "flags": 0,
+      "bytes": 1611,
+      "image": false
+    },
+    {
+      "id": 3382,
+      "title": "回归自然",
+      "flags": 0,
+      "bytes": 1586,
+      "image": false
+    },
+    {
+      "id": 3383,
+      "title": "安稳",
+      "flags": 0,
+      "bytes": 1767,
+      "image": false
+    },
+    {
+      "id": 3384,
+      "title": "帝国军人纽兹",
+      "flags": 0,
+      "bytes": 1895,
+      "image": false
+    },
+    {
+      "id": 3385,
+      "title": "异刃的记忆",
+      "flags": 0,
+      "bytes": 1087,
+      "image": false
+    },
+    {
+      "id": 3386,
+      "title": "怪物之心",
+      "flags": 0,
+      "bytes": 1828,
+      "image": false
+    },
+    {
+      "id": 3387,
+      "title": "恋爱是剧毒",
+      "flags": 0,
+      "bytes": 1493,
+      "image": false
+    },
+    {
+      "id": 3388,
+      "title": "意识临界",
+      "flags": 0,
+      "bytes": 1241,
+      "image": false
+    },
+    {
+      "id": 3389,
+      "title": "星织与水分",
+      "flags": 0,
+      "bytes": 1461,
+      "image": false
+    },
+    {
+      "id": 3390,
+      "title": "最凶恶",
+      "flags": 1,
+      "bytes": 2288,
+      "image": true
+    },
+    {
+      "id": 3391,
+      "title": "束缚",
+      "flags": 0,
+      "bytes": 1671,
+      "image": false
+    },
+    {
+      "id": 3392,
+      "title": "核心水晶猎手",
+      "flags": 0,
+      "bytes": 1173,
+      "image": false
+    },
+    {
+      "id": 3393,
+      "title": "正义的火焰",
+      "flags": 1,
+      "bytes": 2586,
+      "image": true
+    },
+    {
+      "id": 3394,
+      "title": "永久不变的精神",
+      "flags": 0,
+      "bytes": 2614,
+      "image": false
+    },
+    {
+      "id": 3395,
+      "title": "流言怪圈",
+      "flags": 0,
+      "bytes": 916,
+      "image": false
+    },
+    {
+      "id": 3397,
+      "title": "爱好才是最好的老师",
+      "flags": 0,
+      "bytes": 1738,
+      "image": false
+    },
+    {
+      "id": 3398,
+      "title": "王的威光",
+      "flags": 0,
+      "bytes": 1560,
+      "image": false
+    },
+    {
+      "id": 3399,
+      "title": "宫比罗",
+      "flags": 0,
+      "bytes": 8711,
+      "image": false
+    },
+    {
+      "id": 3400,
+      "title": "宫比罗/牵绊圆环",
+      "flags": 0,
+      "bytes": 4149,
+      "image": false
+    },
+    {
+      "id": 3401,
+      "title": "宫比罗(觉醒)",
+      "flags": 0,
+      "bytes": 6579,
+      "image": false
+    },
+    {
+      "id": 3402,
+      "title": "宫比罗(觉醒)/牵绊圆环",
+      "flags": 0,
+      "bytes": 3687,
+      "image": false
+    },
+    {
+      "id": 3403,
+      "title": "玛瑙的意志",
+      "flags": 1,
+      "bytes": 4551,
+      "image": true
+    },
+    {
+      "id": 3404,
+      "title": "祸兮福兮",
+      "flags": 0,
+      "bytes": 1904,
+      "image": false
+    },
+    {
+      "id": 3405,
+      "title": "芙涅克斯冒险谭",
+      "flags": 0,
+      "bytes": 1780,
+      "image": false
+    },
+    {
+      "id": 3406,
+      "title": "红莲",
+      "flags": 0,
+      "bytes": 9472,
+      "image": false
+    },
+    {
+      "id": 3407,
+      "title": "红莲/牵绊圆环",
+      "flags": 0,
+      "bytes": 4303,
+      "image": false
+    },
+    {
+      "id": 3408,
+      "title": "诺彭族的英雄",
+      "flags": 0,
+      "bytes": 1583,
+      "image": false
+    },
+    {
+      "id": 3409,
+      "title": "花巴斯塔",
+      "flags": 0,
+      "bytes": 8869,
+      "image": false
+    },
+    {
+      "id": 3410,
+      "title": "金钱总是留不住？",
+      "flags": 0,
+      "bytes": 1882,
+      "image": false
+    },
+    {
+      "id": 3411,
+      "title": "花巴斯塔/牵绊圆环",
+      "flags": 0,
+      "bytes": 4475,
+      "image": false
+    },
+    {
+      "id": 3412,
+      "title": "火花",
+      "flags": 0,
+      "bytes": 9819,
+      "image": false
+    },
+    {
+      "id": 3413,
+      "title": "雷鼓 拼命努力！",
+      "flags": 1,
+      "bytes": 2258,
+      "image": true
+    },
+    {
+      "id": 3414,
+      "title": "蓟",
+      "flags": 0,
+      "bytes": 8983,
+      "image": false
+    },
+    {
+      "id": 3415,
+      "title": "蓟/牵绊圆环",
+      "flags": 0,
+      "bytes": 4227,
+      "image": false
+    },
+    {
+      "id": 3416,
+      "title": "结",
+      "flags": 0,
+      "bytes": 11164,
+      "image": false
+    },
+    {
+      "id": 3417,
+      "title": "结/牵绊圆环",
+      "flags": 0,
+      "bytes": 4327,
+      "image": false
+    },
+    {
+      "id": 3418,
+      "title": "雷鼓",
+      "flags": 0,
+      "bytes": 9282,
+      "image": false
+    },
+    {
+      "id": 3419,
+      "title": "雷鼓/牵绊圆环",
+      "flags": 0,
+      "bytes": 4675,
+      "image": false
+    },
+    {
+      "id": 3420,
+      "title": "力男",
+      "flags": 0,
+      "bytes": 9748,
+      "image": false
+    },
+    {
+      "id": 3421,
+      "title": "力男/牵绊圆环",
+      "flags": 0,
+      "bytes": 4740,
+      "image": false
+    },
+    {
+      "id": 3422,
+      "title": "婆娑罗",
+      "flags": 0,
+      "bytes": 9477,
+      "image": false
+    },
+    {
+      "id": 3423,
+      "title": "婆娑罗/牵绊圆环",
+      "flags": 0,
+      "bytes": 4443,
+      "image": false
+    },
+    {
+      "id": 3424,
+      "title": "鸣",
+      "flags": 0,
+      "bytes": 10328,
+      "image": false
+    },
+    {
+      "id": 3425,
+      "title": "鸣/牵绊圆环",
+      "flags": 0,
+      "bytes": 4192,
+      "image": false
+    },
+    {
+      "id": 3426,
+      "title": "玛瑙",
+      "flags": 0,
+      "bytes": 9072,
+      "image": false
+    },
+    {
+      "id": 3427,
+      "title": "玛瑙/牵绊圆环",
+      "flags": 0,
+      "bytes": 4331,
+      "image": false
+    },
+    {
+      "id": 3429,
+      "title": "雄黄",
+      "flags": 0,
+      "bytes": 9209,
+      "image": false
+    },
+    {
+      "id": 3430,
+      "title": "雄黄/牵绊圆环",
+      "flags": 0,
+      "bytes": 4067,
+      "image": false
+    },
+    {
+      "id": 3431,
+      "title": "韦驮天",
+      "flags": 0,
+      "bytes": 9429,
+      "image": false
+    },
+    {
+      "id": 3432,
+      "title": "韦驮天/牵绊圆环",
+      "flags": 0,
+      "bytes": 4435,
+      "image": false
+    },
+    {
+      "id": 3433,
+      "title": "重音",
+      "flags": 0,
+      "bytes": 8662,
+      "image": false
+    },
+    {
+      "id": 3434,
+      "title": "重音/牵绊圆环",
+      "flags": 0,
+      "bytes": 4247,
+      "image": false
+    },
+    {
+      "id": 3435,
+      "title": "水分",
+      "flags": 0,
+      "bytes": 9115,
+      "image": false
+    },
+    {
+      "id": 3436,
+      "title": "水分/牵绊圆环",
+      "flags": 0,
+      "bytes": 4111,
+      "image": false
+    },
+    {
+      "id": 3437,
+      "title": "星织",
+      "flags": 0,
+      "bytes": 8486,
+      "image": false
+    },
+    {
+      "id": 3438,
+      "title": "星织/牵绊圆环",
+      "flags": 0,
+      "bytes": 4042,
+      "image": false
+    },
+    {
+      "id": 3440,
+      "title": "时叶",
+      "flags": 0,
+      "bytes": 10433,
+      "image": false
+    },
+    {
+      "id": 3441,
+      "title": "时叶/牵绊圆环",
+      "flags": 0,
+      "bytes": 4383,
+      "image": false
+    },
+    {
+      "id": 3442,
+      "title": "石榴",
+      "flags": 0,
+      "bytes": 9247,
+      "image": false
+    },
+    {
+      "id": 3443,
+      "title": "石榴/牵绊圆环",
+      "flags": 0,
+      "bytes": 4589,
+      "image": false
+    },
+    {
+      "id": 3444,
+      "title": "七冰",
+      "flags": 0,
+      "bytes": 9684,
+      "image": false
+    },
+    {
+      "id": 3445,
+      "title": "七冰/牵绊圆环",
+      "flags": 0,
+      "bytes": 4744,
+      "image": false
+    },
+    {
+      "id": 3447,
+      "title": "纽兹",
+      "flags": 0,
+      "bytes": 10137,
+      "image": false
+    },
+    {
+      "id": 3448,
+      "title": "纽兹/牵绊圆环",
+      "flags": 0,
+      "bytes": 4125,
+      "image": false
+    },
+    {
+      "id": 3449,
+      "title": "宇迦",
+      "flags": 0,
+      "bytes": 9387,
+      "image": false
+    },
+    {
+      "id": 3450,
+      "title": "宇迦/牵绊圆环",
+      "flags": 0,
+      "bytes": 4427,
+      "image": false
+    },
+    {
+      "id": 3451,
+      "title": "凛音",
+      "flags": 0,
+      "bytes": 11544,
+      "image": false
+    },
+    {
+      "id": 3452,
+      "title": "凛音/牵绊圆环",
+      "flags": 0,
+      "bytes": 4849,
+      "image": false
+    },
+    {
+      "id": 3453,
+      "title": "式",
+      "flags": 0,
+      "bytes": 10761,
+      "image": false
+    },
+    {
+      "id": 3454,
+      "title": "式/牵绊圆环",
+      "flags": 0,
+      "bytes": 4657,
+      "image": false
+    },
+    {
+      "id": 3455,
+      "title": "伊吹",
+      "flags": 0,
+      "bytes": 9063,
+      "image": false
+    },
+    {
+      "id": 3456,
+      "title": "伊吹/牵绊圆环",
+      "flags": 0,
+      "bytes": 4229,
+      "image": false
+    },
+    {
+      "id": 3457,
+      "title": "萤",
+      "flags": 0,
+      "bytes": 9282,
+      "image": false
+    },
+    {
+      "id": 3458,
+      "title": "萤/牵绊圆环",
+      "flags": 0,
+      "bytes": 4420,
+      "image": false
+    },
+    {
+      "id": 3537,
+      "title": "KOS-MOS Re:",
+      "flags": 0,
+      "bytes": 8859,
+      "image": false
+    },
+    {
+      "id": 3538,
+      "title": "KOS-MOS Re:/牵绊圆环",
+      "flags": 0,
+      "bytes": 3995,
+      "image": false
+    },
+    {
+      "id": 3539,
+      "title": "天威",
+      "flags": 0,
+      "bytes": 8741,
+      "image": false
+    },
+    {
+      "id": 3540,
+      "title": "天威/牵绊圆环",
+      "flags": 0,
+      "bytes": 4163,
+      "image": false
+    },
+    {
+      "id": 3541,
+      "title": "月",
+      "flags": 0,
+      "bytes": 9700,
+      "image": false
+    },
+    {
+      "id": 3542,
+      "title": "月/牵绊圆环",
+      "flags": 0,
+      "bytes": 4583,
+      "image": false
+    },
+    {
+      "id": 3543,
+      "title": "T-elos Re:",
+      "flags": 0,
+      "bytes": 9321,
+      "image": false
+    },
+    {
+      "id": 3544,
+      "title": "T-elos Re:/牵绊圆环",
+      "flags": 0,
+      "bytes": 4392,
+      "image": false
+    },
+    {
+      "id": 3545,
+      "title": "修尔克",
+      "flags": 0,
+      "bytes": 10095,
+      "image": false
+    },
+    {
+      "id": 3546,
+      "title": "修尔克/牵绊圆环",
+      "flags": 0,
+      "bytes": 4323,
+      "image": false
+    },
+    {
+      "id": 3547,
+      "title": "神八",
+      "flags": 0,
+      "bytes": 10683,
+      "image": false
+    },
+    {
+      "id": 3550,
+      "title": "义经",
+      "flags": 0,
+      "bytes": 8332,
+      "image": false
+    },
+    {
+      "id": 3551,
+      "title": "义经/牵绊圆环",
+      "flags": 0,
+      "bytes": 3952,
+      "image": false
+    },
+    {
+      "id": 3552,
+      "title": "弁庆",
+      "flags": 0,
+      "bytes": 8550,
+      "image": false
+    },
+    {
+      "id": 3555,
+      "title": "弁庆/牵绊圆环",
+      "flags": 0,
+      "bytes": 4195,
+      "image": false
+    },
+    {
+      "id": 3558,
+      "title": "佐田彦",
+      "flags": 0,
+      "bytes": 8002,
+      "image": false
+    },
+    {
+      "id": 3559,
+      "title": "佐田彦/牵绊圆环",
+      "flags": 0,
+      "bytes": 3870,
+      "image": false
+    },
+    {
+      "id": 3561,
+      "title": "神威",
+      "flags": 0,
+      "bytes": 7708,
+      "image": false
+    },
+    {
+      "id": 3562,
+      "title": "神威/牵绊圆环",
+      "flags": 0,
+      "bytes": 3923,
+      "image": false
+    },
+    {
+      "id": 3564,
+      "title": "罗候",
+      "flags": 0,
+      "bytes": 7876,
+      "image": false
+    },
+    {
+      "id": 3565,
+      "title": "罗候/牵绊圆环",
+      "flags": 0,
+      "bytes": 4061,
+      "image": false
+    },
+    {
+      "id": 3576,
+      "title": "大锤",
+      "flags": 0,
+      "bytes": 8212,
+      "image": false
+    },
+    {
+      "id": 3578,
+      "title": "大锤/牵绊圆环",
+      "flags": 0,
+      "bytes": 4466,
+      "image": false
+    },
+    {
+      "id": 3579,
+      "title": "斩铁",
+      "flags": 0,
+      "bytes": 7128,
+      "image": false
+    },
+    {
+      "id": 3586,
+      "title": "斩铁/牵绊圆环",
+      "flags": 0,
+      "bytes": 3677,
+      "image": false
+    },
+    {
+      "id": 3596,
+      "title": "觉醒圣杯",
+      "flags": 0,
+      "bytes": 5756,
+      "image": false
+    },
+    {
+      "id": 3734,
+      "title": "大家的绿洲",
+      "flags": 0,
+      "bytes": 744,
+      "image": false
+    },
+    {
+      "id": 3737,
+      "title": "迷路的鳞甲兽",
+      "flags": 0,
+      "bytes": 840,
+      "image": false
+    },
+    {
+      "id": 3738,
+      "title": "胆小冒险者的请求",
+      "flags": 0,
+      "bytes": 561,
+      "image": false
+    },
+    {
+      "id": 3739,
+      "title": "意志继承者",
+      "flags": 0,
+      "bytes": 689,
+      "image": false
+    },
+    {
+      "id": 3740,
+      "title": "各自的正义",
+      "flags": 0,
+      "bytes": 1063,
+      "image": false
+    },
+    {
+      "id": 3741,
+      "title": "新手御刃者的冒险",
+      "flags": 0,
+      "bytes": 827,
+      "image": false
+    },
+    {
+      "id": 3742,
+      "title": "御前林道的问题",
+      "flags": 0,
+      "bytes": 620,
+      "image": false
+    },
+    {
+      "id": 3743,
+      "title": "发牢骚的药师",
+      "flags": 0,
+      "bytes": 608,
+      "image": false
+    },
+    {
+      "id": 3744,
+      "title": "打杂店的帮手",
+      "flags": 0,
+      "bytes": 777,
+      "image": false
+    },
+    {
+      "id": 3745,
+      "title": "第一次发明和少年",
+      "flags": 0,
+      "bytes": 947,
+      "image": false
+    },
+    {
+      "id": 3746,
+      "title": "续·反抗军的粮食问题",
+      "flags": 0,
+      "bytes": 1086,
+      "image": false
+    },
+    {
+      "id": 3747,
+      "title": "最珍贵的宝物",
+      "flags": 0,
+      "bytes": 1238,
+      "image": false
+    },
+    {
+      "id": 3748,
+      "title": "未来的萌芽",
+      "flags": 0,
+      "bytes": 892,
+      "image": false
+    },
+    {
+      "id": 3749,
+      "title": "打捞挑战",
+      "flags": 0,
+      "bytes": 812,
+      "image": false
+    },
+    {
+      "id": 3750,
+      "title": "请求",
+      "flags": 0,
+      "bytes": 1021,
+      "image": false
+    },
+    {
+      "id": 3751,
+      "title": "双面人",
+      "flags": 0,
+      "bytes": 625,
+      "image": false
+    },
+    {
+      "id": 3752,
+      "title": "爱的证明",
+      "flags": 0,
+      "bytes": 813,
+      "image": false
+    },
+    {
+      "id": 3753,
+      "title": "反抗军的志愿者",
+      "flags": 0,
+      "bytes": 768,
+      "image": false
+    },
+    {
+      "id": 3758,
+      "title": "古老的封印石",
+      "flags": 0,
+      "bytes": 615,
+      "image": false
+    },
+    {
+      "id": 3761,
+      "title": "战斗指南 御刃者篇",
+      "flags": 0,
+      "bytes": 499,
+      "image": false
+    },
+    {
+      "id": 3764,
+      "title": "研究瘴气的冒险者",
+      "flags": 0,
+      "bytes": 499,
+      "image": false
+    },
+    {
+      "id": 3767,
+      "title": "香香的劲敌",
+      "flags": 0,
+      "bytes": 507,
+      "image": false
+    },
+    {
+      "id": 3769,
+      "title": "强大的力量",
+      "flags": 0,
+      "bytes": 402,
+      "image": false
+    },
+    {
+      "id": 3771,
+      "title": "战斗指南 异刃篇",
+      "flags": 0,
+      "bytes": 490,
+      "image": false
+    },
+    {
+      "id": 3774,
+      "title": "少年的下落",
+      "flags": 0,
+      "bytes": 611,
+      "image": false
+    },
+    {
+      "id": 3778,
+      "title": "斯佩比亚军第一狙击手",
+      "flags": 0,
+      "bytes": 538,
+      "image": false
+    },
+    {
+      "id": 3780,
+      "title": "回忆中的故乡滋味",
+      "flags": 0,
+      "bytes": 680,
+      "image": false
+    },
+    {
+      "id": 3781,
+      "title": "机械零件和探测器",
+      "flags": 0,
+      "bytes": 668,
+      "image": false
+    },
+    {
+      "id": 3784,
+      "title": "战斗指南 御刃者续篇",
+      "flags": 0,
+      "bytes": 602,
+      "image": false
+    },
+    {
+      "id": 3787,
+      "title": "反抗军的粮食问题",
+      "flags": 0,
+      "bytes": 740,
+      "image": false
+    },
+    {
+      "id": 3790,
+      "title": "为了修复雷特桥",
+      "flags": 0,
+      "bytes": 506,
+      "image": false
+    },
+    {
+      "id": 3826,
+      "title": "准备穿越沙漠",
+      "flags": 0,
+      "bytes": 563,
+      "image": false
+    },
+    {
+      "id": 3827,
+      "title": "为猎人代劳",
+      "flags": 0,
+      "bytes": 635,
+      "image": false
+    },
+    {
+      "id": 3830,
+      "title": "藏宝图的真实性",
+      "flags": 0,
+      "bytes": 608,
+      "image": false
+    },
+    {
+      "id": 3831,
+      "title": "伊拉的发明家",
+      "flags": 0,
+      "bytes": 857,
+      "image": false
+    },
+    {
+      "id": 3834,
+      "title": "昆虫采集和少年",
+      "flags": 0,
+      "bytes": 692,
+      "image": false
+    },
+    {
+      "id": 3835,
+      "title": "绸缎店店主的烦恼",
+      "flags": 0,
+      "bytes": 955,
+      "image": false
+    },
+    {
+      "id": 3837,
+      "title": "饥肠辘辘的大胃王诺彭",
+      "flags": 0,
+      "bytes": 1173,
+      "image": false
+    },
+    {
+      "id": 3841,
+      "title": "灯笼",
+      "flags": 0,
+      "bytes": 914,
+      "image": false
+    },
+    {
+      "id": 3843,
+      "title": "战斗指南 异刃续篇",
+      "flags": 0,
+      "bytes": 505,
+      "image": false
+    },
+    {
+      "id": 3845,
+      "title": "达纳沙漠的传说",
+      "flags": 0,
+      "bytes": 1514,
+      "image": false
+    },
+    {
+      "id": 3847,
+      "title": "昆虫采集和少年/昆虫采集",
+      "flags": 0,
+      "bytes": 259,
+      "image": false
+    },
+    {
+      "id": 3848,
+      "title": "伊拉的发明家/收集机械零件",
+      "flags": 0,
+      "bytes": 157,
+      "image": false
+    },
+    {
+      "id": 3849,
+      "title": "伊拉的发明家/收集古拉的机械零件",
+      "flags": 0,
+      "bytes": 175,
+      "image": false
+    },
+    {
+      "id": 3850,
+      "title": "战斗指南 融合篇",
+      "flags": 0,
+      "bytes": 631,
+      "image": false
+    },
+    {
+      "id": 3852,
+      "title": "家人的牵绊",
+      "flags": 0,
+      "bytes": 784,
+      "image": false
+    },
+    {
+      "id": 3863,
+      "title": "找回从前的鱼",
+      "flags": 0,
+      "bytes": 808,
+      "image": false
+    },
+    {
+      "id": 3865,
+      "title": "找回从前的鱼/复活桶中鱼",
+      "flags": 0,
+      "bytes": 130,
+      "image": false
+    },
+    {
+      "id": 3867,
+      "title": "白色座椅的天真使者",
+      "flags": 0,
+      "bytes": 816,
+      "image": false
+    },
+    {
+      "id": 3870,
+      "title": "找回从前的鱼/复活河中鱼",
+      "flags": 0,
+      "bytes": 186,
+      "image": false
+    },
+    {
+      "id": 4213,
+      "title": "饥肠辘辘的大胃王诺彭/饥饿的嘴鼓鼓",
+      "flags": 0,
+      "bytes": 451,
+      "image": false
+    },
+    {
+      "id": 4214,
+      "title": "新手御刃者的冒险/救出丽塔",
+      "flags": 0,
+      "bytes": 205,
+      "image": false
+    },
+    {
+      "id": 4217,
+      "title": "达纳沙漠的传说/救出帕尔维",
+      "flags": 0,
+      "bytes": 130,
+      "image": false
+    },
+    {
+      "id": 4218,
+      "title": "饥肠辘辘的大胃王诺彭/甜点放进另一个的胃",
+      "flags": 0,
+      "bytes": 233,
+      "image": false
+    },
+    {
+      "id": 4319,
+      "title": "守卫王都大门",
+      "flags": 0,
+      "bytes": 860,
+      "image": false
+    },
+    {
+      "id": 4323,
+      "title": "丈夫不归",
+      "flags": 0,
+      "bytes": 596,
+      "image": false
+    },
+    {
+      "id": 4325,
+      "title": "还差10万金币",
+      "flags": 0,
+      "bytes": 957,
+      "image": false
+    },
+    {
+      "id": 4327,
+      "title": "还差10万金币/收集值钱物品",
+      "flags": 0,
+      "bytes": 396,
+      "image": false
+    },
+    {
+      "id": 4332,
+      "title": "石像鬼的爪痕",
+      "flags": 0,
+      "bytes": 957,
+      "image": false
+    },
+    {
+      "id": 4336,
+      "title": "顽固者们的避难所/建造避难所",
+      "flags": 0,
+      "bytes": 284,
+      "image": false
+    },
+    {
+      "id": 4337,
+      "title": "顽固者们的避难所",
+      "flags": 0,
+      "bytes": 1136,
+      "image": false
+    },
+    {
+      "id": 4346,
+      "title": "景仰的旅行艺人",
+      "flags": 0,
+      "bytes": 565,
+      "image": false
+    },
+    {
+      "id": 4348,
+      "title": "战争的后果",
+      "flags": 0,
+      "bytes": 840,
+      "image": false
+    },
+    {
+      "id": 4355,
+      "title": "青龙的委托",
+      "flags": 0,
+      "bytes": 681,
+      "image": false
+    },
+    {
+      "id": 4358,
+      "title": "赎罪和因果",
+      "flags": 0,
+      "bytes": 1092,
+      "image": false
+    },
+    {
+      "id": 4360,
+      "title": "请求/救出特奥",
+      "flags": 0,
+      "bytes": 112,
+      "image": false
+    },
+    {
+      "id": 4363,
+      "title": "料理大赛",
+      "flags": 0,
+      "bytes": 1080,
+      "image": false
+    },
+    {
+      "id": 4364,
+      "title": "小小的约定",
+      "flags": 0,
+      "bytes": 916,
+      "image": false
+    },
+    {
+      "id": 4389,
+      "title": "和的力量",
+      "flags": 0,
+      "bytes": 1083,
+      "image": false
+    },
+    {
+      "id": 4390,
+      "title": "阻挡去路之人",
+      "flags": 0,
+      "bytes": 563,
+      "image": false
+    },
+    {
+      "id": 5060,
+      "title": "协助煮饭/商业区配给所",
+      "flags": 0,
+      "bytes": 283,
+      "image": false
+    },
+    {
+      "id": 5061,
+      "title": "焰/料理",
+      "flags": 0,
+      "bytes": 1330,
+      "image": false
+    },
+    {
+      "id": 8040,
+      "title": "鸣/机械纺织",
+      "flags": 0,
+      "bytes": 693,
+      "image": false
+    },
+    {
+      "id": 8041,
+      "title": "结/饭团",
+      "flags": 0,
+      "bytes": 557,
+      "image": false
+    },
+    {
+      "id": 8042,
+      "title": "月/冰雕",
+      "flags": 0,
+      "bytes": 350,
+      "image": false
+    },
+    {
+      "id": 8043,
+      "title": "雄黄/甜品",
+      "flags": 0,
+      "bytes": 497,
+      "image": false
+    },
+    {
+      "id": 8044,
+      "title": "火花/料理",
+      "flags": 0,
+      "bytes": 671,
+      "image": false
+    },
+    {
+      "id": 8651,
+      "title": "学校/库库力",
+      "flags": 0,
+      "bytes": 418,
+      "image": false
+    },
+    {
+      "id": 8652,
+      "title": "学校/马齐斯",
+      "flags": 0,
+      "bytes": 411,
+      "image": false
+    },
+    {
+      "id": 8653,
+      "title": "学校/卡兹娜",
+      "flags": 0,
+      "bytes": 540,
+      "image": false
+    },
+    {
+      "id": 9541,
+      "title": "火花/牵绊圆环",
+      "flags": 0,
+      "bytes": 4824,
+      "image": false
+    },
+    {
+      "id": 9544,
+      "title": "神八/牵绊圆环",
+      "flags": 0,
+      "bytes": 5490,
+      "image": false
+    },
+    {
+      "id": 9551,
+      "title": "艾尔玛/牵绊圆环",
+      "flags": 0,
+      "bytes": 5738,
+      "image": false
+    },
+    {
+      "id": 9825,
+      "title": "花JK/牵绊圆环",
+      "flags": 0,
+      "bytes": 4366,
+      "image": false
+    },
+    {
+      "id": 9826,
+      "title": "火花绽放",
+      "flags": 0,
+      "bytes": 1274,
+      "image": false
+    },
+    {
+      "id": 9827,
+      "title": "神八的做派",
+      "flags": 0,
+      "bytes": 1229,
+      "image": false
+    },
+    {
+      "id": 11618,
+      "title": "物资危机/干粮食谱",
+      "flags": 0,
+      "bytes": 576,
+      "image": false
+    },
+    {
+      "id": 12308,
+      "title": "协助煮饭/整备场配给所",
+      "flags": 0,
+      "bytes": 233,
+      "image": false
+    },
+    {
+      "id": 12309,
+      "title": "协助煮饭/港口配给所",
+      "flags": 0,
+      "bytes": 267,
+      "image": false
+    },
+    {
+      "id": 12696,
+      "title": "满载增幅器的沉船/新手气瓶工匠",
+      "flags": 0,
+      "bytes": 164,
+      "image": false
+    },
+    {
+      "id": 24827,
+      "title": "花的魔改造/高压充电装置",
+      "flags": 0,
+      "bytes": 147,
+      "image": false
+    },
+    {
+      "id": 26259,
+      "title": "飞向憧憬的天空/训练生普普恩",
+      "flags": 0,
+      "bytes": 310,
+      "image": false
+    },
+    {
+      "id": 26328,
+      "title": "灭",
+      "flags": 0,
+      "bytes": 1210,
+      "image": false
+    },
+    {
+      "id": 26399,
+      "title": "虎的秘密收藏品",
+      "flags": 0,
+      "bytes": 548,
+      "image": false
+    },
+    {
+      "id": 26400,
+      "title": "凡达姆更进一步的心愿",
+      "flags": 0,
+      "bytes": 484,
+      "image": false
+    },
+    {
+      "id": 26401,
+      "title": "M.O.M.O.",
+      "flags": 0,
+      "bytes": 7477,
+      "image": false
+    },
+    {
+      "id": 26406,
+      "title": "M.O.M.O. :i",
+      "flags": 0,
+      "bytes": 7708,
+      "image": false
+    },
+    {
+      "id": 26408,
+      "title": "灵魂寄宿之处",
+      "flags": 0,
+      "bytes": 1396,
+      "image": false
+    },
+    {
+      "id": 26493,
+      "title": "M.O.M.O./牵绊圆环",
+      "flags": 0,
+      "bytes": 4290,
+      "image": false
+    },
+    {
+      "id": 26494,
+      "title": "M.O.M.O. :i/牵绊圆环",
+      "flags": 0,
+      "bytes": 4562,
+      "image": false
+    }
+  ],
+  "total": 44,
+  "passed": 44,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "candidate identity matches isolated build record",
+      "ok": true,
+      "detail": "{'bytes': 40109810, 'sha256': '07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11'}"
+    },
+    {
+      "name": "all ZIP members pass CRC testzip",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ZIP member paths are relative and canonical",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "400 members: 262 inherited data/font + 5 inherited metadata/module + 4 map meta + 90 map rasters + 4 local meta/index + 33 local images + 2 source snapshots",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "name": "versioned chest-mark lookup table is byte-identical to the registry (802 slots)",
+      "ok": true,
+      "detail": "802"
+    },
+    {
+      "name": "ZIP contains no WebP/JPEG/PNG screenshots or unapproved formats",
+      "ok": true,
+      "detail": "['', '.bin', '.idx', '.json', '.rgba', '.so', '.txt']"
+    },
+    {
+      "name": "all 262 inherited P1 data/font files byte-identical to shared/data",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "261 inherited data SHA256SUMS entries verified in ZIP",
+      "ok": true,
+      "detail": "261"
+    },
+    {
+      "name": "package.json: independent P4.18 preview version/name, JP title, runtime 25",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "package.json module: ABI1, only JP build, only arm64-v8a, embedded SHA matches .so",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "module does not opt in to texture_readback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "embedded module is ELF64 little-endian ET_DYN AArch64",
+      "ok": true,
+      "detail": "237832"
+    },
+    {
+      "name": "P4 host manifest identity: JP title/runtime 25/default 1440x1080 + narrow 1240x1080 alternate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "host manifest publishes all P4 map + local-guide window/image/marker/projection outputs",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "P4.15 retains full 700px map viewport; manifest widgets switch atomically between 1440x1080 and 1240x1080",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "map manifest states xc2-local verified preview (not a public release)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "manifest catalog length/SHA256/records CRC match packaged catalog",
+      "ok": true,
+      "detail": "{'bytes': 17312, 'sha256': 'a37424bc1e4ab0018dd275bc6118dcaeb8f5eea1e6af6b89e4c2a5e2318c8500'}"
+    },
+    {
+      "name": "map catalog header magic/version/90 records/CRC32 valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ninety binary map records match spec and manifest (IDs/raw map/floors/bounds)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ninety real RGBA rasters: full dimensions, byte length, CRC32 and SHA-256 all match catalog",
+      "ok": true,
+      "detail": "[['f01', 3, 1, 6, 440, 481, 1, 389028704, '38e086f834b8'], ['f03', 3, 2, 6, 304, 160, 1, 4269588014, 'ed80e3a8ab9f'], ['f05', 3, 3, 6, 512, 277, 1, 824950366, '57b9e7d7652b'], ['f06', 3, 4, 6, 176, 105, 1, 1587959061, '315617b2ea80'], ['f07', 3, 5, 6, 104, 66, 1, 2805292649, '1f7cb6596e2f'], ['f08', 3, 6, 6, 192, 84, 1, 341516269, '1d860935d89a'], ['c03', 6, 3, 4, 1100, 648, 1, 4127621591, 'dde3ab36c984'], ['g02', 6, 1, 2, 1100, 735, 1, 3477736689, '0e09516f4606'], ['g05', 6, 2, 2, 1100, 526, 1, 910293519, 'ce0a125c4fd5'], ['t11', 41, 1, 2, 1100, 872, 1, 3461345042, 'aac87788dee5'], ['t12', 41, 2, 2, 1100, 872, 1, 1064765301, 'ea36efe02179'], ['t82', 40, 1, 8, 790, 1200, 1, 3089363386, '13006871a380'], ['t83', 40, 2, 8, 792, 1056, 1, 2275707823, 'b966df9bec62'], ['t84', 40, 3, 8, 1062, 1200, 1, 2794588715, '4be3117c566d'], ['t85', 40, 4, 8, 776, 1022, 1, 995831786, '9683ce85d7bb'], ['t86', 40, 5, 8, 440, 1061, 1, 2574304737, '2fbb1aa2164e'], ['t87', 40, 6, 8, 464, 579, 1, 2430864354, '0885b8a98b69'], ['t88', 40, 7, 8, 504, 915, 1, 1617504047, 'f4c4005b0f8d'], ['t89', 40, 8, 8, 576, 766, 1, 1466037712, '1c5b768281e5'], ['b06', 0, 1, 1, 160, 100, 1, 4214746016, '55d2df62b578'], ['b07', 0, 1, 1, 160, 100, 1, 525753952, '919c5aa16b69'], ['b08', 0, 1, 1, 440, 296, 1, 2070301446, '9afc23694a2f'], ['b09', 0, 1, 1, 392, 76, 1, 2598675318, 'c82ee5e66d4e'], ['b10', 0, 1, 1, 392, 180, 1, 4257404647, '622ad5f6470f'], ['b13', 0, 1, 1, 296, 407, 1, 4215913266, '0c2024ff72b3'], ['b14', 0, 1, 1, 296, 461, 1, 2192765195, '9808bddb945a'], ['b16', 0, 1, 1, 1100, 648, 1, 3345570262, '883b489220f8'], ['b17', 0, 1, 1, 1100, 820, 1, 1619230904, '7d3319e78427'], ['b19', 0, 1, 1, 1100, 735, 1, 1934000536, 'e535610af401'], ['b21', 0, 1, 1, 120, 170, 1, 3297156030, '05955df56374'], ['b22', 0, 1, 1, 336, 534, 1, 3250014290, '6045ed8882db'], ['b23', 0, 1, 1, 584, 356, 1, 3214466157, '60391549021e'], ['b24', 0, 1, 1, 520, 270, 1, 2946803503, '1c0d45b557a9'], ['b25', 0, 1, 1, 401, 1200, 1, 1102362096, '47bdb4110cc2'], ['b26', 0, 1, 1, 968, 435, 1, 3083852210, 'a6b9daba6053'], ['b27', 0, 1, 1, 728, 503, 1, 2010574800, '1a01606506bc'], ['b28', 0, 1, 1, 184, 654, 1, 349965732, '318a788fcc27'], ['b29', 0, 1, 1, 400, 432, 1, 1199486563, '08b3a879e09d'], ['b30', 0, 1, 1, 892, 1200, 1, 2639726373, 'f9b4052ded67'], ['b31', 0, 1, 1, 200, 789, 1, 3471322263, 'bd4d826771d3'], ['b32', 0, 1, 1, 1100, 585, 1, 1535323024, '84f5d2a3660c'], ['b33', 0, 1, 1, 287, 1200, 1, 2486670677, '5954af88e193'], ['b34', 0, 1, 1, 287, 1200, 1, 2113828999, 'd4220f5ce131'], ['b35', 0, 1, 1, 120, 540, 1, 403852470, '7340492b082b'], ['b36', 0, 1, 1, 832, 560, 1, 2122872720, '05304293306e'], ['b37', 0, 1, 1, 1000, 600, 1, 3885136157, 'dd20ef47eac0'], ['b38', 0, 1, 1, 968, 809, 1, 746692533, '7da46bbb3c4f'], ['b39', 0, 1, 1, 990, 1200, 1, 644524392, '02673b5ad25b'], ['b40', 0, 1, 1, 1100, 802, 1, 989903644, '5ad09e268278'], ['b41', 0, 1, 1, 1100, 860, 1, 2167650233, 'ad99404b695f'], ['b42', 0, 1, 1, 735, 1200, 1, 2154654849, '0b218f14db18'], ['b43', 0, 1, 1, 1100, 672, 1, 907140444, '18e8f4f8aeb5'], ['b44', 0, 1, 1, 600, 920, 1, 1763114379, '8b7a3fa52654'], ['b45', 0, 1, 1, 1100, 413, 1, 513386371, '9aed0715c007'], ['b46', 0, 1, 1, 224, 501, 1, 2256562670, '67063a2f48ee'], ['b47', 0, 1, 1, 960, 1200, 1, 2492842402, 'cb63c921ed03'], ['b48', 0, 1, 1, 1100, 1055, 1, 1335242583, '4aa4098cfa63'], ['b49', 0, 1, 1, 1100, 269, 1, 1275265568, '65584620d5a0'], ['b50', 0, 1, 1, 464, 456, 1, 3446150572, '75fcc1a88478'], ['b51', 0, 1, 1, 400, 240, 1, 2135304420, '625de106e53f'], ['b52', 0, 1, 1, 264, 240, 1, 3742662327, '095c72a1d2e5'], ['b53', 0, 1, 1, 680, 240, 1, 3571802773, '420c3cdf7162'], ['b54', 0, 1, 1, 400, 240, 1, 3420085440, 'ce76eafe823c'], ['b55', 0, 1, 1, 1100, 877, 1, 2905964040, '92bc10250aa1'], ['b56', 0, 1, 1, 1100, 1047, 1, 4197811488, '1b96b7073f80'], ['b57', 0, 1, 1, 664, 800, 1, 2680053347, 'f11d0effb8d2'], ['b58', 0, 1, 1, 1100, 910, 1, 3951278424, 'f834adf85d10'], ['b59', 0, 1, 1, 360, 758, 1, 3137812874, '989e74332e6a'], ['b60', 0, 1, 1, 243, 1200, 1, 3063285599, 'dd494f5db085'], ['b61', 0, 1, 1, 688, 857, 1, 1434140330, 'bfb73e8019f7'], ['b62', 0, 1, 1, 807, 1200, 1, 2604618831, '4ca43e82f8ed'], ['b63', 0, 1, 1, 472, 1098, 1, 2366751138, '2c399103afa7'], ['b64', 0, 1, 1, 684, 1200, 1, 3300793574, '063044ce843b'], ['b65', 0, 1, 1, 696, 484, 1, 1612906190, '34c53c7b6aa0'], ['b66', 0, 1, 1, 696, 484, 1, 1655518243, '7086e3930fc6'], ['b67', 0, 1, 1, 248, 197, 1, 2412776442, '61fccc989c1d'], ['b68', 0, 1, 1, 502, 1200, 1, 945118117, '32fb4a46b772'], ['b69', 0, 1, 1, 768, 1015, 1, 3311822395, '1ee21bb686ba'], ['b70', 0, 1, 1, 872, 1130, 1, 3457834637, 'f783f4761390'], ['b71', 0, 1, 1, 560, 367, 1, 2809862711, 'b6c8c426ab86'], ['b72', 0, 1, 1, 296, 260, 1, 2367075746, 'adedae6d797c'], ['b73', 0, 1, 1, 552, 657, 1, 1799616831, '7cc4cadb669e'], ['b74', 0, 1, 1, 632, 1020, 1, 3623258291, 'e1985c916f59'], ['b75', 0, 1, 1, 1100, 476, 1, 4010072679, 'db6204d8ecca'], ['b76', 0, 1, 1, 680, 561, 1, 239888135, '0710e2df24d4'], ['b77', 0, 1, 1, 816, 218, 1, 2712102291, 'de0dd4bbba0a'], ['b78', 0, 1, 1, 240, 860, 1, 3985161104, 'df6d798352a4'], ['b79', 0, 1, 1, 775, 1200, 1, 4271221116, '16503d9b3a11'], ['b80', 0, 1, 1, 904, 800, 1, 3898154525, '1a689663c5ad'], ['b81', 0, 1, 1, 1100, 1153, 1, 2428683167, '1f0ec204da3e']]"
+    },
+    {
+      "name": "all ninety map rasters declare xc2-local provenance (no synthetic/fallback art)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "point-details v2 header: 1027 records/2267 items/64B records/24B items/CRC32 valid",
+      "ok": true,
+      "detail": "{'bytes': 143413, 'crc32': 'c37ba98c'}"
+    },
+    {
+      "name": "map manifest point_details bytes/SHA/CRC/counts and map-popup-only scope match package",
+      "ok": true,
+      "detail": "{'record_count': 1027, 'item_count': 2267, 'status': {'collect:1': 37, 'collect:2': 312, 'collect:0': 15, 'chest:2': 663}}"
+    },
+    {
+      "name": "local-enhancement catalog header/CRC/SHA/count=353 match manifest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "353 local catalog records (235 tasks + 118 blades) have sorted IDs, valid UTF-8 offsets and NUL terminators",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "33 local gallery images: 400x225 RGBA, length/CRC32/SHA-256 and source provenance match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide-catalog.json + pages.json source snapshots are byte-identical to xc2-local",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "local manifest records 235 tasks + 118 blades, 22 images and explicit 141-ref text fallback",
+      "ok": true,
+      "detail": "{'catalog_entries': 353, 'pages_total': 353, 'tasks_total': 235, 'blades_total': 118, 'task_rich_from_pages_json': 144, 'task_plain_from_db_text': 91, 'pages_with_image': 22, 'total_gallery_images': 33, 'available_media_refs': 80, 'missing_media_refs': 141, 'policy': 'all 235 local tasks + 118 local blades get xc2-local text; 144 task pages use structured pages.json fields with grouped flow/task steps, 91 remaining tasks keep database-cleaned text; every available referenced media file per pages.json task is converted to 400x225 RGBA8 in source order, up to 2 per entry (package budget); missing images stay text-only'}"
+    },
+    {
+      "name": "task text has grouped task sections; blade text has real bladeHtml sections/subheads",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crafting companion pages use readable ｜-separated tables (名称｜所需材料｜出现条件)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "crafting companion pages keep real suffix sections; 焰 gains 料理 and 鸣 gains 机械纺织 in their own detail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "blade audit/UI taxonomy: 57 main + 55 ring + 6 crafting appendix; 118 total; crafting tabs merged into base blades",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "doc-index.bin header/CRC/SHA/count=8833/13 buckets match local manifest",
+      "ok": true,
+      "detail": "(424595, '4d9b094a', 'a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb')"
+    },
+    {
+      "name": "doc-index bucket/filter directory matches the audited home-class mapping and sums to 8833",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "doc-index has 8833 unique valid records, audited first entries and raw blade sub counts",
+      "ok": true,
+      "detail": "(8833, (3226, '捉迷藏'), (3208, '焰'), (8564, '普通核心水晶'))"
+    },
+    {
+      "name": "salvage-tables.bin X2P4SLG1 header/CRC/SHA/counts: 41 entries, 683 tables, 1984 rows, 2/4/6 columns",
+      "ok": true,
+      "detail": "(125743, '4b0f347b', 41, 683, 8074, 1984)"
+    },
+    {
+      "name": "actual compressed map+local assets fit 24 MiB budget (all 90 maps)",
+      "ok": true,
+      "detail": "23819509"
+    },
+    {
+      "name": "final candidate ZIP fits 40 MiB hard cap (all 90 maps)",
+      "ok": true,
+      "detail": "40109810"
+    },
+    {
+      "name": "native sources contain no forbidden write/guest/map/save/pointer call",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "native sources do not export/opt in to texture readback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all literal package reads stay in file:data/, file:map-enhancement/ or file:local-enhancement/",
+      "ok": true,
+      "detail": "['file:data/...', 'file:data/p1detail-', 'file:data/p1font-', 'file:data/p1font.idx', 'file:data/p1index.bin', 'file:data/p1maps.bin', 'file:local-enhancement/catalog.bin', 'file:local-enhancement/doc-index.bin', 'file:local-enhancement/images/', 'file:local-enhancement/salvage-tables.bin', 'file:map-enhancement/catalog.bin', 'file:map-enhancement/chest-marks.bin', 'file:map-enhancement/point-details.bin', 'file:map-enhancement/rasters/']"
+    },
+    {
+      "name": "P3 formal 1.0.0 package remains byte-identical",
+      "ok": true,
+      "detail": "f28e1f9162942ae4f7a0b01783f4717f81011a1ff88cc61a13719dc20ed44bb5"
+    },
+    {
+      "name": "P3 rc1 rollback package remains byte-identical",
+      "ok": true,
+      "detail": "ddfb70b509e9297831de59ee268ac15bad4837444a198a67f4892d3879b5c79c"
+    },
+    {
+      "name": "P3 formal embedded ARM64 module remains byte-identical",
+      "ok": true,
+      "detail": "bc1dcbfe6b8ead6a921a45a7f321162cde313dccb77f7c1c36d37413e41431c7"
+    }
+  ]
+}

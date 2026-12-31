@@ -1,0 +1,13 @@
+== top ==
+topResumedActivity=ActivityRecord{252690217 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t477}
+topResumedActivity=ActivityRecord{42105590 u0 com.android.launcher3/.secondarydisplay.SecondaryDisplayLauncher t585}
+== pids ==
+peanuts=26076
+eden=26074
+== installed ==
+{
+  "version": "1.1.0-map-preview.25",
+  "tag": "file",
+  "url": "file:0100F3400332C000-XC2JP-1.1.0-map-preview.25.dsmod.zip",
+  "verified": false
+}

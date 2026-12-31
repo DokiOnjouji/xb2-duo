@@ -1,0 +1,6 @@
+== Peanuts final state after game stop, host force-stop and settled check ==
+peanuts_pid=
+game_pid=
+== top ==
+topResumedActivity=com.android.launcher3/.uioverrides.QuickstepLauncher
+topResumedActivity=com.android.launcher3/.secondarydisplay.SecondaryDisplayLauncher

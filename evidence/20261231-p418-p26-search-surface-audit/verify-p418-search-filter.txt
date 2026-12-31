@@ -1,0 +1,26 @@
+PASS local guide-catalog hidden rule is 93 base + 8 Torna = 101 unique IDs :: {'base': 93, 'torna': 8, 'total': 101}
+PASS doc-index visible membership excludes exactly the 101 hidden IDs and loses no visible record :: {'p1': 8934, 'doc_index': 8833, 'hidden_in_p1': 101, 'hidden_in_doc_index': 0, 'p1_minus_doc_index': 101}
+PASS membership filter yields 8,833 visible results with 0 hidden hits :: {'kept': 8833, 'hidden_hits': 0}
+PASS 搜索全库 body edition drops 93 hidden base guides and keeps 7,879 visible results :: {'case': 'search-all-base', 'raw': 7972, 'filtered': 7879, 'hidden_hits': 0}
+PASS Torna search drops 8 hidden Torna guides and keeps 954 visible results :: {'case': 'search-all-torna', 'raw': 962, 'filtered': 954, 'hidden_hits': 0}
+PASS 攻略搜索结果 base edition drops 93 hidden rows; all 139 visible guides + 16 updates stay :: {'case': 'guide-group-base', 'raw': 248, 'filtered': 155, 'hidden_hits': 0}
+PASS 攻略搜索结果 Torna edition drops 8 hidden rows and preserves all 31 visible guides :: {'case': 'guide-group-torna', 'raw': 39, 'filtered': 31, 'hidden_hits': 0}
+PASS searching 首页 returns ID 1 only in raw P1 data and zero results after hidden filtering :: {'case': 'home-search-首页', 'raw': 1, 'filtered': 0, 'raw_ids': [1], 'filtered_ids': [], 'hidden_hits': 0}
+PASS visible guide keyword search still works while hidden ID 3362 is removed :: {'case': 'visible-guide-keyword', 'raw': 11, 'filtered': 10, 'removed': [3362], 'hidden_hits': 0}
+PASS visible task keyword 捉迷藏 still opens visible ID 3226 :: {'case': 'visible-task-keyword', 'raw': 1, 'filtered': 1, 'raw_ids': [3226], 'filtered_ids': [3226]}
+PASS visible item keyword 普通核心水晶 still returns visible ID 8564 :: {'raw': 1, 'filtered': 1, 'has_8564': True}
+PASS Torna hidden ID 4194 珍稀种敌人 has exactly one raw name hit and zero filtered hits :: {'raw_ids': [4194], 'filtered_ids': []}
+PASS all 101 hidden IDs individually pass P1-present/docs-absent/raw-hit/filtered-absent assertions :: {'asserted': 101, 'passed': 101, 'base': 93, 'torna': 8}
+PASS filtered pagination is complete/disjoint/hidden-free across all base/Torna search and guide pages :: [{'case': 'search-all-base', 'total': 7879, 'pages': 788, 'expected_pages': 788, 'no_hidden': True, 'complete_disjoint_ordered': True, 'last_page': 9, 'ok': True}, {'case': 'search-all-torna', 'total': 954, 'pages': 96, 'expected_pages': 96, 'no_hidden': True, 'complete_disjoint_ordered': True, 'last_page': 4, 'ok': True}, {'case': 'guide-group-base', 'total': 155, 'pages': 16, 'expected_pages': 16, 'no_hidden': True, 'complete_disjoint_ordered': True, 'last_page': 5, 'ok': True}, {'case': 'guide-group-torna', 'total': 31, 'pages': 4, 'expected_pages': 4, 'no_hidden': True, 'complete_disjoint_ordered': True, 'last_page': 1, 'ok': True}]
+PASS single exported docs-index visibility predicate gates every search-derived path
+PASS docs membership lookup fails closed when doc-index is unavailable or the ID is invalid :: {'predicate_chars': 94, 'lookup_chars': 477}
+PASS xm_search_page walks visible results only; raw p1_query_count is not used for totals :: {'body_chars': 793}
+PASS open_detail rejects non-visible docs IDs before touching state or pushing detail :: {'body_chars': 950}
+PASS map-popup detail entry rejects non-visible IDs before mutating target state :: {'body_chars': 455}
+PASS the P1 raw query traversal exists only inside xm_search_page; no other C path bypasses it :: {'stray': []}
+PASS search results, keyboard live preview and group counts all call the filtered xm_search_page :: {'book_chars': 2831, 'keyboard_chars': 3009, 'group_chars': 980}
+PASS docs-home full search and in-category search buttons enter the same SC_BOOK search page
+PASS search rows/paging/swipe use filtered IDs and filtered totals; detail opens only a returned visible row
+PASS base/Torna switch and guide-group switch reset paging and feed the same filter in results and preview
+PASS keyboard preview consumes the same edition/group state and submitting resets result paging
+P4.18 SEARCH FILTER VERIFY PASS: 25/25

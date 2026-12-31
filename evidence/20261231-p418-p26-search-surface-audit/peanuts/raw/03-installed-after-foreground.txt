@@ -1,0 +1,12 @@
+== top ==
+topResumedActivity=ActivityRecord{261117607 u0 dev.nxnative.android.peanuts/dev.nxnative.android.MainActivity t588}
+topResumedActivity=ActivityRecord{42105590 u0 com.android.launcher3/.secondarydisplay.SecondaryDisplayLauncher t585}
+== installed.json ==
+{
+  "version": "1.1.0-map-preview.26",
+  "tag": "file",
+  "url": "file:0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+  "verified": false
+}
+== module sha256 ==
+36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf  /sdcard/Android/data/dev.nxnative.android.peanuts/files/packs/peanuts/XC2JP/dualscreen/modules/android-arm64-v8a/0100F3400332C000.so

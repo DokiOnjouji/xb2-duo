@@ -1,0 +1,5 @@
+topResumedActivity=ActivityRecord{101286326 u0 dev.igawa6.edenduo/org.yuzu.yuzu_emu.ui.main.MainActivity t591}
+topResumedActivity=ActivityRecord{42105590 u0 com.android.launcher3/.secondarydisplay.SecondaryDisplayLauncher t585}
+== Peanuts pid ==
+== Eden pid ==
+15169

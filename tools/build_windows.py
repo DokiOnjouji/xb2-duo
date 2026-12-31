@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the current P4 preview (P4.17 chest manual state + zoom split / 1.1.0-map-preview.17) on Windows with Zig (no WSL, no host-sim).
+"""Build the current P4 preview (P4.18 docs Q1/Q3/Q4/Q6 / 1.1.0-map-preview.26) on Windows with Zig (no WSL, no host-sim).
 
 This mirrors tools/build.py staging/packing but replaces the WSL NDK compile step
 with the existing diagnostics/compile_zig.ps1 command line.  The package is still
@@ -110,7 +110,7 @@ def compile_zig(build_dir: Path, zig: Path, target: dict, source: Path, log_path
         "xc2_doc.c", "xc2_gfx.c", "xc2_model.c", "xc2_p1.c", "xc2_p23_locator.c",
         "xc2_p23_reader.c", "xc2_p4docs.c", "xc2_p4local.c", "xc2_p4map.c",
         "xc2_p415_popup.c", "xc2_p416_state.c", "xc2_chestmarks.c",
-        "xc2_text.c", "xc2_ui.c",
+        "xc2_text.c", "xc2_ui.c", "xc2_docs18.c",
     ]
     sources = [src / n for n in names] + [PLUGINS / "follow" / "xc2_follow.c"]
     common = [
@@ -238,6 +238,13 @@ def build(target: dict, cfg: dict, build_dir: Path, zig: Path, source: Path,
             "doc_index_crc32": lm["browse_index"]["crc32"],
             "visible_docs": lm["browse_index"]["visible_total"],
             "buckets": lm["browse_index"]["bucket_count"],
+            "salvage_tables": "dualscreen/local-enhancement/salvage-tables.bin",
+            "salvage_tables_bytes": lm["salvage_tables"]["bytes"],
+            "salvage_tables_sha256": lm["salvage_tables"]["sha256"],
+            "salvage_tables_crc32": lm["salvage_tables"]["crc32"],
+            "salvage_entries": lm["salvage_tables"]["entry_count"],
+            "salvage_pages": lm["salvage_tables"]["page_count"],
+            "salvage_rows": lm["salvage_tables"]["row_count"],
             "total_gallery_images": lm["selection"].get("total_gallery_images"),
             "multi_image_tasks": lm["selection"].get("multi_image_tasks"),
         },

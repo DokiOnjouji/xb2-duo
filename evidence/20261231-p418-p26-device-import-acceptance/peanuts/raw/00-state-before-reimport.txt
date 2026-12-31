@@ -1,0 +1,28 @@
+== device ==
+device
+== top before import ==
+topResumedActivity=ActivityRecord{252690217 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t477}
+topResumedActivity=ActivityRecord{42105590 u0 com.android.launcher3/.secondarydisplay.SecondaryDisplayLauncher t585}
+== host versions ==
+versionCode=200300 minSdk=31 targetSdk=35
+versionName=0.2.3
+versionCode=34585356 minSdk=33 targetSdk=36
+versionName=1.4.2
+== pids ==
+peanuts=
+eden=15169
+== installed before re-import ==
+{
+  "version": "1.1.0-map-preview.26",
+  "tag": "file",
+  "url": "file:0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+  "verified": false
+}
+== eden load before re-import ==
+XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.26
+== stay_on_while_plugged_in ==
+0
+== mem ==
+MemTotal:        7576256 kB
+MemFree:          173736 kB
+MemAvailable:    4601600 kB

@@ -1,148 +1,212 @@
-# P4.17 安装、校验、卸载与回滚
+# P4.18.26 安装、校验、卸载与回滚
 
-适用：Xenoblade Chronicles 2 **日版 3.0.1**（Title ID `0100F3400332C000`，build `A1B349C65F6EC42D`），Android arm64-v8a；**Peanuts QA 0.2.2.1** 与 **Eden Duo 1.4.2**。两者均已在 Retroid Pocket Duo Lite Plus / Android 16 上完成实机验收。
+适用：Xenoblade Chronicles 2 **日版 3.0.1**（Title ID `0100F3400332C000`，build `A1B349C65F6EC42D`），Android arm64-v8a；正式 **Peanuts 0.2.3**（`dev.nxnative.android.peanuts`）与 **Eden Duo 1.4.2**（`dev.igawa6.edenduo`）。两端均已在 Retroid Pocket Duo Lite Plus / Android 16 上完成 P4.18.26 实机验收。
 
-> **只需要导入 `.dsmod.zip` 插件包。** 不要安装/替换 Peanuts 或 Eden 的 APK，不要修改宿主 ABI，不要修改游戏存档或内存。DLC 1..6、Update 3.0.1 和现有存档保持不动。
+> **只需要导入 `.dsmod.zip` 插件包。** 不要安装/替换 Peanuts 或 Eden 的 APK，不要修改宿主 ABI、游戏内存或游戏存档。DLC 1..6、Update 3.0.1 和现有存档保持不动。
 
-> 资源说明：P4.17 包保持原验收字节不变，manifest 仍保留构建时的 `release_usable:false`；最新 P4.17 包仅通过 `0.01-rc` **预发布**提供，不额外声明上游资源的再分发授权。
+> 资源说明：P4.18.26 包保持验收字节，包内 map manifest 仍保留 `release_usable:false`。最新 `.26` 包只通过 `0.01-rc` **预发布**提供；本预发布不额外声明上游资源的再分发授权。上游资源来自项目维护者指定的 `xc2-local`（<https://xenoblade2.cn/>）。
 
 ## 1. 下载与校验
 
-### P4.17 当前版本
+### P4.18.26 当前版本
 
 | 项目 | 值 |
 |---|---|
-| 文件 | `0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip` |
-| `0.01-rc` 预发布下载 | <https://github.com/DokiOnjouji/xb2-duo/releases/download/0.01-rc/0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip> |
-| 仓库内 | 不提交 `.dsmod.zip`；由 `0.01-rc` 预发布资产提供 |
-| 大小 | **40,055,754 B** |
-| 候选包 SHA-256 | **`a8498dd631a8dc45833b058ecbaab8b493f3cf608331af3a70e8c73f5996caff`** |
-| 包内模块大小 | 172,984 B |
-| 包内模块 SHA-256 | **`d2235540a808cd5dee0cbd8afb5fedc18573394a75dd6542cb6aa9e91a9b3f32`** |
+| 文件 | `0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip` |
+| 预发布下载 | <https://github.com/DokiOnjouji/xb2-duo/releases/download/0.01-rc/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip> |
+| 仓库内 | 不提交 `.dsmod.zip` / `.so`；仅由 `0.01-rc` 预发布资产提供 |
+| ZIP 大小 | **40,109,810 B**（400 个成员，40 MiB 硬上限内） |
+| ZIP SHA-256 | **`07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11`** |
+| 包内模块 | `dualscreen/modules/android-arm64-v8a/0100F3400332C000.so` |
+| 模块大小 | **237,832 B** |
+| 模块 SHA-256 | **`36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf`** |
 
-### 回滚包（不随 0.01-rc 预发布提供）
-
-| 目标版本 | 包名 | 大小 | 候选包 SHA-256 | 模块 SHA-256 |
-|---|---|---:|---|---|
-| P4.16（宝箱本地手动状态基线，旧宝箱九列表格） | `0100F3400332C000-XC2JP-1.1.0-map-preview.16.dsmod.zip` | 40,052,798 B | `20972f92ee8e7acba2d26a3ea6aaa6b2c1aa0145baf48b8dd2308e154e2a3ba0` | `2110cdef029b51c6e73310c95914be769e8d6743846a8eee86cdb4703996736d` |
-| P4.15（稳定九列弹窗基线，不含 .16/.17 功能） | `0100F3400332C000-XC2JP-1.1.0-map-preview.15.dsmod.zip` | 40,032,688 B | `bc3b849379d79de87d19374eccf86637b5895b8fbeb5bac13683669ed3b03659` | `070a20703446f09c086a0f14ee2298baa23169881a42ce5a7bc22f4cdcacd919` |
-
-`0.01-rc` 预发布**只提供最新 P4.17 包**，不提供 P4.16/P4.15 的下载链接；这两个 ZIP 也不提交到仓库 Git。回滚时请使用此前保留的原验收 ZIP，并用上表核对大小、候选包 SHA-256 与模块 SHA-256。`0.01-rc` 是预发布而不是稳定正式版。
-
-校验清单：[SHA256SUMS.txt](SHA256SUMS.txt)。
-
-### 下载后校验
-
-Windows PowerShell：
+校验清单：[SHA256SUMS.txt](https://github.com/DokiOnjouji/xb2-duo/releases/download/0.01-rc/SHA256SUMS.txt)，451 B，文件本身 SHA-256 `6c2f1195dcc3bb34b970fb8f685c553e0a77853e5b8ed2d05d01a75e2bedbe34`；其内容列出上述 ZIP 与模块摘要。
 
 ```powershell
-$f = '0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip'
+$f = '0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip'
 (Get-FileHash -Algorithm SHA256 -LiteralPath $f).Hash.ToLower()
-# 期望 a8498dd631a8dc45833b058ecbaab8b493f3cf608331af3a70e8c73f5996caff
+# 期望 07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11
 ```
 
-Linux / macOS：`sha256sum 0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip`，得到相同的 64 位十六进制摘要。  
-Android/adb（可选，仅用于核对设备上的文件）：`adb shell sha256sum /sdcard/Download/0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip`。
+Linux / macOS：`sha256sum 0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip`。  
+已下载 ZIP 与 `SHA256SUMS.txt` 同目录时也可运行 `sha256sum -c SHA256SUMS.txt`。  
+设备上的校验（可选，只读）：
+
+```powershell
+adb -s <serial> shell sha256sum /sdcard/Download/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip
+```
+
+核对包内模块哈希（Windows PowerShell，只读 ZIP）：
+
+```powershell
+$z = [IO.Compression.ZipFile]::OpenRead((Resolve-Path '0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip'))
+try {
+  $e = $z.GetEntry('dualscreen/modules/android-arm64-v8a/0100F3400332C000.so')
+  $s = $e.Open()
+  try { [Convert]::ToHexString([Security.Cryptography.SHA256]::Create().ComputeHash($s)).ToLower() } finally { $s.Dispose() }
+  # 期望 36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf
+} finally { $z.Dispose() }
+```
+
+### 回滚包（不随 0.01-rc 提供）
+
+以下包仅保留在文档中，不上传到 Release 资产、不提交 Git；请使用此前保留的原验收 ZIP 并先核对大小与哈希。
+
+| 目标 | 包名 | ZIP 大小 | ZIP SHA-256 | 模块大小 | 模块 SHA-256 |
+|---|---|---:|---|---:|---|
+| P4.18.25（搜索 hidden 过滤修复基线） | `0100F3400332C000-XC2JP-1.1.0-map-preview.25.dsmod.zip` | 40,109,710 B | `2d9b82dff9c64241727284b4e56d09b36a205d9fe721ced98129acca9f41bbe9` | 237,608 B | `75275cd9c151d2be8b9b94c9d05c45f340ba528789f6cd7ae2dec14cac6bf6ba` |
+| P4.18.24（返回/弹窗回归修正基线） | `0100F3400332C000-XC2JP-1.1.0-map-preview.24.dsmod.zip` | 40,109,961 B | `ba15c458045f9bf8aa2cdad801cf7cb6f4012e4c5736aba6378a88a4941807c1` | 237,960 B | `88107886f803ddcc5befb6ce8d09ae9387b973330a8bd21a2badf937ffc03813` |
+| P4.17（地图/宝箱/缩放基线） | `0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip` | 40,055,754 B | `a8498dd631a8dc45833b058ecbaab8b493f3cf608331af3a70e8c73f5996caff` | 172,984 B | `d2235540a808cd5dee0cbd8afb5fedc18573394a75dd6542cb6aa9e91a9b3f32` |
+
+- P4.18.25/P4.18.24 的原始验收宿主为正式 Peanuts 0.2.3 与 Eden Duo 1.4.2。
+- P4.17 的原始验收宿主为 **Peanuts QA 0.2.2.1** 与 Eden Duo 1.4.2；P4.17 没有在正式 Peanuts 0.2.3 上重新做回滚验收，不应把 QA 记录移作正式版证据。
+- `0.01-rc` 只提供 `.26` 包与校验清单，不提供以上回滚包的下载；只切换双屏插件，不卸载 APK，不删 DLC、Update 或存档。
 
 ## 2. 安装前
 
-1. 确认宿主版本是 Peanuts QA **0.2.2.1**（`dev.nxnative.android.xc2duoqa`）或 Eden Duo **1.4.2**（`dev.igawa6.edenduo`）。不要用 Peanuts Native 0.2.3 代替 QA 的验收/安装路径。
-2. 将 `.dsmod.zip` 下载到设备 `Download` 目录。文件较大（约 40 MB），确保剩余空间充足。
-3. 通过宿主自身功能正常保存游戏并退出正在运行的游戏；不要在写入中途强杀。
-4. 确认同一时间只有 **一个** 双屏 Companion/Add-on 生效。已有旧的 P4 `.15`/`.16`、P3 `1.0.0` 或 `0.8.0-rc1` 时，先按回滚/移除步骤只切换插件，不删除 DLC、Update 或存档。
-5. 回滚/重装前保留原 `.dsmod.zip`；本指南不要求卸载宿主应用。
+1. 确认宿主：Peanuts 为正式 `dev.nxnative.android.peanuts` **0.2.3**；Eden 为 `dev.igawa6.edenduo` **1.4.2**。不要用 Peanuts QA 0.2.2.1 代替 `.26` 的双端验收宿主。
+2. 将 `.26` ZIP 放入设备 `/sdcard/Download/`，确保剩余空间充足（约 40 MB）。按上一节核对 ZIP 与模块 SHA-256。
+3. 在游戏内正常保存，并通过宿主 UI 退出正在运行的游戏；不要在存档写入时强杀进程。保留当前可用的回滚 ZIP。
+4. 确认同一时间只有一个双屏 Companion/Add-on 生效。已有旧 P4 或 P3 双屏项时，只按对应宿主流程处理该附加项，不删除 DLC、Update 或存档。
+5. 回滚/重装前保留旧包；本指南不要求卸载或替换宿主应用。
 
-## 3. 在 Peanuts QA 0.2.2.1 安装 P4.17
+## 3. 在正式 Peanuts 0.2.3 安装 P4.18.26
 
-1. 启动 Peanuts QA，进入游戏库。
-2. 选择 `ゼノブレイド２` 的游戏详情，进入 **Companion** 页（不同 UI 布局下可从游戏卡或 Companion 卡进入）。
-3. 点 **Install from file**（本地 `.dsmod.zip`；不需要联网）。
-4. 在系统 DocumentsUI 的 **下载/Download** 中选择 `0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip`，确认安装。
-5. 返回 Companion 页，确认版本显示 `1.1.0-map-preview.17`。这里只替换/安装双屏插件；基座游戏、DLC、Update 和存档不变。
-6. 启动游戏。进入游戏后辅助屏地图页眉应为 `XC2-Duo P4 资源增强预览 / 日版 v1.1.0-map-preview.17 · 离线只读`。
-7. 首次快速核对：打开一个宝箱标点，应看到五列表格和“标记打开”按钮；点击后按钮变“取消标记”，关闭弹窗后对应地图标点变灰蓝对勾；再打开点“取消标记”应恢复未打开。
+正式 Peanuts 0.2.3 的 Companion 页没有新文件选择入口；已验收的安装方式是使用**正式包自带的官方控制接口** `dev.peanuts.ctl.Command`。它调用与 Settings 的 `Install from file` 相同的 `dev.peanuts.CompanionImport` / `Installer`，不是 QA 宿主，也不需要手改安装目录。
 
-> **同版本覆盖提示（本轮实机遇到）：** 如果设备已经装了另一份同为 `1.1.0-map-preview.17` 但模块构建不同的包，Peanuts 安装器会提示 `Nothing changed`。没有正在运行的游戏时，在 Companion 中先 **Remove** 当前双屏项，再重新 **Install from file** 选本次 Release 的 ZIP。Remove 只移除 Companion 包，不会删除游戏、DLC、Update 或存档。
+1. 用 USB 连接掌机并开启 USB 调试，确认 `adb devices` 能看到设备（下列命令中的 `<serial>` 替换为实际序列号）。以下命令在电脑 PowerShell / 终端执行。
+2. 确保游戏没有运行。可以在 Peanuts 游戏面板使用 **Stop**，或调用官方停止命令：
 
-## 4. 在 Eden Duo 1.4.2 安装 P4.17
+```powershell
+adb -s <serial> shell am start -n dev.nxnative.android.peanuts/dev.peanuts.ctl.Command -e id p41826-stop -e cmd game -e do stop -e confirm true
+```
+
+3. 将 ZIP 推送到设备 `Download`；若已用文件管理器放入可跳过，但仍建议核对设备端哈希：
+
+```powershell
+adb -s <serial> push '0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip' '/sdcard/Download/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip'
+adb -s <serial> shell sha256sum '/sdcard/Download/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip'
+# 期望 07088f96…860fa11
+```
+
+4. 调用正式包内置安装入口：
+
+```powershell
+adb -s <serial> shell am start -n dev.nxnative.android.peanuts/dev.peanuts.ctl.Command -e id p41826-install -e cmd companion -e do install -e path '/sdcard/Download/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip' -e confirm true
+```
+
+5. 若安装尚未落盘，把 Peanuts 主界面拉到前台并等待几秒，直到官方状态记录返回 `ok=true`：
+
+```powershell
+adb -s <serial> shell monkey -p dev.nxnative.android.peanuts -c android.intent.category.LAUNCHER 1
+adb -s <serial> shell cat /sdcard/Android/data/dev.nxnative.android.peanuts/files/ctl/status.json
+```
+
+   在 `status.json` 的 `results` 中查找本次 `id`；`ok:true`、`pending:false` 为完成。设备已经是同版本 `.26` 时会返回 `changed:false` / `installed already ... Nothing changed`，这表示活动包正确。
+
+6. 核对已安装版本与活动模块：
+
+```powershell
+adb -s <serial> shell cat /sdcard/Android/data/dev.nxnative.android.peanuts/files/packs/peanuts/XC2JP/installed.json
+# "version": "1.1.0-map-preview.26"
+
+adb -s <serial> shell sha256sum /sdcard/Android/data/dev.nxnative.android.peanuts/files/packs/peanuts/XC2JP/dualscreen/modules/android-arm64-v8a/0100F3400332C000.so
+# 期望 36ae0d8b…0331cf
+```
+
+7. 启动游戏（用主界面，或官方控制接口）：
+
+```powershell
+adb -s <serial> shell am start -n dev.nxnative.android.peanuts/dev.peanuts.ctl.Command -e id p41826-play -e cmd play -e title_id 0100F3400332C000
+```
+
+   进入游戏后辅助屏页眉应为 `XC2-Duo P4 资源增强预览 / 日版 v1.1.0-map-preview.26 · 离线只读`。
+
+> **同版本覆盖提示：** 如果 Peanuts 提示 `Nothing changed` 而活动版本/模块不是本次 `.26` Release，先退出游戏，使用宿主 UI 的 Remove 或官方 `cmd=companion do=remove title_id=0100F3400332C000 confirm=true` 只移除当前 P4 双屏项，再按上述步骤选择本次 ZIP。Remove 只移除 Companion，不删除游戏、DLC、Update 或存档；不要手动删除安装目录。
+
+## 4. 在 Eden Duo 1.4.2 安装 P4.18.26
 
 1. 启动 Eden Duo，长按游戏库中的 `ゼノブレイド２` 卡片进入游戏详情。
 2. 点 **附加项**。
 3. 点右下角 **＋ 安装**。
 4. 在“内容类型”对话框中选择 **Dual screen mods**，再点 **安装**。
-5. 在 DocumentsUI 的 **下载/Download** 中选择 `0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip`，等待导入完成。
-6. 返回附加项列表，确认新增一行 `XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.17`，类型为 `Dual screen mod`。**不要改动** DLC `1,2,3,4,5,6`（保持开启）和 Update `3.0.1`。
-7. 返回游戏详情点 **开始**。在“载入配置”对话框中选择你原有的配置（如自定义 `0.75X`/原 content URI），点 **确定**。
-8. 进入游戏并载入存档后，辅助屏页眉应为 `日版 v1.1.0-map-preview.17 · 离线只读`；按上面同样的宝箱五列表格/标记/取消和缩放拆分步骤快速核对。
-
-> **注意：** 只安装 `Dual screen mods` 的 `.dsmod.zip`；不要安装或替换 Eden APK，不要手工改 Eden 配置/存档。不要同时启用旧 P4/P3 双屏 add-on。
+5. 在 DocumentsUI 的 **下载/Download** 选择 `0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip`，等待导入完成。
+6. 返回附加项列表，确认新增/保留的 P4 行名为 `XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.26`，类型为 `Dual screen mod`，同一时间只保留这一行。**不要改动** DLC `1,2,3,4,5,6` 和 Update `3.0.1`。
+7. 返回游戏详情点 **开始**；在“载入配置”对话框沿用原配置（例如原来的自定义 `0.75X` / content URI），点 **确定**。若第一次确认后仍停在详情页，重新执行同一“开始→确认”，不要改配置或删存档。
+8. 进入游戏并载入存档后，辅助屏页眉应为 `日版 v1.1.0-map-preview.26 · 离线只读`。
 
 ## 5. 安装后核对与控制
 
-- 模块身份：辅助屏页眉版本为 `v1.1.0-map-preview.17`，区域为日版，Title ID/build 只支持 `0100F3400332C000` / `A1B349C65F6EC42D`。
-- 宝箱本地手动状态只写宿主的插件本地配置：Peanuts 目录为 `files/peanuts-rt/dualscreen/persist/0100F3400332C000/XC2-Duo_P4_Map_Preview.json`（应用数据目录下，不是游戏存档）；Eden 由宿主的 `persist_flags` 管理其内部本地配置。不要手工编辑这些配置或游戏存档。
-- 完全退出后重新启动游戏/宿主，打开过的宝箱仍应显示对勾，说明本地配置已写回并被读回。
-- Peanuts 建议在游戏内正常保存后返回主界面，并在其游戏面板使用 **Stop**；Eden 建议在游戏内保存后按 BACK 打开模拟器抽屉，选择 **退出模拟**。只有排查卡死时才考虑强制停止宿主进程。
-- “保存中…”表示宿主配置回写尚未确认；“已保存”表示模块已读回确认。“手动标记”仅是本插件的手动记录，不是游戏真实开箱状态。
+- 模块版本：Peanuts `installed.json` / `package.json` 或 Eden 活动 `load/` 目录名与附加项行均为 `.26`；辅助屏页眉为 `v1.1.0-map-preview.26`。
+- 本地资料：两端 `doc-index.bin` SHA-256 为 `a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb`；`salvage-tables.bin` 为 `22fc9f8d300c786e374c844d5d520eb0df463004210d3525631cf5b674b85230`。
+- 搜索快速核对：搜索全库/本体应为 7879 条；`shouye` 与 `zxzdr` 的预览/结果为 0；`zmc` 命中“捉迷藏”，`lcgl` 命中 10 个可见攻略章节，打开详情后返回原搜索页与页码。
+- 宝箱本地手动状态只写宿主插件配置，不写游戏存档。Peanuts 的本地配置在宿主的 `files/peanuts-rt/dualscreen/persist/...`；Eden 由宿主的 `persist_flags` 管理。不要手工编辑这些配置或游戏存档；本发布验收未执行标记写入。
+- Peanuts 结束游戏：游戏内保存后回主界面/游戏面板点 **Stop**，或使用第 3 节的官方 `game do=stop`。Eden 结束模拟：游戏内保存后按 BACK 打开漫游抽屉，选择 **退出模拟**。只有排查卡死时才强停宿主进程。
 
-## 6. 回滚到 P4.15 或 P4.16
+## 6. 回滚到 P4.18.25、P4.18.24 或 P4.17
 
-在动手前：**正常保存并退出游戏**，下载并在电脑/设备核对目标回滚包的 SHA-256（见第 1 节）。不要删除 DLC 1..6、Update 3.0.1 或存档。保留 P4.17 ZIP，以便再次升级。
+动手前：在游戏中正常保存并退出；关闭正在运行的游戏/模拟。核对目标回滚包的大小、ZIP SHA-256 与模块 SHA-256（见第 1 节）；保留 `.26` ZIP 以便再升级。不要删除 DLC 1..6、Update 3.0.1 或存档。
 
-### 6.1 Peanuts QA 回滚
+### 6.1 Peanuts 正式版 0.2.3 回滚到 P4.18.25 / P4.18.24
 
-1. 确保游戏没有运行。
-2. 在 Peanuts Companion 中打开 **Install from file**，选择设备 Download 中的回滚 ZIP：
-   - 回 P4.16：`0100F3400332C000-XC2JP-1.1.0-map-preview.16.dsmod.zip`
-   - 回 P4.15：`0100F3400332C000-XC2JP-1.1.0-map-preview.15.dsmod.zip`
-3. 如果当前 `.17` 是另一份构建且被当成同版本，或安装器拒绝覆盖：先在 Companion 中 **Remove** 当前 P4 双屏项，再执行 `Install from file` 选择目标 ZIP。
-4. 查看 Companion 版本已变为 `1.1.0-map-preview.16` 或 `1.1.0-map-preview.15`，再启动游戏；辅助屏页眉应显示对应版本。
-5. 回滚只改变双屏插件版本，**不需要重新安装 APK**，不要卸载游戏或基座 pack。
+1. 将此前保留的 `0100F3400332C000-XC2JP-1.1.0-map-preview.25.dsmod.zip` 或 `…preview.24.dsmod.zip` 放入 `/sdcard/Download/` 并核对哈希。
+2. 确认游戏没有运行；使用正式 Peanuts 的官方 `companion do=install`，将 `path` 替换为目标 ZIP：
 
-回滚后的功能预期：
+```powershell
+adb -s <serial> shell am start -n dev.nxnative.android.peanuts/dev.peanuts.ctl.Command -e id p41826-rollback -e cmd companion -e do install -e path '/sdcard/Download/<目标回滚 ZIP 文件名>' -e confirm true
+```
 
-- **P4.16**：保留宝箱本地手动状态；宝箱弹窗使用旧的九列样式 + 底部共享手动条；**没有** P4.17 的独立点缩放拆分。手动状态槽位/67 位图格式与 P4.17 相同，便于之后再升级。
-- **P4.15**：稳定九列表格基线；**不包含** P4.16 宝箱手动状态和 P4.17 缩放拆分。P4.15 不读取这些附加功能，请以 P4.15 页面表现和其自身文档为准。
+3. 若状态为 pending，把 Peanuts 主界面拉到前台并等待完成；核对 `installed.json` / Companion 版本为 `1.1.0-map-preview.25` 或 `1.1.0-map-preview.24`，模块哈希对应上表。
+4. 启动游戏，辅助屏页眉应显示对应回滚版本。回滚只更换 Companion，不需要重装 APK；不删游戏、DLC、Update 或存档。
+5. 如果安装器因同版本旧构建而提示 `Nothing changed`，先退出游戏，仅移除当前 P4 双屏项，再安装目标 ZIP。
 
-### 6.2 Eden Duo 回滚
+### 6.2 Peanuts QA 0.2.2.1 回滚到 P4.17
 
-1. 在游戏中正常保存，退出模拟到 Eden 主界面。
+P4.17 的原始验收宿主是 **Peanuts QA 0.2.2.1**，不是正式版 0.2.3。需要回滚到 `.17` 时：
+
+1. 在 Peanuts QA 中退出正在运行的游戏，准备保留的原 `0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip` 并核对上表哈希。
+2. 在 QA 的 Companion / Add-ons UI 选择 **Install from file**，选中 `.17` ZIP；或在 QA 宿主上使用它自带的同版官方控制接口（包名 `dev.nxnative.android.xc2duoqa`）。
+3. 确认 QA Companion 中活动版本为 `1.1.0-map-preview.17`，模块 SHA-256 为 `d2235540a808cd5dee0cbd8afb5fedc18573394a75dd6542cb6aa9e91a9b3f32`；再启动游戏核对辅助屏页眉为 `.17`。
+4. 这不要求卸载/重装 APK，不删除 DLC、Update 或存档。P4.17 在正式 Peanuts 0.2.3 上没有原始回滚验收记录。
+
+### 6.3 Eden Duo 1.4.2 回滚到 P4.18.25 / P4.18.24 / P4.17
+
+1. 在游戏中正常保存，按 BACK 打开侧边菜单，选择 **退出模拟** 回到 Eden 主界面。
 2. 长按 `ゼノブレイド２` → **附加项**。
-3. 只删除 `XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.17` 这一行；**不要删除** DLC 和 Update。
-4. 点 **＋ 安装** → **Dual screen mods** → 在系统选择器中选择目标回滚 ZIP（P4.16 或 P4.15）。
-5. 确认附加项只存在目标行（`...preview.16` 或 `...preview.15`），类型为 `Dual screen mod`。
-6. 返回详情点 **开始**，选择原自定义配置并确认；进入游戏后辅助屏页眉应为 `v1.1.0-map-preview.16` 或 `v1.1.0-map-preview.15`。同一时间不要保留多个双屏 Add-on。
+3. 只删除当前 `XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.26` 这一行；**不要删除** DLC 或 Update。
+4. 点 **＋ 安装** → **Dual screen mods** → 在 DocumentsUI 选择此前保留的目标回滚 ZIP（`.25`、`.24` 或 `.17`）。
+5. 确认附加项只存在目标 P4 行，类型为 `Dual screen mod`；版本目录对应 `XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.25` / `.24` / `.17`。
+6. 返回详情点 **开始**，沿用原配置并确认；进入游戏后辅助屏页眉应为目标版本。不要在同一时间启用多个双屏 Add-on。
 
-### 6.3 再升级回 P4.17 / 保留旧包
+### 6.4 再升级回 P4.18.26
 
-- 再升级时按第 3/4 节选择 P4.17 ZIP 即可；不需要重装 APK，不需要清存档。
-- 三条版本共用同一 manifest 名 `XC2-Duo P4 Map Preview`。不要为了切换版本手工改或删宿主 persist/存档。
-- 回滚包来自此前保留的验收候选；本轮只重新校验了文件大小/SHA-256 与下载，不声称“重新做了一遍旧版本实机验收”。
+按第 3 节（Peanuts 正式版）或第 4 节（Eden）选择 `.26` ZIP 即可；不重装 APK，不删存档。`.25`、`.24`、`.17` 是文档记录的保留回滚包，不随 `0.01-rc` 提供下载；不可把旧版源码或旧候选当作当前资产。
 
 ## 7. 故障排查
 
 | 现象 | 处理 |
-|---|---|
-| Peanuts 提示 `Nothing changed` / 版本没变 | 常见于同版本但不同构建的旧 `.17`。退出游戏，Companion 中 Remove 当前双屏项后，用本次 Release 的 ZIP 重新 Install from file。 |
-| Companion/附加项里同时有旧 P4、P3 多个条目 | 只保留目标版本一个双屏项，其余按各宿主正常 UI 删除；不要碰 DLC/Update。 |
-| Eden 没有出现 `.17` 行 | 确认内容类型选了 **Dual screen mods**，且选的是本次 Release ZIP；查看附加项页版本号，重新打开游戏并载入配置。 |
-| 启动时提示“载入配置” | 选原自定义配置（保留原 content URI/分辨率设置）并确定；不要改游戏文件或宿主数据来绕过。 |
-| 黑屏、退出或下屏没有地图 | 先正常退出游戏，释放后台内存/重开宿主，再用原配置启动；确认只启用一个双屏插件。 |
-| 下屏版本不是 `.17` | 查看 Companion/附加项中的活动版本，移除残留旧双屏项，重新选择本次 ZIP 安装。 |
-| 标记后显示“保存中…”不消失 | 宿主本地配置写回未确认；检查宿主存储权限/空间，正常退出宿主后重开再核对。不要直接改游戏存档。 |
-| 维护/卸载 | Peanuts 在 Companion Remove 当前双屏项；Eden 在附加项删除 P4 行。只移除插件，不删除游戏、DLC、Update 或存档。 |
+---|---|
+| Peanuts 官方安装命令后状态仍未变 | 查看 `status.json` 的 `results` 中对应 `id`；若为 pending，拉 Peanuts 主界面到前台等待；确认 `path` 精确指向设备 `/sdcard/Download/` 下的 `.26` ZIP。 |
+| Peanuts 提示 `Nothing changed` | 设备已有同版本 `.26`（正确）；若模块不是本次 Release，退出游戏并只移除当前双屏项后重新安装本次 ZIP。 |
+| Eden 没有出现 `.26` 行 | 确认内容类型选 **Dual screen mods**，DocumentsUI 选中的是本次 ZIP；检查附加项页和 `load/` 目录。 |
+| 首次 Eden 点“开始→确定”仍停在详情页 | 此前已记录的宿主启动现象；再次点“开始→确认自定义配置”，不要改存档/配置、不要重启掌机。 |
+| 黑屏/退出/下屏没有地图 | 先正常退出游戏，关闭无关后台释放内存，重新用原配置启动；确认只启用一个双屏 Companion。 |
+| 下屏版本不是 `.26` | 查看 Companion/附加项的活动版本；移除残留旧双屏项，重新选择本次 ZIP。 |
+| 回滚后版本/模块不对 | 对照第 1 节回滚表检查保留 ZIP 的大小、ZIP SHA-256、模块 SHA-256；不要重命名其他版本 ZIP 冒充目标包。 |
+| 手工维护/卸载 | Peanuts 在 Companion 移除 P4 项；Eden 在附加项只删除 P4 行。只移除插件，不删游戏、DLC、Update 或存档。 |
 
 ## 8. 验证、限制与证据
 
-- 候选包：40,055,754 B，SHA-256 `a8498dd631a8dc45833b058ecbaab8b493f3cf608331af3a70e8c73f5996caff`；模块 172,984 B，SHA-256 `d2235540a808cd5dee0cbd8afb5fedc18573394a75dd6542cb6aa9e91a9b3f32`。
-- 双端实机：Peanuts QA 与 Eden Duo 均验证标记/取消、重启保持、放大拆分、独立点点击/独立状态、重新聚合、再次拆分；Peanuts 另验证切图/切楼层/筛选清理，Eden 另验证筛选/选图清理；两端游戏存档哈希不变。
-- 已知未直接覆盖项：弹窗打开时宿主使用非缩放模态表格层，双指缩放被拦截；同点双宝箱 `ma10a_f02|1|5532` 真机、宿主写失败/坏键表、4× 极限性能未在本轮设备窗口构造。
-- 实现细节：[P417 设计](docs/P417-DESIGN.md)、[P417 数据键](docs/P417-DATA-KEYS.md)。
-- 原始结果：[P4.17 实现/实机报告](evidence/20261230-p417-map-features/REPORT.md)、[人工核验清单](evidence/20261230-p417-map-features/MANUAL-CHECKLIST.md)、[证据目录](evidence/20261230-p417-map-features/)。
+- `.26`：ZIP 40,109,810 B，SHA-256 `07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11`；模块 237,832 B，SHA-256 `36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf`。
+- 双端实机：正式 Peanuts 0.2.3 与 Eden Duo 1.4.2 均通过活动版本/模块哈希、搜索与 hidden 零结果、`zmc`/`lcgl` 详情返回、地图与宝箱/采集点/打捞点弹窗/物品武器入口复核；Peanuts 2 份存档、Eden persist 与 7 份存档前后哈希一致。
+- 静态与数据门禁：`tests/verify_p4.py` 44/44、`tests/verify_p418_changes.py` 38/38、`tests/verify_p418_search_filter.py` 25/25；A/B 双构建 ZIP 与模块逐字节一致。
+- 已知边界：仅预发布，不是稳定 Release；未实现任务状态/地图人物追踪、玩家定位/跟随；物品稀有度只在源字段存在时显示（2,573 条物品中 552 条源记录无该字段），武器不伪造稀有度；无地图点位的资料显示“暂无对应地图点位”；不依赖/不写入游戏存档、内存或运行时坐标。
+- 实现说明：[P4.18 资料页信息架构与视觉设计](docs/P418-DOCS-IA-AND-VISUAL-DESIGN.md)、[IA3 确认稿](docs/P418-IA3-CONFIRMED-VISUAL-SPEC.md)、[资料页地图联动说明](docs/P418-Q5-DOCS-MAP-LINKAGE-DESIGN.md)。
+- 验收报告：[P4.18.26 搜索表面与修复验证](evidence/20261231-p418-p26-search-surface-audit/REPORT.md)、[P4.18.26 双端导入验收](evidence/20261231-p418-p26-device-import-acceptance/REPORT.md)、[人工验收清单](evidence/20261231-p418-p26-device-import-acceptance/MANUAL-CHECKLIST.md)、[证据索引](evidence/README.md)。
 
 ## 9. 发布与资源说明
 
 - GitHub 仓库：<https://github.com/DokiOnjouji/xb2-duo>；预发布：<https://github.com/DokiOnjouji/xb2-duo/releases/tag/0.01-rc>。
-- `0.01-rc` 为预发布，只提供最新 P4.17 包；当前版本尚未达到稳定 Release 状态，不创建稳定 Release。回滚包不随此预发布提供。
-- 本次沿用已验收候选的原始字节，不重新构建、不重新做设备安装。
-- 资源源为项目维护者指定的 `xc2-local`（上游 `https://xenoblade2.cn/`）；仓库公开与 Release 发布按维护者指示执行，包内资源许可标记未因发布而自动变更。
+- 最新包仅在 `0.01-rc` 预发布资产提供；`P4.18.25`、`P4.18.24`、`P4.17` 的包名、大小、哈希与 Peanuts/Eden 回滚步骤保留在本文件与 [RELEASE-PAGE.md](RELEASE-PAGE.md)，不随本次上传 Release 资产。
+- 本次发布收尾不改功能、不重新构建、不重新打包；候选保持已验收字节。包内资源授权说明不因发布而自动变更。

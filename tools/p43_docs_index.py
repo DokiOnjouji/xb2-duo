@@ -101,6 +101,51 @@ def guide_type(name: str) -> str:
 def _blank_label(value: str) -> str:
     return value if value else "空字段"
 
+def npc_race(row: dict) -> str:
+    """P4.18 NPC facet: the source body's `性别 · 人种` value (display only).
+
+    The local database has no NPC profession/faction column; this reuses only
+    the existing detail text.  The data-index `sub` slot carries the race for
+    bucket 5 so the docs UI can show it without changing the record format.
+    """
+    text = str(row.get("text", "") or "")
+    m = re.search(r"性别\s*·\s*人种\n([^\n]+)", text)
+    if not m:
+        return ""
+    parts = m.group(1).rsplit("·", 1)
+    return parts[-1].strip()
+
+def source_field(row: dict, key: str) -> str:
+    """Read one existing `key　value` line from the source body text."""
+    for line in str(row.get("text", "") or "").splitlines():
+        if line.startswith(key + "　"):
+            return line[len(key) + 1:].strip()
+    return ""
+
+def flower_kind(row: dict) -> str:
+    """P4.18 Phase 1 flower-part category: the existing `种类` field."""
+    return source_field(row, "种类")
+
+def challenge_difficulty_map(rows: list[dict]) -> dict[str, str]:
+    """Difficulty strings from the local 挑战战斗 page's own 挑战列表."""
+    page = next((r for r in rows if r.get("group") == "攻略" and r.get("name") == "挑战战斗"), None)
+    if page is None or "挑战列表" not in str(page.get("text", "")):
+        raise ValueError("local 挑战战斗 page/挑战列表 missing")
+    section = str(page.get("text", "")).split("挑战列表", 1)[1]
+    out: dict[str, str] = {}
+    for raw in section.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("名称") or "·" not in line:
+            continue
+        name, value = line.split("·", 1)
+        value = value.strip()
+        if value == "SPECIAL BATTLE" or (value and set(value) <= {"★", "☆"}):
+            out[name.strip()] = value
+    names = [str(r.get("name", "")) for r in rows if r.get("group") == "挑战战斗"]
+    if len(names) != 27 or len(out) != 27 or any(not out.get(n) for n in names):
+        raise ValueError(f"challenge difficulty coverage {len(out)} != 27")
+    return out
+
 
 def build_visible_records(rows: list[dict], guide_catalog: dict) -> dict:
     """Return all 8,833 visible records with bucket/filter assignments.
@@ -178,9 +223,18 @@ def build_visible_records(rows: list[dict], guide_catalog: dict) -> dict:
     for row in craft_rows:
         add(row, 1, len(BLADE_TYPES) + 2, area_override=str(row.get("name", "")).split("/")[0])
 
+    challenge_diff = challenge_difficulty_map(rows)
     for group, b in GROUP_BUCKET.items():
         for row in rows:
-            if row.get("group") == group:
+            if row.get("group") != group:
+                continue
+            if group == "NPC":
+                add(row, b, 0, sub_override=npc_race(row))
+            elif group == "花的零件":
+                add(row, b, 0, sub_override=flower_kind(row))
+            elif group == "挑战战斗":
+                add(row, b, 0, sub_override=challenge_diff[str(row.get("name", ""))])
+            else:
                 add(row, b, 0)
 
     # b6 joins two existing groups; filter 1/2 remains source-truthful.
@@ -480,7 +534,7 @@ def build_audit(root: Path) -> dict:
     counts = Counter(str(r.get("group", "")) for r in rows)
     return {
         "schema": "xc2-duo/p43-docs-audit@1",
-    "candidate_version": "1.1.0-map-preview.15",
+    "candidate_version": "1.1.0-map-preview.26",
         "source": db_info,
         "database_records": len(rows),
         "database_groups": dict(counts),
@@ -499,6 +553,12 @@ def build_audit(root: Path) -> dict:
         },
         "raw_blade_sub_counts": visible["raw_blade_sub_counts"],
         "blade_group_counts": visible["blade_group_counts"],
+        "npc_race_counts": dict(Counter(
+            npc_race(r) for r in rows if r.get("group") == "NPC")),
+        "flower_kind_counts": dict(Counter(
+            flower_kind(r) for r in rows if r.get("group") == "花的零件")),
+        "challenge_difficulty_counts": dict(Counter(
+            challenge_difficulty_map(rows).values())),
         "buckets": [
             {"index": i, "name": name, "description": desc,
              "count": visible["bucket_totals"][i], "filters": visible["filters"][i]}
@@ -525,6 +585,9 @@ def build_audit(root: Path) -> dict:
             "fields used: only id/name/group/sub/area/text/flow/grade + guide catalog policy; pages.json task flow headings/list markup are grouped into stages and steps without invention",
             "no new blade category or property is invented; local sub values are listed verbatim",
             "guideType is reproduced from directory.js.tpl; hidden guides are excluded from normal browse",
+            "NPC `sub` in the visible docs index is the existing source body's `性别 · 人种` value; the source has no profession/faction field",
+            "花的零件 `sub` in the visible docs index is the existing source body's `种类` value; empty remains empty and is displayed as 未标注",
+            "挑战战斗 `sub` in the visible docs index is the local 挑战战斗 page's own 挑战列表 难易度 value (24 star strings + 3 SPECIAL BATTLE); no value is inferred",
             "maps.cjs only attaches map coordinates and portraits; tiles.cjs only selects image resources",
         ],
     }

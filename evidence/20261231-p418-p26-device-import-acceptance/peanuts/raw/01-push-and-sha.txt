@@ -1,0 +1,6 @@
+== stay_on_while_plugged_in after svc true ==
+15
+== push ==
+F:\CodeSpace\xc2-duo\plugins-p4\out\0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip: 1 file pushed, 0 skipped. 162.6 MB/s (40109810 bytes in 0.235s)
+== device sha256 ==
+07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11  /sdcard/Download/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip

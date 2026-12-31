@@ -1,0 +1,18 @@
+{
+  "schema": "xc2duo-p418-p26-publish@1",
+  "source_builds": [
+    "plugins-p4/build-release/p418-p26-search-surface-audit-a",
+    "plugins-p4/build-release/p418-p26-search-surface-audit-b"
+  ],
+  "canonical_mirror": "plugins-p4/build-release/XC2JP",
+  "output": "plugins-p4/out/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+  "candidate_bytes": 40109810,
+  "candidate_sha256": "07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11",
+  "module_bytes": 237832,
+  "module_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+  "a_b_candidate_identical": true,
+  "a_b_module_identical": true,
+  "published_matches_a": true,
+  "out_sha256sums_sha256": "9eea972bf308452886baddb8c9dc1932dd26a8cf217ce7fbaf4fa86b7df14f07",
+  "note": "Publication copy only; no rebuild. Both final A and B were copied from the same final sources."
+}

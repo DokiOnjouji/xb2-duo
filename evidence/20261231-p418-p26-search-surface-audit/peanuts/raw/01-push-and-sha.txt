@@ -1,0 +1,3 @@
+== push ==
+== device sha256 ==
+07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11  /sdcard/Download/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip

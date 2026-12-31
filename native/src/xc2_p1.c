@@ -18,6 +18,7 @@
 #include "xc2_p4local.h"
 #include "xc2_p4docs.h"
 #include "xc2_p415_popup.h"
+#include "xc2_docs18.h"
 #include "xc2_follow.h"
 #include "xc2_p23_locator.h"
 #include "xc2_p23_reader.h"
@@ -76,6 +77,13 @@ typedef struct {
     int detail_id, detail_tab, detail_tab_off, detail_page, detail_raw, detail_reveal, detail_from,
         detail_img;
     int doc_bucket, doc_filter, doc_off;
+    int doc_area, doc_tab, doc_area_off;
+    int doc_chest_kind, doc_chest_map, doc_chest_cx, doc_chest_cy;
+    int doc_chest_sel_pid, doc_chest_sel_id;
+    int doc_map_mode, doc_target_id, doc_map_ed, doc_map, doc_map_off;
+    int doc_cat, doc_cat_off;
+    int doc_point_kind, doc_point_map, doc_point_pid, doc_point_off;
+    int detail_from_map;
     int ui_w;
     char input[64];
     int input_target;
@@ -138,6 +146,16 @@ typedef struct {
     int32_t detail_id, detail_tab, detail_tab_off, detail_page, detail_raw, detail_reveal,
         detail_from, detail_img;
     int32_t doc_bucket, doc_filter, doc_off;
+    int32_t doc_area, doc_tab, doc_area_off;
+    int32_t doc_chest_kind, doc_chest_map, doc_chest_cx, doc_chest_cy;
+    int32_t doc_chest_sel_pid, doc_chest_sel_id;
+    uint32_t doc_chest_open_bits;
+    int32_t doc_chest_mark_enabled;
+    int32_t doc_map_mode, doc_target_id, doc_map_ed, doc_map, doc_map_off;
+    int32_t doc_cat, doc_cat_off;
+    int32_t doc_point_kind, doc_point_map, doc_point_pid, doc_point_off;
+    int32_t detail_from_map;
+    int32_t manual_saved;
     int32_t ui_w, p4_wait;
     char input[64];
     int32_t input_target, picker_edition, floor_off;
@@ -256,6 +274,30 @@ static void spec_to_wire(const Xc2Spec *sp, Xc2Wire *w) {
     w->doc_bucket = sp->doc_bucket;
     w->doc_filter = sp->doc_filter;
     w->doc_off = sp->doc_off;
+    w->doc_area = sp->doc_area;
+    w->doc_tab = sp->doc_tab;
+    w->doc_area_off = sp->doc_area_off;
+    w->doc_chest_kind = sp->doc_chest_kind;
+    w->doc_chest_map = sp->doc_chest_map;
+    w->doc_chest_cx = sp->doc_chest_cx;
+    w->doc_chest_cy = sp->doc_chest_cy;
+    w->doc_chest_sel_pid = sp->doc_chest_sel_pid;
+    w->doc_chest_sel_id = sp->doc_chest_sel_id;
+    w->doc_chest_open_bits = sp->doc_chest_open_bits;
+    w->doc_chest_mark_enabled = sp->doc_chest_mark_enabled;
+    w->doc_map_mode = sp->doc_map_mode;
+    w->doc_target_id = sp->doc_target_id;
+    w->doc_map_ed = sp->doc_map_ed;
+    w->doc_map = sp->doc_map;
+    w->doc_map_off = sp->doc_map_off;
+    w->doc_cat = sp->doc_cat;
+    w->doc_cat_off = sp->doc_cat_off;
+    w->doc_point_kind = sp->doc_point_kind;
+    w->doc_point_map = sp->doc_point_map;
+    w->doc_point_pid = sp->doc_point_pid;
+    w->doc_point_off = sp->doc_point_off;
+    w->detail_from_map = sp->detail_from_map;
+    w->manual_saved = sp->manual_saved;
     w->ui_w = sp->ui_w;
     w->p4_wait = sp->p4_wait;
     memcpy(w->input, sp->input, sizeof(w->input));
@@ -322,6 +364,30 @@ static void wire_to_spec(const Xc2Wire *w, Xc2Spec *sp) {
     sp->doc_bucket = w->doc_bucket;
     sp->doc_filter = w->doc_filter;
     sp->doc_off = w->doc_off;
+    sp->doc_area = w->doc_area;
+    sp->doc_tab = w->doc_tab;
+    sp->doc_area_off = w->doc_area_off;
+    sp->doc_chest_kind = w->doc_chest_kind;
+    sp->doc_chest_map = w->doc_chest_map;
+    sp->doc_chest_cx = w->doc_chest_cx;
+    sp->doc_chest_cy = w->doc_chest_cy;
+    sp->doc_chest_sel_pid = w->doc_chest_sel_pid;
+    sp->doc_chest_sel_id = w->doc_chest_sel_id;
+    sp->doc_chest_open_bits = w->doc_chest_open_bits;
+    sp->doc_chest_mark_enabled = w->doc_chest_mark_enabled;
+    sp->doc_map_mode = w->doc_map_mode;
+    sp->doc_target_id = w->doc_target_id;
+    sp->doc_map_ed = w->doc_map_ed;
+    sp->doc_map = w->doc_map;
+    sp->doc_map_off = w->doc_map_off;
+    sp->doc_cat = w->doc_cat;
+    sp->doc_cat_off = w->doc_cat_off;
+    sp->doc_point_kind = w->doc_point_kind;
+    sp->doc_point_map = w->doc_point_map;
+    sp->doc_point_pid = w->doc_point_pid;
+    sp->doc_point_off = w->doc_point_off;
+    sp->detail_from_map = w->detail_from_map;
+    sp->manual_saved = w->manual_saved;
     sp->ui_w = w->ui_w;
     sp->p4_wait = w->p4_wait;
     memcpy(sp->input, w->input, sizeof(sp->input));
@@ -355,6 +421,32 @@ static void wire_to_spec(const Xc2Wire *w, Xc2Spec *sp) {
 }
 
 static int chest_is_saved(const State *s);
+
+/* Content-addressed UI snapshots need the docs-side chest popup to repaint
+ * immediately when one of its chest states or the save handshake changes.
+ * Bit i belongs to the i-th chest row of the current docs cluster (kind=1) or
+ * bit 0 to the selected detail chest (kind=2). */
+static uint32_t doc_chest_open_bits(const State *s) {
+    uint32_t bits = 0;
+    if (!s || s->doc_chest_map < 0) return 0;
+    const char *key = xm_map_key(s->doc_chest_map);
+    int floor = xm_map_floor(s->doc_chest_map);
+    if (!key || !key[0]) return 0;
+    if (s->doc_chest_kind == 1) {
+        D18ChestRef refs[D18_MAX_CLUSTER_CHESTS];
+        int n = d18_chest_cluster(s->doc_chest_map, s->doc_chest_cx, s->doc_chest_cy,
+                                  refs, D18_MAX_CLUSTER_CHESTS);
+        if (n > 32) n = 32;
+        for (int i = 0; i < n; ++i) {
+            int slot = xc2_chest_lookup(key, floor, refs[i].pid, refs[i].entry_id);
+            if (slot >= 0 && xc2_chest_slot_open(s->chest_bits, slot)) bits |= (1u << i);
+        }
+    } else if (s->doc_chest_kind == 2) {
+        int slot = xc2_chest_lookup(key, floor, s->doc_chest_sel_pid, s->doc_chest_sel_id);
+        if (slot >= 0 && xc2_chest_slot_open(s->chest_bits, slot)) bits |= 1u;
+    }
+    return bits;
+}
 
 static void state_to_spec(const State *s, Xc2Spec *sp) {
     memset(sp, 0, sizeof(*sp));
@@ -395,6 +487,36 @@ static void state_to_spec(const State *s, Xc2Spec *sp) {
     sp->doc_bucket = s->doc_bucket;
     sp->doc_filter = s->doc_filter;
     sp->doc_off = s->doc_off;
+    sp->doc_area = s->doc_area;
+    sp->doc_tab = s->doc_tab;
+    sp->doc_area_off = s->doc_area_off;
+    sp->doc_chest_kind = s->doc_chest_kind;
+    sp->doc_chest_map = s->doc_chest_map;
+    sp->doc_chest_cx = s->doc_chest_cx;
+    sp->doc_chest_cy = s->doc_chest_cy;
+    sp->doc_chest_sel_pid = s->doc_chest_sel_pid;
+    sp->doc_chest_sel_id = s->doc_chest_sel_id;
+    sp->doc_chest_open_bits = doc_chest_open_bits(s);
+    sp->doc_chest_mark_enabled = 0;
+    if (s->doc_chest_kind == 2 && s->doc_chest_sel_id > 0 && s->doc_chest_map >= 0) {
+        const char *key = xm_map_key(s->doc_chest_map);
+        if (key && key[0] &&
+            xc2_chest_lookup(key, xm_map_floor(s->doc_chest_map),
+                             s->doc_chest_sel_pid, s->doc_chest_sel_id) >= 0)
+            sp->doc_chest_mark_enabled = 1;
+    }
+    sp->doc_map_mode = s->doc_map_mode;
+    sp->doc_target_id = s->doc_target_id;
+    sp->doc_map_ed = s->doc_map_ed;
+    sp->doc_map = s->doc_map;
+    sp->doc_map_off = s->doc_map_off;
+    sp->doc_cat = s->doc_cat;
+    sp->doc_cat_off = s->doc_cat_off;
+    sp->doc_point_kind = s->doc_point_kind;
+    sp->doc_point_map = s->doc_point_map;
+    sp->doc_point_pid = s->doc_point_pid;
+    sp->doc_point_off = s->doc_point_off;
+    sp->detail_from_map = s->detail_from_map;
     sp->ui_w = s->ui_w;
     sp->p4_wait = s->p4_wait;
     memcpy(sp->input, s->input, sizeof(sp->input));
@@ -729,6 +851,34 @@ static void pop_screen(State *s) {
     }
     s->rev++;
 }
+static void doc_clear_chest_popup(State *s) {
+    s->doc_chest_kind = 0;
+    s->doc_chest_map = -1;
+    s->doc_chest_cx = -1;
+    s->doc_chest_cy = -1;
+    s->doc_chest_sel_pid = -1;
+    s->doc_chest_sel_id = 0;
+}
+static void doc_clear_point_popup(State *s) {
+    s->doc_point_kind = 0;
+    s->doc_point_map = -1;
+    s->doc_point_pid = -1;
+    s->doc_point_off = 0;
+}
+static void doc_reset_classification(State *s) {
+    s->doc_area = -1;
+    s->doc_tab = 0;
+    s->doc_area_off = 0;
+    s->doc_off = 0;
+    s->doc_map_mode = 0;
+    s->doc_target_id = 0;
+    s->doc_map_ed = 0;
+    s->doc_map = -1;
+    s->doc_map_off = 0;
+    s->doc_cat = -2;
+    s->doc_cat_off = 0;
+    doc_clear_point_popup(s);
+}
 static void open_top(State *s, int tab) {
     if (tab != 0 && tab != 1) return;
     close_map_overlays(s);
@@ -744,6 +894,8 @@ static void open_top(State *s, int tab) {
         s->doc_bucket = -1;
         s->doc_filter = 0;
         s->doc_off = 0;
+        doc_reset_classification(s);
+        doc_clear_chest_popup(s);
     } else {
         /* P4.5: the former third (follow) tab is retired. */
     }
@@ -760,10 +912,15 @@ static int detail_pages(const State *s) {
 }
 
 static void open_detail(State *s, int id) {
+    /* Defense in depth: search results already contain only visible doc-index
+     * IDs.  The detail boundary enforces the same rule before any state is
+     * touched, so hidden IDs cannot be opened by a stale or alternate route. */
+    if (!xm_doc_entry_visible(id)) return;
     Xc2EntryInfo ei;
     if (!xm_entry_info(id, &ei)) return;
     s->detail_id = id;
     s->detail_from = 0;
+    s->detail_from_map = 0;
     s->detail_page = 0;
     s->detail_raw = 0;
     s->detail_reveal = 0;
@@ -789,6 +946,8 @@ static void open_doc_bucket(State *s, int bucket) {
     /* enter blades through a real local bladeTypes group, not a flat list */
     s->doc_filter = bucket == 1 && p4d_filter_count(1) > 1 ? 1 : 0;
     s->doc_off = 0;
+    doc_reset_classification(s);
+    doc_clear_chest_popup(s);
     push_screen(s, SC_DOC);
 }
 
@@ -1792,8 +1951,593 @@ static void tap_home(State *s, int x, int y) {
     }
 }
 
+static void tap_doc18_area(State *s, int x, int y) {
+    int W = s->ui_w == XC2_W ? XC2_W : XC2_MAX_W;
+    int rx, ry, rw, rh;
+    int b = s->doc_bucket;
+    if (p4d_state() != 1) return;
+    doc18_back_rect(&rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        if (s->doc_area >= 0) {
+            s->doc_area = -1;
+            s->doc_tab = 0;
+            s->doc_off = 0;
+            s->rev++;
+        } else {
+            pop_screen(s);
+        }
+        return;
+    }
+    doc18_search_rect(W, &rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        open_doc_search(s);
+        return;
+    }
+    int ng = p4d_area_group_count(b);
+    if (ng <= 0) return;
+    if (s->doc_area < 0 || s->doc_area >= ng) {
+        int start = s->doc_area_off;
+        if (start < 0 || start >= ng) start = 0;
+        for (int i = 0; i < 12; ++i) {
+            if (start + i >= ng) break;
+            doc18_region_tile_rect(i, W, &rx, &ry, &rw, &rh);
+            if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+            s->doc_area = start + i;
+            s->doc_tab = 0;
+            s->doc_off = 0;
+            s->rev++;
+            return;
+        }
+        doc18_prev_rect(&rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh)) {
+            if (start >= 12) { s->doc_area_off = start - 12; s->rev++; }
+            return;
+        }
+        doc18_next_rect(W, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh)) {
+            if (start + 12 < ng) { s->doc_area_off = start + 12; s->rev++; }
+        }
+        return;
+    }
+    int area = s->doc_area;
+    doc18_region_pick_rect(&rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        s->doc_area = -1;
+        s->doc_tab = 0;
+        s->doc_off = 0;
+        s->rev++;
+        return;
+    }
+    if (b == 2) {
+        for (int k = 0; k < 2; ++k) {
+            doc18_type_tab_rect(k, &rx, &ry, &rw, &rh);
+            if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+            if (s->doc_tab != k) {
+                s->doc_tab = k;
+                s->doc_off = 0;
+                s->rev++;
+            }
+            return;
+        }
+    }
+    int kind = b == 2 ? (s->doc_tab ? 1 : 0) : 0;
+    if (kind > 1) kind = 0;
+    int total = p4d_area_list_total(b, area, kind);
+    doc18_list_prev_rect(&rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        if (s->doc_off >= 7) { s->doc_off -= 7; s->rev++; }
+        return;
+    }
+    doc18_list_next_rect(W, &rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        if (s->doc_off + 7 < total) { s->doc_off += 7; s->rev++; }
+        return;
+    }
+    P4dEntry rows[7];
+    int got = p4d_area_list_page(b, area, kind, s->doc_off, 7, rows, &total);
+    for (int i = 0; i < 7; ++i) {
+        doc18_list_row_rect(i, W, &rx, &ry, &rw, &rh);
+        if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+        if (i < got && rows[i].id) open_detail(s, rows[i].id);
+        return;
+    }
+}
+
+static void open_doc_chest_entry(State *s, int id) {
+    int map = -1, cx = 0, cy = 0;
+    if (!d18_find_chest_cluster(id, &map, &cx, &cy)) {
+        open_detail(s, id);
+        return;
+    }
+    D18ChestRef refs[D18_MAX_CLUSTER_CHESTS];
+    int n = d18_chest_cluster(map, cx, cy, refs, D18_MAX_CLUSTER_CHESTS);
+    if (n < 1) {
+        open_detail(s, id);
+        return;
+    }
+    s->doc_chest_map = map;
+    s->doc_chest_cx = cx;
+    s->doc_chest_cy = cy;
+    s->doc_chest_sel_pid = refs[0].pid;
+    s->doc_chest_sel_id = refs[0].entry_id;
+    for (int i = 0; i < n; ++i) {
+        if (refs[i].entry_id == id) {
+            s->doc_chest_sel_pid = refs[i].pid;
+            s->doc_chest_sel_id = refs[i].entry_id;
+            break;
+        }
+    }
+    if (n >= 2) {
+        s->doc_chest_kind = 1; /* collection list first; every chest is marked later in its own detail */
+    } else {
+        s->doc_chest_kind = 2;
+    }
+    s->rev++;
+}
+
+static void tap_doc18_chest(State *s, int x, int y) {
+    int W = s->ui_w == XC2_W ? XC2_W : XC2_MAX_W;
+    int rx, ry, rw, rh;
+    if (s->doc_chest_kind == 1) {
+        D18ChestRef refs[D18_MAX_CLUSTER_CHESTS];
+        int n = d18_chest_cluster(s->doc_chest_map, s->doc_chest_cx, s->doc_chest_cy,
+                                  refs, D18_MAX_CLUSTER_CHESTS);
+        if (n < 2) { s->doc_chest_kind = 0; s->rev++; return; }
+        int px, py, pw, ph;
+        doc18_collect_modal_rect(W, n, &px, &py, &pw, &ph);
+        doc18_collect_close_rect(px, py, pw, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh)) {
+            s->doc_chest_kind = 0;
+            s->rev++;
+            return;
+        }
+        for (int i = 0; i < n && i < 5; ++i) {
+            doc18_collect_row_rect_w(W, px, py, n, i, &rx, &ry, &rw, &rh);
+            if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+            s->doc_chest_sel_pid = refs[i].pid;
+            s->doc_chest_sel_id = refs[i].entry_id;
+            s->doc_chest_kind = 2;
+            s->rev++;
+            return;
+        }
+        if (!in_rect(x, y, px, py, pw, ph)) {
+            s->doc_chest_kind = 0;
+            s->rev++;
+        }
+        return;
+    }
+    int px, py, pw, ph;
+    int body_h = d18_chest_detail_body_h(s->doc_chest_sel_id, W);
+    doc18_detail_modal_rect(W, body_h, &px, &py, &pw, &ph);
+    doc18_detail_close_rect(px, py, pw, &rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        s->doc_chest_kind = 0;
+        s->rev++;
+        return;
+    }
+    D18ChestRef refs[D18_MAX_CLUSTER_CHESTS];
+    int n = d18_chest_cluster(s->doc_chest_map, s->doc_chest_cx, s->doc_chest_cy,
+                              refs, D18_MAX_CLUSTER_CHESTS);
+    if (n > 1) {
+        doc18_detail_back_rect(px, py, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh)) {
+            s->doc_chest_kind = 1;
+            s->rev++;
+            return;
+        }
+    }
+    doc18_detail_mark_rect(px, py, pw, body_h, &rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        const char *key = xm_map_key(s->doc_chest_map);
+        int slot = (key && key[0])
+                       ? xc2_chest_lookup(key, xm_map_floor(s->doc_chest_map),
+                                          s->doc_chest_sel_pid, s->doc_chest_sel_id)
+                       : -1;
+        if (slot >= 0 && slot < xc2_chest_index_count()) {
+            int old = xc2_chest_slot_open(s->chest_bits, slot);
+            chest_set_manual(s, slot, !old);
+        }
+        return;
+    }
+    if (!in_rect(x, y, px, py, pw, ph)) {
+        s->doc_chest_kind = 0;
+        s->rev++;
+    }
+}
+
+static int doc_bucket_is_map(int b) {
+    return b == 2 || b == 3 || b == 4 || b == 5 || b == 9;
+}
+
+static void open_detail_from_map(State *s, int id) {
+    /* Keep the docs map popup state intact.  The top "返回" on the detail page
+     * pops the screen and must restore the exact source popup (including its
+     * map/floor/area/list page and target highlight).  "在地图查看" still clears
+     * the popup explicitly. */
+    if (!xm_doc_entry_visible(id)) return;
+    s->doc_target_id = id;
+    open_detail(s, id);
+    s->detail_from_map = 1;
+    s->rev++;
+}
+
+static void open_map_context_from_detail(State *s) {
+    P4dEntry de;
+    if (!p4d_entry_info(s->detail_id, &de) || !doc_bucket_is_map(de.bucket)) return;
+    /* Return to an existing docs map context when the detail came from a
+     * map popup.  This is the "在地图查看" return path, not a cross-layer jump. */
+    if (s->detail_from_map && s->stack_n > 0 &&
+        s->stack[s->stack_n - 1].screen == SC_DOC && s->doc_map >= 0 &&
+        s->doc_bucket == de.bucket) {
+        s->doc_target_id = s->detail_id;
+        doc_clear_chest_popup(s);
+        doc_clear_point_popup(s);
+        s->detail_from_map = 0;
+        s->rev++;
+        pop_screen(s);
+        return;
+    }
+    int n = xm_entry_map_count(s->detail_id);
+    int first_map = -1;
+    float fx = 0.0f, fy = 0.0f;
+    if (n <= 0 || !xm_entry_map_point(s->detail_id, 0, &first_map, &fx, &fy) || first_map < 0)
+        return;
+    s->doc_bucket = de.bucket;
+    s->doc_filter = 0;
+    s->doc_area = -1;
+    s->doc_tab = 0;
+    s->doc_area_off = 0;
+    s->doc_off = 0;
+    s->doc_map_mode = 1;
+    s->doc_target_id = s->detail_id;
+    s->doc_map_ed = xm_map_edition(first_map) ? 1 : 0;
+    s->doc_map = -1;
+    s->doc_map_off = 0;
+    s->doc_cat = -2;
+    s->doc_cat_off = 0;
+    doc_clear_chest_popup(s);
+    doc_clear_point_popup(s);
+    s->detail_from_map = 0;
+    push_screen(s, SC_DOC);
+    s->rev++;
+}
+
+static void doc_open_chest_marker(State *s, int map, int pid, int entry_id) {
+    Xc2PointInfo pi;
+    int cx = 0, cy = 0;
+    if (!xm_point_get(map, pid, &pi)) return;
+    d18_cell_of(pi.x, pi.y, &cx, &cy);
+    D18ChestRef refs[D18_MAX_CLUSTER_CHESTS];
+    int n = d18_chest_cluster(map, cx, cy, refs, D18_MAX_CLUSTER_CHESTS);
+    s->doc_chest_map = map;
+    s->doc_chest_cx = cx;
+    s->doc_chest_cy = cy;
+    s->doc_chest_sel_pid = pid;
+    s->doc_chest_sel_id = entry_id;
+    s->doc_chest_kind = n >= 2 ? 1 : 2;
+    s->doc_target_id = entry_id;
+    s->doc_point_kind = 0;
+    s->rev++;
+}
+
+static void doc_open_point_popup(State *s, int map, int pid) {
+    int ids[64];
+    int n = d18_map_point_doc_entries(map, pid, s->doc_bucket, s->doc_area, ids, 64);
+    if (n <= 0) return;
+    s->doc_chest_kind = 0;
+    s->doc_point_kind = (n == 1 && (s->doc_bucket == 4 || s->doc_bucket == 9)) ? 2 : 1;
+    s->doc_point_map = map;
+    s->doc_point_pid = pid;
+    s->doc_point_off = 0;
+    s->doc_target_id = ids[0];
+    s->rev++;
+}
+
+static void tap_doc18_point_popup(State *s, int x, int y, int bucket) {
+    int W = s->ui_w == XC2_W ? XC2_W : XC2_MAX_W;
+    int ids[64];
+    int n = d18_map_point_doc_entries(s->doc_point_map, s->doc_point_pid,
+                                      bucket, s->doc_area, ids, 64);
+    if (n <= 0) { doc_clear_point_popup(s); s->rev++; return; }
+    if (s->doc_point_kind == 2 && (bucket == 4 || bucket == 9)) {
+        int content_h = bucket == 4 ? DOC18_COLLECT_FULL_H : DOC18_SALVAGE_FULL_H;
+        int px, py, pw, ph, rx, ry, rw, rh;
+        doc18_full_modal_rect(W, content_h, &px, &py, &pw, &ph);
+        if (n > 1) {
+            doc18_detail_back_rect(px, py, &rx, &ry, &rw, &rh);
+            if (in_rect(x, y, rx, ry, rw, rh)) {
+                s->doc_point_kind = 1;
+                s->doc_point_off = 0;
+                s->rev++;
+                return;
+            }
+        }
+        doc18_detail_close_rect(px, py, pw, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh) || !in_rect(x, y, px, py, pw, ph)) {
+            doc_clear_point_popup(s);
+            s->rev++;
+            return;
+        }
+        if (bucket == 9) {
+            int pages = p4d_salvage_page_count(s->doc_target_id);
+            if (pages > 0) {
+                int off = s->doc_point_off;
+                if (off < 0) off = 0;
+                if (off >= pages) off = pages - 1;
+                doc18_full_prev_rect(px, py, pw, ph, &rx, &ry, &rw, &rh);
+                if (in_rect(x, y, rx, ry, rw, rh) && off > 0) {
+                    s->doc_point_off = off - 1;
+                    s->rev++;
+                    return;
+                }
+                doc18_full_next_rect(px, py, pw, ph, &rx, &ry, &rw, &rh);
+                if (in_rect(x, y, rx, ry, rw, rh) && off + 1 < pages) {
+                    s->doc_point_off = off + 1;
+                    s->rev++;
+                    return;
+                }
+            }
+        }
+        return;
+    }
+    if (n > 7) n = 7;
+    int px, py, pw, ph;
+    doc18_point_modal_rect(W, n, &px, &py, &pw, &ph);
+    int rx, ry, rw, rh;
+    doc18_point_close_rect(px, py, pw, &rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh) || !in_rect(x, y, px, py, pw, ph)) {
+        doc_clear_point_popup(s);
+        s->rev++;
+        return;
+    }
+    for (int i = 0; i < n; ++i) {
+        doc18_point_row_rect_w(px, py, pw, i, &rx, &ry, &rw, &rh);
+        if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+        if (bucket == 4 || bucket == 9) {
+            s->doc_target_id = ids[i];
+            s->doc_point_kind = 2;
+            s->doc_point_off = 0;
+            s->rev++;
+            return;
+        }
+        open_detail_from_map(s, ids[i]);
+        return;
+    }
+}
+
+static void tap_doc18_map_flow(State *s, int x, int y) {
+    int W = s->ui_w == XC2_W ? XC2_W : XC2_MAX_W;
+    int b = s->doc_bucket, rx, ry, rw, rh;
+    if (p4d_state() != 1) return;
+    if (s->doc_area < 0 || s->doc_area >= p4d_area_group_count(b)) {
+        doc18_map_back_rect(&rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh)) { pop_screen(s); return; }
+        int groups[64];
+        int ng = d18_region_visible_groups(b, groups, 64);
+        int start = s->doc_area_off;
+        if (start < 0 || start >= ng) start = 0;
+        start = (start / 12) * 12;
+        for (int i = 0; i < 12; ++i) {
+            if (start + i >= ng) break;
+            doc18_map_region_tile(i, W, &rx, &ry, &rw, &rh);
+            if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+            s->doc_area = groups[start + i];
+            s->doc_map = -1;
+            s->doc_map_off = 0;
+            s->rev++;
+            return;
+        }
+        doc18_map_region_pager(1, W, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh) && start >= 12) {
+            s->doc_area_off = start - 12; s->rev++; return;
+        }
+        doc18_map_region_pager(0, W, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh) && start + 12 < ng) {
+            s->doc_area_off = start + 12; s->rev++; return;
+        }
+        return;
+    }
+    if (s->doc_map < 0) {
+        doc18_map_back_rect(&rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh)) {
+            s->doc_area = -1; s->doc_map = -1; s->doc_map_off = 0; s->rev++; return;
+        }
+        for (int i = 0; i < 2; ++i) {
+            doc18_map_range_rect(i, &rx, &ry, &rw, &rh);
+            if (in_rect(x, y, rx, ry, rw, rh)) {
+                s->doc_map_ed = i; s->doc_map_off = 0; s->rev++; return;
+            }
+        }
+        int maps[128], points[128], entries[128];
+        int ed = s->doc_map_ed ? 1 : 0;
+        int count = d18_maps_for_region(b, s->doc_area, ed, maps, points, entries, 128);
+        if (count <= 0) {
+            int other = 1 - ed;
+            if (d18_maps_for_region(b, s->doc_area, other, 0, 0, 0, 0) > 0) {
+                doc18_map_empty_switch_rect(W, &rx, &ry, &rw, &rh);
+                if (in_rect(x, y, rx, ry, rw, rh)) {
+                    s->doc_map_ed = other; s->doc_map_off = 0; s->rev++;
+                }
+            }
+            return;
+        }
+        int start = s->doc_map_off;
+        if (start < 0) start = 0;
+        if (start >= count) start = ((count - 1) / 6) * 6;
+        start = (start / 6) * 6;
+        for (int i = 0; i < 6; ++i) {
+            if (start + i >= count) break;
+            doc18_map_card_rect(i, W, &rx, &ry, &rw, &rh);
+            if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+            s->doc_map = maps[start + i];
+            s->doc_chest_kind = 0;
+            s->doc_point_kind = 0;
+            s->rev++;
+            return;
+        }
+        doc18_map_list_pager(1, W, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh) && start >= 6) {
+            s->doc_map_off = start - 6; s->rev++; return;
+        }
+        doc18_map_list_pager(0, W, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh) && start + 6 < count) {
+            s->doc_map_off = start + 6; s->rev++; return;
+        }
+        return;
+    }
+    /* Map/level page. */
+    doc18_map_back_rect(&rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        s->doc_map = -1; s->doc_chest_kind = 0; s->doc_point_kind = 0; s->rev++; return;
+    }
+    doc18_map_view_back_ctrl(&rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        s->doc_map = -1; s->doc_chest_kind = 0; s->doc_point_kind = 0; s->rev++; return;
+    }
+    doc18_map_change_ctrl(W, &rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        s->doc_map = -1; s->doc_chest_kind = 0; s->doc_point_kind = 0; s->rev++; return;
+    }
+    int map = s->doc_map;
+    int px, py, pw, ph, cx, cy, cw, ch;
+    doc18_map_panel_rect(W, &px, &py, &pw, &ph);
+    d18_map_content_rect(map, px + 8, py + 8, pw - 16, ph - 16, &cx, &cy, &cw, &ch);
+    int n = xm_map_point_count(map, 0);
+    int best = -1, best_d = 28 * 28, best_entry = 0;
+    for (int i = 0; i < n; ++i) {
+        Xc2PointInfo p;
+        if (!xm_map_point_filtered(map, 0, i, &p)) continue;
+        int ids[64];
+        int cnt = d18_map_point_doc_entries(map, p.pid, b, s->doc_area, ids, 64);
+        if (cnt <= 0) continue;
+        int sx = cx + (int)(p.x / 100.0f * (float)cw + 0.5f);
+        int sy = cy + (int)(p.y / 100.0f * (float)ch + 0.5f);
+        int dx = x - sx, dy = y - sy;
+        int d = dx * dx + dy * dy;
+        if (d <= best_d) { best = p.pid; best_d = d; best_entry = ids[0]; }
+    }
+    if (best >= 0) {
+        if (b == 3) doc_open_chest_marker(s, map, best, best_entry);
+        else doc_open_point_popup(s, map, best);
+    }
+}
+
+static void tap_doc_hub(State *s, int x, int y) {
+    int W = s->ui_w == XC2_W ? XC2_W : XC2_MAX_W;
+    int b = s->doc_bucket, rx, ry, rw, rh;
+    if (p4d_state() != 1) return;
+    doc18_hub_back_rect(&rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        if (b == 6) {
+            if (s->doc_filter == 0) { pop_screen(s); return; }
+            if (s->doc_cat == -2) {
+                s->doc_filter = 0; s->doc_cat = -2; s->doc_cat_off = 0; s->doc_off = 0;
+                s->rev++;
+            } else {
+                s->doc_cat = -2; s->doc_off = 0; s->rev++;
+            }
+        } else if (b == 12) {
+            if (s->doc_cat == -2) { pop_screen(s); return; }
+            s->doc_cat = -2; s->doc_off = 0; s->rev++;
+        } else {
+            pop_screen(s);
+        }
+        return;
+    }
+    if (b == 6 && s->doc_filter == 0) {
+        for (int i = 0; i < 2; ++i) {
+            doc18_entry_card_rect(i, W, &rx, &ry, &rw, &rh);
+            if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+            s->doc_filter = i + 1;
+            s->doc_cat = -2;
+            s->doc_cat_off = 0;
+            s->doc_off = 0;
+            s->rev++;
+            return;
+        }
+        return;
+    }
+    int filter = b == 6 ? (s->doc_filter == 2 ? 2 : 1) : 0;
+    int is_cat_page = b == 12 ? (s->doc_cat == -2) : (b == 6 && s->doc_cat == -2);
+    if (is_cat_page) {
+        doc18_hub_all_rect(W, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh)) {
+            s->doc_cat = -1; s->doc_off = 0; s->rev++; return;
+        }
+        int n = p4d_cat_group_count(b, filter);
+        int start = s->doc_cat_off;
+        if (start < 0 || start >= n) start = 0;
+        start = (start / 12) * 12;
+        for (int i = 0; i < 12; ++i) {
+            if (start + i >= n) break;
+            doc18_cat_tile_rect(i, W, &rx, &ry, &rw, &rh);
+            if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+            s->doc_cat = start + i; s->doc_off = 0; s->rev++; return;
+        }
+        doc18_cat_pager(1, W, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh) && start >= 12) { s->doc_cat_off = start - 12; s->rev++; return; }
+        doc18_cat_pager(0, W, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh) && start + 12 < n) { s->doc_cat_off = start + 12; s->rev++; return; }
+        return;
+    }
+    if (b == 11) {
+        int total = p4d_filter_total(11, 0);
+        for (int i = 0; i < 7; ++i) {
+            doc18_challenge_row_rect(i, W, &rx, &ry, &rw, &rh);
+            if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+            P4dEntry row;
+            int tot = 0;
+            if (p4d_list_page(11, 0, s->doc_off + i, 1, &row, &tot) == 1)
+                open_detail(s, row.id);
+            return;
+        }
+        doc18_challenge_pager(1, W, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh) && s->doc_off >= 7) { s->doc_off -= 7; s->rev++; return; }
+        doc18_challenge_pager(0, W, &rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh) && s->doc_off + 7 < total) { s->doc_off += 7; s->rev++; return; }
+        return;
+    }
+    /* Flower / item / weapon list page. */
+    if (in_rect(x, y, 24, 194, 320, 48) || in_rect(x, y, W - 284, 194, 260, 48)) {
+        s->doc_cat = -2; s->doc_off = 0; s->rev++; return;
+    }
+    int total = p4d_cat_list_total(b, filter, s->doc_cat);
+    for (int i = 0; i < 6; ++i) {
+        doc18_hub_row_rect(i, W, &rx, &ry, &rw, &rh);
+        if (!in_rect(x, y, rx, ry, rw, rh)) continue;
+        P4dEntry row;
+        int tot = 0;
+        if (p4d_cat_list_page(b, filter, s->doc_cat, s->doc_off + i, 1, &row, &tot) == 1)
+            open_detail(s, row.id);
+        return;
+    }
+    doc18_hub_pager(1, W, &rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh) && s->doc_off >= 6) { s->doc_off -= 6; s->rev++; return; }
+    doc18_hub_pager(0, W, &rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh) && s->doc_off + 6 < total) { s->doc_off += 6; s->rev++; return; }
+}
+
 static void tap_doc(State *s, int x, int y) {
     int rx, ry, rw, rh, W = s->ui_w == XC2_W ? XC2_W : XC2_MAX_W;
+    int b = s->doc_bucket;
+    if ((b == 2 || b == 5) && !s->doc_map_mode) {
+        tap_doc18_area(s, x, y);
+        return;
+    }
+    if (b == 3 || b == 4 || b == 9 || ((b == 2 || b == 5) && s->doc_map_mode)) {
+        if (b == 3 && s->doc_chest_kind) { tap_doc18_chest(s, x, y); return; }
+        if (s->doc_point_kind) { tap_doc18_point_popup(s, x, y, b); return; }
+        tap_doc18_map_flow(s, x, y);
+        return;
+    }
+    if (b == 6 || b == 11 || b == 12) {
+        tap_doc_hub(s, x, y);
+        return;
+    }
+    if (s->doc_bucket == 3 && s->doc_chest_kind) {
+        tap_doc18_chest(s, x, y);
+        return;
+    }
     doc_back_rect(&rx, &ry, &rw, &rh);
     if (in_rect(x, y, rx, ry, rw, rh)) {
         pop_screen(s);
@@ -1822,7 +2566,10 @@ static void tap_doc(State *s, int x, int y) {
         if (bucket == 1) blade_row_rect(i, W, &rx, &ry, &rw, &rh);
         else doc_row_rect_n(i, shown_filters, W, &rx, &ry, &rw, &rh);
         if (!in_rect(x, y, rx, ry, rw, rh)) continue;
-        if (i < got && rows[i].id) open_detail(s, rows[i].id);
+        if (i < got && rows[i].id) {
+            if (bucket == 3) open_doc_chest_entry(s, rows[i].id);
+            else open_detail(s, rows[i].id);
+        }
         return;
     }
     doc_prev_rect(&rx, &ry, &rw, &rh);
@@ -1895,12 +2642,49 @@ static void do_map_jump(State *s) {
     }
 }
 
+static void tap_detail_special(State *s, int x, int y, const P4dEntry *de) {
+    int rx, ry, rw, rh;
+    int W = s->ui_w == XC2_W ? XC2_W : XC2_MAX_W;
+    int dx = s->ui_w - XC2_W;
+    detail_back_rect(&rx, &ry, &rw, &rh);
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        pop_screen(s);
+        return;
+    }
+    detail_mapjump_rect(&rx, &ry, &rw, &rh);
+    rx += dx;
+    if (in_rect(x, y, rx, ry, rw, rh)) {
+        if (xm_entry_map_count(s->detail_id) > 0) open_map_context_from_detail(s);
+        return;
+    }
+    if (de && de->bucket == 11) {
+        int pages = xc2_special_detail_page_count(s->detail_id, W);
+        detail_prev_rect(&rx, &ry, &rw, &rh);
+        if (in_rect(x, y, rx, ry, rw, rh)) {
+            if (s->detail_page > 0) { s->detail_page--; s->rev++; }
+            return;
+        }
+        detail_next_rect(&rx, &ry, &rw, &rh);
+        rx += dx;
+        if (in_rect(x, y, rx, ry, rw, rh)) {
+            if (s->detail_page + 1 < pages) { s->detail_page++; s->rev++; }
+            return;
+        }
+    }
+}
+
 static void tap_detail(State *s, int x, int y) {
     int rx, ry, rw, rh;
     int dx = s->ui_w - XC2_W;
     int local_mode = p4l_entry_state(s->detail_id) == P4L_OK;
     const char *blade_text = 0;
     int blade_tabs = 0;
+    P4dEntry sde;
+    if (p4d_entry_info(s->detail_id, &sde) &&
+        (sde.bucket == 6 || sde.bucket == 11 || sde.bucket == 12)) {
+        tap_detail_special(s, x, y, &sde);
+        return;
+    }
     if (local_mode) {
         P4dEntry bde;
         if (p4d_entry_info(s->detail_id, &bde) && bde.bucket == 1) {
@@ -1917,7 +2701,7 @@ static void tap_detail(State *s, int x, int y) {
     detail_mapjump_rect(&rx, &ry, &rw, &rh);
     rx += dx;
     if (in_rect(x, y, rx, ry, rw, rh)) {
-        do_map_jump(s);
+        open_map_context_from_detail(s);
         return;
     }
     /* Task image gallery: < / > cycle the packed 400x225 frames. */
@@ -2226,6 +3010,78 @@ static void do_tap(State *s, int x, int y) {
 /* direction: 0 up, 1 down, 2 left, 3 right */
 static void do_swipe(State *s, int dir) {
     if (s->screen == SC_DOC) {
+        int db = s->doc_bucket;
+        if (db == 3 || db == 4 || db == 9 || ((db == 2 || db == 5) && s->doc_map_mode)) {
+            if (p4d_state() != 1) return;
+            if (s->doc_area < 0 || s->doc_area >= p4d_area_group_count(db)) {
+                int ng = d18_region_visible_count(db);
+                int start = s->doc_area_off;
+                if (start < 0 || start >= ng) start = 0;
+                if (dir == 0 && start + 12 < ng) { s->doc_area_off = start + 12; s->rev++; }
+                else if (dir == 1 && start >= 12) { s->doc_area_off = start - 12; s->rev++; }
+                return;
+            }
+            if (s->doc_map < 0) {
+                int count = d18_maps_for_region(db, s->doc_area, s->doc_map_ed ? 1 : 0,
+                                                0, 0, 0, 0);
+                int start = s->doc_map_off;
+                if (start < 0 || start >= count) start = 0;
+                start = (start / 6) * 6;
+                if (dir == 0 && start + 6 < count) { s->doc_map_off = start + 6; s->rev++; }
+                else if (dir == 1 && start >= 6) { s->doc_map_off = start - 6; s->rev++; }
+            }
+            return;
+        }
+        if (db == 6 || db == 11 || db == 12) {
+            if (p4d_state() != 1) return;
+            if (db == 6 && s->doc_filter == 0) return;
+            if (db == 11) {
+                int total = p4d_filter_total(11, 0);
+                if (dir == 0 && s->doc_off + 7 < total) { s->doc_off += 7; s->rev++; }
+                else if (dir == 1 && s->doc_off >= 7) { s->doc_off -= 7; s->rev++; }
+                return;
+            }
+            int filter = db == 6 ? (s->doc_filter == 2 ? 2 : 1) : 0;
+            if (s->doc_cat == -2) {
+                int n = p4d_cat_group_count(db, filter);
+                int start = s->doc_cat_off;
+                if (start < 0 || start >= n) start = 0;
+                start = (start / 12) * 12;
+                if (dir == 0 && start + 12 < n) { s->doc_cat_off = start + 12; s->rev++; }
+                else if (dir == 1 && start >= 12) { s->doc_cat_off = start - 12; s->rev++; }
+            } else {
+                int total = p4d_cat_list_total(db, filter, s->doc_cat);
+                if (dir == 0 && s->doc_off + 6 < total) { s->doc_off += 6; s->rev++; }
+                else if (dir == 1 && s->doc_off >= 6) { s->doc_off -= 6; s->rev++; }
+            }
+            return;
+        }
+        if (s->doc_bucket == 2 || s->doc_bucket == 5) {
+            if (p4d_state() != 1) return;
+            int b = s->doc_bucket;
+            if (s->doc_area < 0 || s->doc_area >= p4d_area_group_count(b)) {
+                int ng = p4d_area_group_count(b);
+                if (dir == 0 && s->doc_area_off + 12 < ng) {
+                    s->doc_area_off += 12;
+                    s->rev++;
+                } else if (dir == 1 && s->doc_area_off >= 12) {
+                    s->doc_area_off -= 12;
+                    s->rev++;
+                }
+                return;
+            }
+            int kind = b == 2 ? (s->doc_tab ? 1 : 0) : 0;
+            int total = p4d_area_list_total(b, s->doc_area, kind);
+            if (dir == 0 && s->doc_off + 7 < total) {
+                s->doc_off += 7;
+                s->rev++;
+            } else if (dir == 1 && s->doc_off >= 7) {
+                s->doc_off -= 7;
+                s->rev++;
+            }
+            return;
+        }
+        if (s->doc_bucket == 3 && s->doc_chest_kind) return;
         int total = p4d_list_total(s->doc_bucket, s->doc_filter);
         if (dir == 0 && s->doc_off + XC2_DOC_ROWS < total) {
             s->doc_off += XC2_DOC_ROWS;
@@ -2288,6 +3144,17 @@ static void do_swipe(State *s, int dir) {
         return;
     }
     if (s->screen == SC_DETAIL) {
+        P4dEntry sde;
+        if (p4d_entry_info(s->detail_id, &sde) &&
+            (sde.bucket == 6 || sde.bucket == 11 || sde.bucket == 12)) {
+            if (sde.bucket == 11) {
+                int pages = xc2_special_detail_page_count(s->detail_id,
+                                                           s->ui_w == XC2_W ? XC2_W : XC2_MAX_W);
+                if (dir == 0 && s->detail_page + 1 < pages) { s->detail_page++; s->rev++; }
+                else if (dir == 1 && s->detail_page > 0) { s->detail_page--; s->rev++; }
+            }
+            return;
+        }
         int ntab = xm_tab_count(s->detail_id);
         if (dir == 2) { /* swipe left: next tab */
             if (s->detail_tab + 1 < ntab) {
@@ -2387,6 +3254,27 @@ static void reset_state(void) {
     g.p4_wait_cand = -1;
     g.p4_confirmed_target = -1;
     g.doc_bucket = -1;
+    g.doc_area = -1;
+    g.doc_tab = 0;
+    g.doc_area_off = 0;
+    g.doc_chest_kind = 0;
+    g.doc_chest_map = -1;
+    g.doc_chest_cx = -1;
+    g.doc_chest_cy = -1;
+    g.doc_chest_sel_pid = -1;
+    g.doc_chest_sel_id = 0;
+    g.doc_map_mode = 0;
+    g.doc_target_id = 0;
+    g.doc_map_ed = 0;
+    g.doc_map = -1;
+    g.doc_map_off = 0;
+    g.doc_cat = -2;
+    g.doc_cat_off = 0;
+    g.doc_point_kind = 0;
+    g.doc_point_map = -1;
+    g.doc_point_pid = -1;
+    g.doc_point_off = 0;
+    g.detail_from_map = 0;
     g.p23_candidate = -1;
     g.p23_classify = P23_R_DISABLED;
     g.p23_sticky_cand = -1;

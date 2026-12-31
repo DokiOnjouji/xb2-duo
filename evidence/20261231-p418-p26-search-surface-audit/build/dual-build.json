@@ -1,0 +1,64 @@
+{
+  "schema": "xc2duo-p418-p26-search-surface-audit-dual-build@1",
+  "version": "1.1.0-map-preview.26",
+  "candidate": "0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+  "candidate_bytes": 40109810,
+  "candidate_sha256": "07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11",
+  "module_bytes": 237832,
+  "module_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+  "zip_member_count": 400,
+  "package_version": "1.1.0-map-preview.26",
+  "doc_index_sha256": "a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb",
+  "salvage_tables_sha256": "22fc9f8d300c786e374c844d5d520eb0df463004210d3525631cf5b674b85230",
+  "build_a": {
+    "dir": "plugins-p4/build-release/p418-p26-search-surface-audit-a",
+    "zip": "plugins-p4/build-release/p418-p26-search-surface-audit-a/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+    "zip_bytes": 40109810,
+    "zip_sha256": "07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11",
+    "module": "plugins-p4/build-release/p418-p26-search-surface-audit-a/out/android-arm64-v8a/0100F3400332C000.so",
+    "module_bytes": 237832,
+    "module_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+    "build_json_sha256": "8a1a239c678b3f8e77e3e4e1b22fa9da1b8d62339b93d639a31e12dcc8a8c2b8",
+    "build_log_sha256": "e6a3c00e76f3b7edb5e42d095b7a87a7da80265fb739f3369a7f70070b0f0551",
+    "compile_log_sha256": "a25934b0b80e214bfd31ab9ea79c408e82ad1453dc459f94daab85f555531912",
+    "repack_json_sha256": "d320363783be5bb5f17068d784a44db12ff7c545793e9a32a777ff83fa0974f6"
+  },
+  "build_b": {
+    "dir": "plugins-p4/build-release/p418-p26-search-surface-audit-b",
+    "zip": "plugins-p4/build-release/p418-p26-search-surface-audit-b/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+    "zip_bytes": 40109810,
+    "zip_sha256": "07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11",
+    "module": "plugins-p4/build-release/p418-p26-search-surface-audit-b/out/android-arm64-v8a/0100F3400332C000.so",
+    "module_bytes": 237832,
+    "module_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+    "build_json_sha256": "a05f410025c6fb919919a75c2c37cbadedf2208cb397c8ab77875bfbb6863ea8",
+    "build_log_sha256": "8cc7d793258ac2e8285db009991e0098970e979ace37f82a516cb7c7e8bb47d0",
+    "compile_log_sha256": "506a77ac590b5db57f1b9b3bfcac73e29314c9ac08adb7bf13598fc4dda389b6",
+    "repack_json_sha256": "b726f2a60ae710a07224a17004809a7113163421eac3e2ce03da48627c385805"
+  },
+  "a_b_zip_identical": true,
+  "a_b_module_identical": true,
+  "gates": {
+    "p4": {
+      "passed": 44,
+      "total": 44,
+      "failed": 0
+    },
+    "p418_changes": {
+      "passed": 38,
+      "total": 38,
+      "failed": 0
+    },
+    "p418_search_filter": {
+      "passed": 25,
+      "total": 25,
+      "failed": 0
+    }
+  },
+  "test_first": {
+    "preimplementation_passed": 22,
+    "preimplementation_total": 24,
+    "preimplementation_failed": 2,
+    "note": "Before the shared predicate and detail guard, the strengthened gate failed exactly on missing exported predicate and missing open_detail visibility guard; all 101 data assertions and pagination walked passed."
+  }
+}

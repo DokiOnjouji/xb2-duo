@@ -1,0 +1,39 @@
+PASS package identity is the P4.18 docs preview .26 :: 1.1.0-map-preview.26
+PASS single ARM64 module present :: (237832, '36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf')
+PASS frozen baseline lists 94 map members :: 94
+PASS all 94 frozen P4.17 map members byte-identical (no added/removed map member) :: {'changed': [], 'map_members': 94}
+PASS frozen map manifest identity intentionally stays .17 :: {'candidate_version': '1.1.0-map-preview.17', 'title_id': '0100F3400332C000', 'build_prefix': 'A1B349C65F6EC42D'}
+PASS 17 frozen P4.17 map source/tool/spec files remain byte-identical :: {'changed': [], 'count': 17}
+PASS doc-index.bin keeps X2P4DOC1 v1 / 32-byte records / 8833 visible entries :: (424595, 'a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb')
+PASS all doc record ids unique and buckets in range
+PASS enemy 1200 / NPC 920 / chest 663 visible records :: (1200, 920, 663)
+PASS Q1 enemy area groups: 13 named + unlabelled = 14; all counts audited :: {'': 510, '世界树': 29, '英维迪亚烈王国': 74, '洛修利亚王国': 75, '檀佩兰提亚': 63, '莫尔斯断崖': 18, '古拉': 136, '斯佩比亚帝国': 95, '利贝拉里塔斯岛屿群': 65, '艾尔皮斯灵洞': 26, '莫尔斯之地': 14, '古代船': 7, '第一低轨道站': 2, '伊拉王国': 86}
+PASS Q3 NPC area groups: 19 named + unlabelled = 20; all counts audited :: {'阿卡狄亚教廷': 74, '阿伐利缇亚商会': 118, '阿卡狄亚巨神兽船': 1, '利贝拉里塔斯岛屿群': 60, '斯佩比亚帝国': 150, '古拉': 139, '洛修利亚王国': 82, '第一低轨道站': 2, '': 4, '挑战之地': 3, '英维迪亚烈王国': 168, '莫尔斯之地': 2, '檀佩兰提亚': 18, '世界树': 1, '莫尔斯断崖': 3, '艾尔皮斯灵洞': 2, '云海探查船 涡潮号': 1, '古代船': 2, '爷爷': 1, '伊拉王国': 89}
+PASS Q1 rare-kind enemy totals match source subtype (105 rare / 1095 ordinary) :: {'洛修利亚王国': 12, '古拉': 18, '檀佩兰提亚': 7, '艾尔皮斯灵洞': 5, '斯佩比亚帝国': 12, '莫尔斯断崖': 5, '莫尔斯之地': 3, '英维迪亚烈王国': 10, '利贝拉里塔斯岛屿群': 8, '世界树': 9, '伊拉王国': 12, '': 4}
+PASS Guura example: 118 ordinary + 18 rare = 136 :: 136
+PASS Q3 NPC race tags are the existing source '性别·人种' value (9 buckets incl. 4 blank) :: {'英维迪亚人': 142, '诺彭族': 181, '未知': 105, '斯佩比亚人': 198, '阿卡狄亚人': 35, '洛修利亚人': 127, '': 4, '古拉人': 111, '芙涅克斯': 17}
+PASS Q4 chest records stay source-shaped (sub empty; UI badge is presentation-only)
+PASS Phase 1: items/weapons 3976 / challenge 27 / flower parts 669 visible records :: (3976, 27, 669)
+PASS flower-part category data equals local 种类 field (20 named + unlabelled 89) :: {'': 89, '暴击强化': 10, '防御强化': 65, '格挡强化': 27, 'HP增加': 2, '状态强化': 10, '敌人种族特效': 70, '连击强化': 10, '其他': 21, '特殊回复': 41, '攻击强化': 123, '御刃者连击强化': 20, '回避强化': 16, '抗性强化': 35, '仇恨减少': 20, '仇恨增加': 20, '命中强化': 15, '战斗报酬增加': 10, '牵绊强化': 25, '异刃强化': 38, '连锁攻击强化': 2}
+PASS challenge list has 24 local star strings + 3 SPECIAL BATTLE (no missing/empty) :: {'counts': {'★': 1, '★☆': 1, '★★☆': 2, '★★': 2, '★★★': 7, '★★★★': 7, '★★★★☆': 2, '★★★☆': 1, '★★★★★': 1, 'SPECIAL BATTLE': 3}, 'specials': ['巨神兽战舰强袭', '疯狂进击', '羽蛇袭击']}
+PASS items/weapons are separate filter groups with audited sub categories :: {'items': 2573, 'weapons': 1403, 'item_cats': 11, 'weapon_types': 32}
+PASS Q6 detail modal height is content-driven and vertically centered in the safe area
+PASS renderer and tap handler share the same body_h geometry (bottom button hitbox aligned)
+PASS Q4 collection modal grows with cluster count and caps at the measured max 5
+PASS Q6 bottom action toggles the real P4.16 slot through chest_set_manual; popup swallows taps
+PASS detail table keeps audited 31/15/24/15/15 column proportions :: static inline void doc18_detail_cols(int x, int w, int *c0, int *c1, int *c2, int *c3,                                      int *c4, int *c5) {     *c0 = x; *c1 = x + w * 31 / 100; *c2 = x + w * 46 / 100;     *c3 = x + w
+PASS UI and data layout share one pixel-wrap line counter
+PASS docs chest helper supports at least the measured 5-chest cluster max :: 16
+PASS docs-side chest collection/detail UI is isolated in the P4.18 docs visual block
+PASS visible index carries local challenge difficulty and flower 种类 categories
+PASS three-level visible docs map flow and point→detail popup are implemented
+PASS detail→map is routed through docs map context; no direct do_map_jump call; no-map label present
+PASS challenge, flower-part, item and weapon list/detail pages are implemented
+PASS chest popup has no full-documents button and retains Q4/Q6 table plus mark action
+PASS map-detail entry preserves source popup state; detail top back still pops to its source screen
+PASS collect/salvage single and multi-entry map popups open complete content directly: nine-column collect table, 2/4/6-column salvage source tables and paging
+PASS salvage-tables.bin is packaged with 41 entries / 683 tables / 8074 cells and native loader
+PASS offline region→map→point mapping and category helpers are present
+PASS docs search results are filtered through the visible doc-index membership; hidden guides excluded
+PASS docs detail and map-popup entry share the visible doc-index guard
+P4.18 CHANGES VERIFY PASS: 38/38

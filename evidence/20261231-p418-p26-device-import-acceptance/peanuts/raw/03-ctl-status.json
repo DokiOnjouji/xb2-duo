@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "written": 1798730473565,
+  "seq": 5,
+  "app": {
+    "package": "dev.nxnative.android.peanuts",
+    "version": "0.2.3",
+    "build_id": "peanuts-native-0.2.3",
+    "commit": "60b62eacff3e",
+    "keys": true,
+    "firmware": true,
+    "folders": {
+      "game": {
+        "path": "/storage/emulated/0/rom/switch",
+        "free": 25692733440
+      },
+      "update": null,
+      "dlc": null,
+      "build": null,
+      "game_folders": [
+        {
+          "path": "/storage/emulated/0/rom/switch",
+          "free": 25692733440
+        }
+      ],
+      "addon_folders": [],
+      "build_folders": [],
+      "app": {
+        "path": "/storage/emulated/0/Android/data/dev.nxnative.android.peanuts/files",
+        "free": 25692733440
+      }
+    },
+    "gpu_driver": "Turnip Duo v5.1 (Mesa 27.0.0 Vulkan 1.4.363)",
+    "unsigned_kits": {
+      "allowed": false,
+      "games": []
+    },
+    "gate": "dump_permission",
+    "users": [
+      {
+        "id": "78626c000000000153574e4154495645",
+        "name": "Player"
+      }
+    ]
+  },
+  "screen": {
+    "in_front": true,
+    "activity": "MainActivity",
+    "page": "home",
+    "home": {
+      "filter": "all",
+      "find": "",
+      "view": "grid",
+      "chosen": null,
+      "show_hidden": false,
+      "scanning": false,
+      "layout": {
+        "window": [
+          1920,
+          1080
+        ],
+        "density": 2.3062500953674316,
+        "font_scale": 1.0,
+        "scroll": [
+          0,
+          0
+        ],
+        "box": [
+          46,
+          184,
+          1874,
+          809
+        ],
+        "covers": [
+          {
+            "id": "0100F3400332C000",
+            "rect": [
+              55,
+              326,
+              473,
+              743
+            ]
+          }
+        ],
+        "continue": [
+          1512,
+          184,
+          1874,
+          294
+        ],
+        "split": false,
+        "locked": false,
+        "docked": false,
+        "cols": 4
+      }
+    },
+    "sheet": null,
+    "builds": null,
+    "screens_off": false
+  },
+  "library": [
+    {
+      "title_id": "0100F3400332C000",
+      "name": "ゼノブレイド２",
+      "state": "ready",
+      "listed": true,
+      "game": "/storage/emulated/0/rom/switch/ゼノブレイド２/ゼノブレイド２.nup",
+      "pack": "/storage/emulated/0/Android/data/dev.nxnative.android.peanuts/files/packs/0100F3400332C000",
+      "build_kit": "signed",
+      "save": "/storage/emulated/0/Android/data/dev.nxnative.android.peanuts/files/saves/0100F3400332C000",
+      "picked": false,
+      "has_companion": true,
+      "companion": {
+        "package": "XC2JP",
+        "version": "1.1.0-map-preview.26"
+      }
+    }
+  ],
+  "library_read": 1798730472610,
+  "job": {
+    "title_id": "0100F3400332C000",
+    "name": "Xenoblade Chronicles 2 (Japan)",
+    "state": "done",
+    "process_alive": false,
+    "step": "pack",
+    "counts": {
+      "identify": {
+        "state": "done",
+        "done": 1,
+        "total": 1
+      },
+      "rewrite": {
+        "state": "done",
+        "done": 1000,
+        "total": 1000
+      },
+      "split": {
+        "state": "done",
+        "done": 64,
+        "total": 64
+      },
+      "shaders": {
+        "state": "done",
+        "done": 12738,
+        "total": 12738
+      },
+      "pack": {
+        "state": "done",
+        "done": 1,
+        "total": 1
+      }
+    },
+    "percent": 100,
+    "eta_s": null,
+    "eta": null,
+    "text": "Ready to play.",
+    "try_anyway": false,
+    "updated": 1798260049128,
+    "job_file": "/storage/emulated/0/rom/switch/ゼノブレイド２/0100F3400332C000-work/ondevice/job.json",
+    "log": "/storage/emulated/0/rom/switch/ゼノブレイド２/0100F3400332C000-work/ondevice/logs/pack.log"
+  },
+  "build": null,
+  "queue": {
+    "items": [
+      {
+        "id": 1,
+        "title_id": "0100F3400332C000",
+        "name": "ゼノブレイド２",
+        "state": "ready",
+        "place": 1,
+        "tries": 1
+      }
+    ],
+    "total": 1,
+    "waiting_for": null
+  },
+  "game": {
+    "running": false,
+    "title_id": "0100F3400332C000",
+    "name": "Xenoblade Chronicles 2 (Japan)",
+    "pid": 14139,
+    "since": 1798728053843,
+    "log": "0100F3400332C000-20261231-224054.log",
+    "ended_as": "stopped"
+  },
+  "pc_requests": [],
+  "pc_ignored": false,
+  "last_result": {
+    "id": "p418-p26-reimport-acceptance",
+    "cmd": "companion",
+    "ok": true,
+    "pending": false,
+    "error": null,
+    "message": "XC2-Duo P4 Map Preview Companion version 1.1.0-map-preview.26 is installed already for Xenoblade Chronicles 2 (Japan). Nothing changed.",
+    "time": 1798730468910,
+    "data": {
+      "title_id": "0100F3400332C000",
+      "name": "XC2-Duo P4 Map Preview Companion",
+      "package": "XC2JP",
+      "version": "1.1.0-map-preview.26",
+      "was": "1.1.0-map-preview.26",
+      "changed": false,
+      "in_library": true,
+      "built": true
+    }
+  },
+  "results": [
+    {
+      "id": "p418-p26-reimport-acceptance",
+      "cmd": "companion",
+      "ok": true,
+      "pending": false,
+      "error": null,
+      "message": "XC2-Duo P4 Map Preview Companion version 1.1.0-map-preview.26 is installed already for Xenoblade Chronicles 2 (Japan). Nothing changed.",
+      "time": 1798730468910,
+      "data": {
+        "title_id": "0100F3400332C000",
+        "name": "XC2-Duo P4 Map Preview Companion",
+        "package": "XC2JP",
+        "version": "1.1.0-map-preview.26",
+        "was": "1.1.0-map-preview.26",
+        "changed": false,
+        "in_library": true,
+        "built": true
+      }
+    }
+  ]
+}

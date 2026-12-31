@@ -1,0 +1,90 @@
+{
+  "schema": "xc2duo-p418-p26-source-delta@1",
+  "note": "No repository git metadata is present; hashes compare with the prior .25 evidence source set plus files edited in this round.",
+  "files": [
+    {
+      "path": "plugins-p4/targets.json",
+      "previous_sha256": "461d16f4471ab791de379e7819d959d8ca36ef9a1425902c1cfaec936cfcfd6e",
+      "current_sha256": "f31922c6ab07790c4190eea82ffda89d81eb27cf59acf182a0df336ce60b5fed",
+      "changed": true,
+      "reason": "version bump"
+    },
+    {
+      "path": "plugins-p4/native/src/xc2_model.c",
+      "previous_sha256": "6f192c4bf60e7519af5b6d22aa7d2b961f59357fc3ccd2ad7ef51d1b294e56b7",
+      "current_sha256": "6a85cac56688f38fb4a59bcad27237b4060d1e1bed2678f452aa42d61ce459c3",
+      "changed": true,
+      "reason": "shared visibility predicate and detail guard"
+    },
+    {
+      "path": "plugins-p4/native/src/xc2_model.h",
+      "previous_sha256": null,
+      "current_sha256": "6a26ea49b52aff34bce947c585b69f34ab8886e142914723d37e4f355a53f7a1",
+      "changed": null,
+      "reason": "shared visibility predicate and detail guard"
+    },
+    {
+      "path": "plugins-p4/native/src/xc2_p1.c",
+      "previous_sha256": null,
+      "current_sha256": "ff47713720f2f0ef9c65b09e4d279f486e89734d30be979dedc8d2302f33d4bc",
+      "changed": null,
+      "reason": "shared visibility predicate and detail guard"
+    },
+    {
+      "path": "plugins-p4/tools/build.py",
+      "previous_sha256": "71544fc8bd0edc4da8d87e836bb88b87009c79f80489d3faa3967dee69c0b0fd",
+      "current_sha256": "972f88d21a41a2b85d39d8f9cb7c146aedb494e7d803734eaaec8fef34097854",
+      "changed": true,
+      "reason": "version bump"
+    },
+    {
+      "path": "plugins-p4/tools/build_windows.py",
+      "previous_sha256": "4b76cd109ab28727c4d8ed7331f2b39dfd6995b00dfc19e33f45731984baaae2",
+      "current_sha256": "3bcc694ce65c7fad8972c759a59dc388d507eb95b123385ab5aece573f304d80",
+      "changed": true,
+      "reason": "version bump"
+    },
+    {
+      "path": "plugins-p4/tools/p4_source_pack.py",
+      "previous_sha256": "cd9d9a41345515aaa44981e49b0aa854ca8dacd48bc1ff5deaeae7adc6885e53",
+      "current_sha256": "6276d5bf480e205c18def126519689ea45b56cfda6bc933a25728378e8646e83",
+      "changed": true,
+      "reason": "version bump"
+    },
+    {
+      "path": "plugins-p4/tools/p43_docs_index.py",
+      "previous_sha256": "adc2cf5a9ee190b875de7f29a8cf22d04cb2484cc4cce6e8e7e284d091075567",
+      "current_sha256": "3ae883d3cfcfe765158cbe4f95fa0dd7ddf8cb364e42b373dcafc82063bc0734",
+      "changed": true,
+      "reason": "version bump"
+    },
+    {
+      "path": "plugins-p4/tools/p418_q5_audit.py",
+      "previous_sha256": "fa6af51198c342ad2d197612536ad0d2c58945c88f27fc3a1b98c215fa4489eb",
+      "current_sha256": "2c860aca5b693a7ab2eb23beb4d5469116d5d85e3bbde92ec96762c5b0ec6f1f",
+      "changed": true,
+      "reason": "version bump"
+    },
+    {
+      "path": "plugins-p4/tests/verify_p4.py",
+      "previous_sha256": "84a99aa6637e62ffe2868b3dac6130e89c1845e38c37bf7d398c68fcd700bd3e",
+      "current_sha256": "ba85c3575450c84f7030c4f13477d13b678f974007a65f4d64206531cc414c26",
+      "changed": true,
+      "reason": "version bump"
+    },
+    {
+      "path": "plugins-p4/tests/verify_p418_changes.py",
+      "previous_sha256": "f4c763236b74a7754c2049823e35339b61f03eaa77971069448b4b102c4262bf",
+      "current_sha256": "c6efd5f8f909e02c7b9d7b8b2a94cff860593198e17d53d40f90533a15364d31",
+      "changed": true,
+      "reason": "search/detail surface guard or audit assertions"
+    },
+    {
+      "path": "plugins-p4/tests/verify_p418_search_filter.py",
+      "previous_sha256": "d9b948e68450ecfa0499b2ed3bd55dfc653d6fdd1d1e8f34fd8df69e987fa113",
+      "current_sha256": "6739ac7df85c6c22aa34f9d8fd50647d4262f8a8f2a803cd9fd62c036ac75c3b",
+      "changed": true,
+      "reason": "search/detail surface guard or audit assertions"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-# P4.17 / 0.01-rc pre-release asset checksum (2026-12-30)
-# Package (40,055,754 bytes): 0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip
-a8498dd631a8dc45833b058ecbaab8b493f3cf608331af3a70e8c73f5996caff  0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip
-# Module inside the ZIP (172,984 bytes): dualscreen/modules/android-arm64-v8a/0100F3400332C000.so
-# d2235540a808cd5dee0cbd8afb5fedc18573394a75dd6542cb6aa9e91a9b3f32  0100F3400332C000.so
+# P4.18.26 / 0.01-rc pre-release asset checksum (2026-12-31)
+# Package (40,109,810 bytes): 0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip
+07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11  0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip
+# Module inside the ZIP (237,832 bytes): dualscreen/modules/android-arm64-v8a/0100F3400332C000.so
+# 36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf  0100F3400332C000.so

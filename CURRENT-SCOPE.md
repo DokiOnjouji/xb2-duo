@@ -1,20 +1,36 @@
-# Current delivery scope (P4.17, updated 2026-12-30 HKT)
+# Current delivery scope (P4.18.26, updated 2026-12-31 HKT)
 
-The latest user instruction is binding and supersedes the earlier `.16` scope lock:
+The P4.18 delivery line is implemented on the frozen P4.17 map/chest baseline.
 
-- **Implement in this version:** local manual treasure-chest opened/unopened state with the confirmed
-  P4.16 five-column chest table, plus zoom-out clustering / zoom-in splitting into independent offline points.
-- **Zoom:** aggregate below 1.80×, split to one marker per visible offline point at/above 1.80×, collapse
-  back only at/below 1.70× (hysteresis). No 16/32/64 adaptive grid, no zoom bar, no extra APK, no player
-  position, runtime coordinates, game memory or save access.
-- **Chest table:** five columns `掉落物 / 数量 / 场景技能等级要求 / 出现条件 / 标记打开`; skill, condition and
-  mark-open are chest-level merged cells drawn once per chest, never repeated per drop row. Each chest has
-  its own toggle button; the old shared bottom manual footer and prev/next selector are removed.
-- **Collect tables:** keep the confirmed P4.15 nine-column per-type tables unchanged.
-- **Do not touch:** docs pages, quests/enemies/collect/salvage documentation indexes, `point-details.bin`,
-  90 basemap rasters, location/following features. Do not restore positioning.
-- **Delivery:** `.17` is an independent candidate in `out/`; `.15`, `.16`, `plugins-p3` and the frozen `.16`
-  manual-only evidence remain untouched. Device acceptance must be real ADB on Peanuts QA and Eden Duo;
-  host-sim and WSL remain prohibited. No handheld reboot; low-memory recovery may clear background apps only.
-- The old P417 design notes are superseded by [P417-DESIGN.md](docs/P417-DESIGN.md) and
-  [P417-DATA-KEYS.md](docs/P417-DATA-KEYS.md) (two-mode hysteresis, not the earlier 16/32/64 proposal).
+- **Docs preview scope:** offline documentation home, category browsing, detail
+  sections/tables, search, keyboard live preview, task/guide/enemy/NPC/blade/
+  chest/collect/salvage/item/weapon/shop/mercenary/affinity/challenge/flower-part
+  surfaces, and the docs-side chest/collect/salvage map navigation and popups.
+- **Search and hidden rule:** `guide-catalog.json` hides 101 records (93 base +
+  8 Torna). Every docs search entry and its paging/count/preview paths use the
+  visible `doc-index` membership (8,833 records). `open_detail()` and
+  `open_detail_from_map()` share the same visibility guard. The rule fails
+  closed when the visible index is unavailable.
+- **Map baseline:** 90 offline basemaps, 94 frozen P4.17 map package members and
+  17 frozen map source/tool/spec files remain unchanged. P4.16 chest marks and
+  P4.17 zoom split/re-aggregation remain in place.
+- **Do not add or restore:** player position, runtime coordinate reads, memory or
+  save access, follow/auto-tracking, extra APKs, 16/32/64 adaptive zoom grids,
+  or task-progress/map-character tracking.
+- **Validated hosts:** official Peanuts 0.2.3 (`dev.nxnative.android.peanuts`)
+  and Eden Duo 1.4.2 (`dev.igawa6.edenduo`), serial order Peanuts then Eden.
+  Host-sim and WSL are development aids, not release acceptance evidence.
+- **Known data boundary:** item rarity is displayed only where the source record
+  has a rarity field; missing source values are not fabricated. Documentation
+  entries with no map point do not show an active map jump.
+- **Release identity:** `.26` is candidate
+  `0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip`, ZIP size 40,109,810 B,
+  SHA-256 `07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11`;
+  module size 237,832 B, SHA-256
+  `36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf`.
+  `.26` is the only package attached to the `0.01-rc` pre-release; `.25`, `.24`
+  and `.17` are documented rollback targets and are not attached.
+
+Design and implementation references: [P418-DOCS-IA-AND-VISUAL-DESIGN.md](docs/P418-DOCS-IA-AND-VISUAL-DESIGN.md),
+[P418-IA3-CONFIRMED-VISUAL-SPEC.md](docs/P418-IA3-CONFIRMED-VISUAL-SPEC.md), and the
+acceptance evidence index at [evidence/README.md](evidence/README.md).

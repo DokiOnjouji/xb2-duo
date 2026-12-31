@@ -1,0 +1,11 @@
+{
+  "candidate": "0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+  "candidate_bytes": 40109810,
+  "candidate_sha256": "07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11",
+  "module_so_bytes": 237832,
+  "module_so_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+  "source": "F:\\CodeSpace\\xc2-local",
+  "version": "1.1.0-map-preview.26",
+  "build_dir": "F:/CodeSpace/xc2-duo/plugins-p4/build-release/p418-p26-search-surface-audit-b",
+  "toolchain": "Zig Windows native (zig.exe); no WSL, no host-sim"
+}

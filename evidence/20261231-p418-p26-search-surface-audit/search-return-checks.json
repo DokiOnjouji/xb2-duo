@@ -1,0 +1,70 @@
+{
+  "schema": "xc2duo-p418-p26-search-return@1",
+  "comparisons": [
+    {
+      "check": "peanuts-zmc-search-equals-back",
+      "a": "peanuts/shots/r26-06-search-zmc.png",
+      "b": "peanuts/shots/r26-08-search-zmc-back.png",
+      "a_sha256": "fc2a6b71c4084c393e840c9dd813981386408f9399d6f280a75086501ae53b32",
+      "b_sha256": "fc2a6b71c4084c393e840c9dd813981386408f9399d6f280a75086501ae53b32",
+      "equal": true
+    },
+    {
+      "check": "peanuts-lcgl-search-equals-back",
+      "a": "peanuts/shots/r26-12-search-lcgl.png",
+      "b": "peanuts/shots/r26-14-search-lcgl-back.png",
+      "a_sha256": "a08302d89ff36baabfebe1a9f39a9c587adb162513d0e79df6668040f56e1a1d",
+      "b_sha256": "a08302d89ff36baabfebe1a9f39a9c587adb162513d0e79df6668040f56e1a1d",
+      "equal": true
+    },
+    {
+      "check": "peanuts-guide-page2-equals-back",
+      "a": "peanuts/shots/r26-16-guide-group-page2.png",
+      "b": "peanuts/shots/r26-18-guide-page2-back.png",
+      "a_sha256": "800b53e74694a89ed87ec3e11e82d8e797f84e022360c3ed1a855a84203c664d",
+      "b_sha256": "800b53e74694a89ed87ec3e11e82d8e797f84e022360c3ed1a855a84203c664d",
+      "equal": true
+    },
+    {
+      "check": "peanuts-guide-list-equals-after-clear",
+      "a": "peanuts/shots/r26-10-search-guide-group.png",
+      "b": "peanuts/shots/r26-15-guide-group-page1.png",
+      "a_sha256": "e407a79bf86585c4da9d8383f2c1dcee036c96e3e4290e22edef5153e4df5291",
+      "b_sha256": "e407a79bf86585c4da9d8383f2c1dcee036c96e3e4290e22edef5153e4df5291",
+      "equal": true
+    },
+    {
+      "check": "eden-zmc-search-equals-back",
+      "a": "eden/shots/re26-22-search-zmc.png",
+      "b": "eden/shots/re26-24-search-zmc-back.png",
+      "a_sha256": "33615d6ecc638d1b991e739f713c0751f00bd587ffd185e7220ccb9fbb1add20",
+      "b_sha256": "33615d6ecc638d1b991e739f713c0751f00bd587ffd185e7220ccb9fbb1add20",
+      "equal": true
+    },
+    {
+      "check": "eden-lcgl-search-equals-back",
+      "a": "eden/shots/re26-28-search-lcgl.png",
+      "b": "eden/shots/re26-30-search-lcgl-back.png",
+      "a_sha256": "6c5c8b89d296aebfd218dc936add7305d29c82a6656087460d8860fc33a4a3f6",
+      "b_sha256": "6c5c8b89d296aebfd218dc936add7305d29c82a6656087460d8860fc33a4a3f6",
+      "equal": true
+    },
+    {
+      "check": "eden-guide-page2-equals-back",
+      "a": "eden/shots/re26-32-guide-group-page2.png",
+      "b": "eden/shots/re26-34-guide-page2-back.png",
+      "a_sha256": "eea8644aad9e0a02d80bb41997ac5d79ed873f57b60592c038a13a11d7593146",
+      "b_sha256": "eea8644aad9e0a02d80bb41997ac5d79ed873f57b60592c038a13a11d7593146",
+      "equal": true
+    },
+    {
+      "check": "eden-guide-list-equals-after-clear",
+      "a": "eden/shots/re26-26-search-guide-group.png",
+      "b": "eden/shots/re26-31-guide-group-page1.png",
+      "a_sha256": "fb9b637eb3345470a73087db01d907b37217f65f48e24e9f0a4a8af59e8b5e3c",
+      "b_sha256": "fb9b637eb3345470a73087db01d907b37217f65f48e24e9f0a4a8af59e8b5e3c",
+      "equal": true
+    }
+  ],
+  "failed": []
+}

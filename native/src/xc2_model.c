@@ -874,6 +874,18 @@ int xm_tab_block(int id, int tab, int block, Xc2Block *out) {
     return 1;
 }
 
+/* Docs result surfaces (search results, live preview, group counts and the
+ * detail boundary) require the same visible-record membership as
+ * local-enhancement/doc-index.bin.  That index is built from the xc2-local
+ * guide-catalog hidden rule (93 base + 8 Torna), so this keeps every path
+ * consistent with the docs home/category filters without duplicating IDs.
+ * p4d_entry_info() returns 0 when the index is unavailable, so callers fail
+ * closed rather than falling back to raw P1 records. */
+int xm_doc_entry_visible(int id) {
+    P4dEntry de;
+    return p4d_entry_info(id, &de) == 1;
+}
+
 int xm_search_page(const char *query, int ed, int group, int offset, int limit, int *ids,
                    int *total) {
     ModelCtx *c = cur();
@@ -882,18 +894,20 @@ int xm_search_page(const char *query, int ed, int group, int offset, int limit, 
     P1Query q;
     p1_query_init(&q, &c->store, ed, group, -1, P1_SORT_SOURCE);
     p1_query_set_text(&q, query ? query : "");
-    int cnt = p1_query_count(&q);
-    if (total) *total = cnt;
     if (offset < 0) offset = 0;
+    if (limit < 0) limit = 0;
     int written = 0;
+    int seen = 0;
     int idx = -1;
-    for (int skipped = 0; skipped < offset; ++skipped) {
-        if ((idx = p1_query_next(&q)) < 0) return 0;
-    }
-    while (written < limit && ids && (idx = p1_query_next(&q)) >= 0) {
+    while ((idx = p1_query_next(&q)) >= 0) {
         P1Entry e;
-        if (p1_entry_at(&c->store, idx, &e)) ids[written++] = (int)e.id;
+        if (!p1_entry_at(&c->store, idx, &e)) continue;
+        if (!xm_doc_entry_visible((int)e.id)) continue;
+        if (seen >= offset && ids && written < limit)
+            ids[written++] = (int)e.id;
+        ++seen;
     }
+    if (total) *total = seen;
     return written;
 }
 

@@ -1,0 +1,241 @@
+--------- beginning of system
+12-31 23:21:44.279  1875  4808 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.279  1875  4808 E ActivityTaskManager: Unable to get servicetracker HAL instance
+--------- beginning of main
+12-31 23:21:44.280  1875  4808 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-31 23:21:44.285  1875  4808 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.286  3280  3296 E Thermal-Lib: Thermal-Lib-Client:thermal_client_config_query: could not connect to socket
+12-31 23:21:44.287  1875  4808 E ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=dev.nxnative.android.peanuts/dev.peanuts.ctl.Command (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-31 23:21:44.290  1875  3602 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.292  3280  3296 E Thermal-Lib: Thermal-Lib-Client:thermal_client_config_query: could not connect to socket
+12-31 23:21:44.293  1875  3602 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.302  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.302  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.303  1875  8309 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-31 23:21:44.304  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.306  1875  8309 E ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=dev.nxnative.android.peanuts/dev.peanuts.app.MainActivity} with LAUNCH_SINGLE_TASK from uid 10157 (sr=236803467) (BAL_ALLOW_VISIBLE_WINDOW) result code=2
+12-31 23:21:44.306  3280  3296 E Thermal-Lib: Thermal-Lib-Client:thermal_client_config_query: could not connect to socket
+12-31 23:21:44.316  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.316  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.316  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.316  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.317  3280  3296 E Thermal-Lib: Thermal-Lib-Client:thermal_client_config_query: could not connect to socket
+12-31 23:21:44.323  1875  2286 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.323  1875  2286 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.323  1875  2286 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.323  1875  2286 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.423  1875  5890 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.423  1875  5890 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.424  1875  5890 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-31 23:21:44.426  1875  5890 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.427  3280  3296 E Thermal-Lib: Thermal-Lib-Client:thermal_client_config_query: could not connect to socket
+12-31 23:21:44.428  1875  5890 E ActivityTaskManager: START u0 {xflg=0x4 cmp=dev.nxnative.android.peanuts/dev.peanuts.app.GameActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 10157 (sr=153538437) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-31 23:21:44.436  1875 15716 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.436  1875 15716 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.438  1875 15716 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.439  3280  3296 E Thermal-Lib: Thermal-Lib-Client:thermal_client_config_query: could not connect to socket
+12-31 23:21:44.450 20954 20954 I libc    : SetHeapTaggingLevel: tag level set to 0
+12-31 23:21:44.458 20954 20954 E id.peanuts:game: Not starting debugger since process cannot load the jdwp agent.
+12-31 23:21:44.497  1875  3603 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:44.501 20954 20954 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-31 23:21:44.513  1353  1353 E qspmHal : GPU profile file NOT found !!
+12-31 23:21:44.586 20954 20954 I id.peanuts:game: type=1400 audit(0.0:12026): avc:  denied  { read } for  name="gpu_busy_percentage" dev="sysfs" ino=136406 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:44.586 20954 20954 I id.peanuts:game: type=1400 audit(0.0:12027): avc:  denied  { open } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpu_busy_percentage" dev="sysfs" ino=136406 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:44.586 20954 20954 I id.peanuts:game: type=1400 audit(0.0:12028): avc:  denied  { getattr } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpu_busy_percentage" dev="sysfs" ino=136406 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:44.654 20954 20954 I nxreadiness: type=1400 audit(0.0:12029): avc:  denied  { execstack } for  scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tclass=process permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:44.670 20954 20954 W nxreadiness: type=1400 audit(0.0:12030): avc:  granted  { execute } for  path="/data/data/dev.nxnative.android.peanuts/files/gpu_drivers/Turnip_Duo_v5.1/libvulkan_freedreno.so" dev="dm-55" ino=143370 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c157,c256,c512,c768 tclass=file app=dev.nxnative.android.peanuts
+12-31 23:21:44.764  1875  2283 E ActivityTaskManager: Displayed dev.nxnative.android.peanuts/dev.peanuts.app.GameActivity for user 0: +337ms
+12-31 23:21:44.766  1875  2283 E ActivityTaskManager: Displayed dev.nxnative.android.peanuts/dev.peanuts.app.GameActivity for user 0: +337ms
+12-31 23:21:44.986  2709  2709 I Thread-2: type=1400 audit(0.0:12031): avc:  denied  { read } for  scontext=u:r:system_app:s0 tcontext=u:r:system_app:s0 tclass=netlink_kobject_uevent_socket permissive=1
+12-31 23:21:45.053  1875  2286 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:45.053  1875  2286 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:45.066  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:45.066  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:21:45.071  1875  3602 E JavaBinder: *** Uncaught remote exception! Exceptions are not yet supported across processes. Client PID 20954 UID 10157.
+12-31 23:21:45.071  1875  3602 E JavaBinder: java.lang.RuntimeException: android.os.RemoteException: Couldn't get targetSdkVersion for package dev.nxnative.host
+12-31 23:21:45.071  1875  3602 E JavaBinder: 	at android.os.Parcel.writeException(Parcel.java:3106)
+12-31 23:21:45.071  1875  3602 E JavaBinder: 	at android.os.Binder.execTransactInternal(Binder.java:1450)
+12-31 23:21:45.071  1875  3602 E JavaBinder: 	at android.os.Binder.execTransact(Binder.java:1365)
+12-31 23:21:45.071  1875  3602 E JavaBinder: Caused by: android.os.RemoteException: Couldn't get targetSdkVersion for package dev.nxnative.host
+12-31 23:21:45.071  1875  3602 E JavaBinder: 	at com.android.server.pm.PackageManagerNative.getTargetSdkVersionForPackage(PackageManagerNative.java:115)
+12-31 23:21:45.071  1875  3602 E JavaBinder: 	at android.content.pm.IPackageManagerNative$Stub.onTransact(IPackageManagerNative.java:262)
+12-31 23:21:45.071  1875  3602 E JavaBinder: 	at android.os.Binder.execTransactInternal(Binder.java:1426)
+12-31 23:21:45.071  1875  3602 E JavaBinder: 	... 1 more
+12-31 23:21:45.086  1180  1180 E Diag_Lib: diag: Diag_LSM_Init: invoked for pid: 1180 with init_count: 0
+12-31 23:21:45.086  1180  1180 E Diag_Lib: diag:failed to connect to diag socket
+12-31 23:21:45.086  1180  1180 E Diag_Lib:  Diag_LSM_Init: Failed to open handle to diag driver, error = 111
+12-31 23:21:45.086  1180  1180 E Diag_Lib: diag: Diag_LSM_Init: invoked for pid: 1180 with init_count: 0
+12-31 23:21:45.086  1180  1180 E Diag_Lib: diag:failed to connect to diag socket
+12-31 23:21:45.087  1180  1180 E Diag_Lib:  Diag_LSM_Init: Failed to open handle to diag driver, error = 111
+12-31 23:21:45.087  1180  1180 E Diag_Lib: diag: Diag_LSM_Init: invoked for pid: 1180 with init_count: 0
+12-31 23:21:45.087  1180  1180 E Diag_Lib: diag:failed to connect to diag socket
+12-31 23:21:45.087  1180  1180 E Diag_Lib:  Diag_LSM_Init: Failed to open handle to diag driver, error = 111
+12-31 23:21:45.219  1178  1178 E android.hardware.power-service: PowerHintSessionImpl::setMode: Unsupported mode = 1
+12-31 23:21:45.222  1178  1178 E android.hardware.power-service: PowerHintSessionImpl::setMode: Unsupported mode = 1
+12-31 23:21:45.223 20954 21019 E perf_hint: Graphics pipeline session thread limit exceeded!
+12-31 23:21:45.228 20954 21019 E perf_hint: Graphics pipeline session thread limit exceeded!
+12-31 23:21:46.602 20954 20954 I vk-replay: type=1400 audit(0.0:12038): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532047 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:46.602 20954 20954 I vk-replay: type=1400 audit(0.0:12039): avc:  denied  { open } for  path="/proc/pressure/memory" dev="proc" ino=4026532047 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:46.730 20954 20954 W peanuts-tick: type=1400 audit(0.0:12040): avc:  granted  { execute } for  path="/data/data/dev.nxnative.android.peanuts/files/peanuts-rt/dualscreen-code/module-8njZcw/0100F3400332C000.so" dev="dm-55" ino=129944 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c157,c256,c512,c768 tclass=file app=dev.nxnative.android.peanuts
+12-31 23:21:47.145  1875 15716 E WindowManager: Failed to remove presentation onnon-presenting display 2: Window{eb2f73c u0 dev.nxnative.android.peanuts}
+12-31 23:21:47.279  1192  1223 E PLUGIN: pcm: agm_pcm_mmap: 903 agm_pcm_mmap: boundary: 0x60000000, size_frames: 0xc00
+12-31 23:21:47.288  1192 21082 E AHAL_Usecase_QTI: getMMapPosition: stream not started, position unknown
+12-31 23:21:47.288  1379  7748 E StreamHalAidl: Function: getMmapPosition Line: 763 Failed 
+12-31 23:21:47.302  1379  2259 E FMQ     : MQDescriptor is invalid or queue size is 0.
+12-31 23:21:47.302  1379  2259 E FMQ     : MQDescriptor is invalid or queue size is 0.
+12-31 23:21:47.302  1379  2259 E FMQ     : MQDescriptor is invalid or queue size is 0.
+12-31 23:21:47.306  1875 15716 E AppOps  : attributionTag  not declared in manifest of dev.nxnative.android.peanuts
+12-31 23:21:47.307  1875 15716 E AppOps  : attributionTag  not declared in manifest of dev.nxnative.android.peanuts
+12-31 23:21:47.308  1192 21082 E AHAL_Usecase_QTI: getMMapPosition: stream not started, position unknown
+12-31 23:21:47.310  1192 21082 E AGM: metadata: metadata_update_cal: 177 metadata->ckv.kv is NULL, num_kvs=0
+12-31 23:21:47.310  1192 21082 E ACDB    : vendor/qcom/proprietary/args/acdb/src/acdb_command.c:AcdbComputeDeltaCKV:5500 Error[19]: No calibration data can be found. There is no difference between CKV[new] and CKV[old].
+12-31 23:21:47.310  1192 21082 E ACDB    : vendor/qcom/proprietary/args/acdb/src/acdb_command.c:AcdbCmdGetSubgraphCalDataNonPersist:5716 Error[19]: Failed to get the delta CKV
+12-31 23:21:47.314  1379 21083 E AudioFlinger: isSecondMuiscUid(MmapPlaybackThread):MmapPlaybackThread current track(uid = 10157),, uids str = ,,, stisContainUid = 0, secondMuiscValue = 0.000000
+12-31 23:21:47.315  1192  1223 E AGM: metadata: metadata_update_cal: 177 metadata->ckv.kv is NULL, num_kvs=0
+12-31 23:21:47.315  1192  1223 E ACDB    : vendor/qcom/proprietary/args/acdb/src/acdb_command.c:AcdbComputeDeltaCKV:5500 Error[19]: No calibration data can be found. There is no difference between CKV[new] and CKV[old].
+12-31 23:21:47.315  1192  1223 E ACDB    : vendor/qcom/proprietary/args/acdb/src/acdb_command.c:AcdbCmdGetSubgraphCalDataNonPersist:5716 Error[19]: Failed to get the delta CKV
+12-31 23:21:47.326  2709  2709 I pool-4-thread-3: type=1400 audit(0.0:12041): avc:  denied  { write } for  name="duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:21:47.326  2709  2709 I pool-4-thread-3: type=1400 audit(0.0:12042): avc:  denied  { read } for  name="duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:21:47.808  1875  3502 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-31 23:21:49.190  1875  1875 I CachedAppOptimi: type=1400 audit(0.0:12045): avc:  denied  { write } for  dev="tmpfs" ino=4097 scontext=u:r:system_server:s0 tcontext=u:object_r:zygote_tmpfs:s0 tclass=file permissive=1
+12-31 23:21:50.846 20954 20954 I vk-replay: type=1400 audit(0.0:12046): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532047 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:50.846 20954 20954 I vk-replay: type=1400 audit(0.0:12047): avc:  denied  { open } for  path="/proc/pressure/memory" dev="proc" ino=4026532047 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:51.662 20954 20954 I vk-replay: type=1400 audit(0.0:12048): avc:  denied  { read } for  name="gpuclk" dev="sysfs" ino=136386 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl_gpuclk:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:51.662 20954 20954 I vk-replay: type=1400 audit(0.0:12049): avc:  denied  { open } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpuclk" dev="sysfs" ino=136386 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl_gpuclk:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:51.662 20954 20954 I vk-replay: type=1400 audit(0.0:12050): avc:  denied  { getattr } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpuclk" dev="sysfs" ino=136386 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl_gpuclk:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:51.662 20954 20954 I vk-replay: type=1400 audit(0.0:12051): avc:  denied  { read } for  name="max_gpuclk" dev="sysfs" ino=136387 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:51.662 20954 20954 I vk-replay: type=1400 audit(0.0:12052): avc:  denied  { open } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/max_gpuclk" dev="sysfs" ino=136387 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:51.662 20954 20954 I vk-replay: type=1400 audit(0.0:12053): avc:  denied  { getattr } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/max_gpuclk" dev="sysfs" ino=136387 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:21:54.398  1875  1875 I CachedAppOptimi: type=1400 audit(0.0:12054): avc:  denied  { write } for  dev="tmpfs" ino=4097 scontext=u:r:system_server:s0 tcontext=u:object_r:zygote_tmpfs:s0 tclass=file permissive=1
+12-31 23:21:55.214 21102 21102 I sh      : type=1400 audit(0.0:12055): avc:  denied  { dac_override } for  capability=1  scontext=u:r:pservice:s0 tcontext=u:r:pservice:s0 tclass=capability permissive=1
+12-31 23:21:55.214 21102 21102 I sh      : type=1400 audit(0.0:12056): avc:  denied  { write } for  name="scaling_min_freq" dev="sysfs" ino=80603 scontext=u:r:pservice:s0 tcontext=u:object_r:sysfs_devices_system_cpu:s0 tclass=file permissive=1
+12-31 23:21:55.258 21108 21108 I sh      : type=1400 audit(0.0:12057): avc:  denied  { write } for  name="min_pwrlevel" dev="sysfs" ino=136394 scontext=u:r:pservice:s0 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1
+12-31 23:21:55.258 21108 21108 I sh      : type=1400 audit(0.0:12058): avc:  denied  { open } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/min_pwrlevel" dev="sysfs" ino=136394 scontext=u:r:pservice:s0 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1
+12-31 23:22:10.002 20954 20954 I vk-replay: type=1400 audit(0.0:12059): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532047 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:10.002 20954 20954 I vk-replay: type=1400 audit(0.0:12060): avc:  denied  { open } for  path="/proc/pressure/memory" dev="proc" ino=4026532047 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:11.698 20954 20954 I vk-replay: type=1400 audit(0.0:12061): avc:  denied  { read } for  name="gpuclk" dev="sysfs" ino=136386 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl_gpuclk:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:11.698 20954 20954 I vk-replay: type=1400 audit(0.0:12062): avc:  denied  { open } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpuclk" dev="sysfs" ino=136386 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl_gpuclk:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:11.698 20954 20954 I vk-replay: type=1400 audit(0.0:12063): avc:  denied  { getattr } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpuclk" dev="sysfs" ino=136386 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl_gpuclk:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:11.698 20954 20954 I vk-replay: type=1400 audit(0.0:12064): avc:  denied  { read } for  name="max_gpuclk" dev="sysfs" ino=136387 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:11.698 20954 20954 I vk-replay: type=1400 audit(0.0:12065): avc:  denied  { open } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/max_gpuclk" dev="sysfs" ino=136387 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:11.698 20954 20954 I vk-replay: type=1400 audit(0.0:12066): avc:  denied  { getattr } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/max_gpuclk" dev="sysfs" ino=136387 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:15.362 21140 21140 I sh      : type=1400 audit(0.0:12067): avc:  denied  { dac_override } for  capability=1  scontext=u:r:pservice:s0 tcontext=u:r:pservice:s0 tclass=capability permissive=1
+12-31 23:22:15.362 21140 21140 I sh      : type=1400 audit(0.0:12068): avc:  denied  { write } for  name="scaling_min_freq" dev="sysfs" ino=80603 scontext=u:r:pservice:s0 tcontext=u:object_r:sysfs_devices_system_cpu:s0 tclass=file permissive=1
+12-31 23:22:15.402 21146 21146 I sh      : type=1400 audit(0.0:12069): avc:  denied  { write } for  name="min_pwrlevel" dev="sysfs" ino=136394 scontext=u:r:pservice:s0 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1
+12-31 23:22:15.402 21146 21146 I sh      : type=1400 audit(0.0:12070): avc:  denied  { open } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/min_pwrlevel" dev="sysfs" ino=136394 scontext=u:r:pservice:s0 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1
+12-31 23:22:17.294  2709  2709 I Thread-2: type=1400 audit(0.0:12071): avc:  denied  { read } for  scontext=u:r:system_app:s0 tcontext=u:r:system_app:s0 tclass=netlink_kobject_uevent_socket permissive=1
+12-31 23:22:19.426  2709  2709 I pool-4-thread-3: type=1400 audit(0.0:12072): avc:  denied  { write } for  name="duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:22:19.426  2709  2709 I pool-4-thread-3: type=1400 audit(0.0:12073): avc:  denied  { read } for  name="duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:22:19.426  2709  2709 I pool-4-thread-3: type=1400 audit(0.0:12074): avc:  denied  { open } for  path="/sys/class/gpio5_pwm2/duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:22:19.426  2709  2709 I pool-4-thread-3: type=1400 audit(0.0:12075): avc:  denied  { getattr } for  path="/sys/class/gpio5_pwm2/duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:22:22.002 20954 20954 I vk-replay: type=1400 audit(0.0:12076): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532047 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:22.002 20954 20954 I vk-replay: type=1400 audit(0.0:12077): avc:  denied  { open } for  path="/proc/pressure/memory" dev="proc" ino=4026532047 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:25.434 21203 21203 I sh      : type=1400 audit(0.0:12078): avc:  denied  { dac_override } for  capability=1  scontext=u:r:pservice:s0 tcontext=u:r:pservice:s0 tclass=capability permissive=1
+12-31 23:22:25.478 21209 21209 I sh      : type=1400 audit(0.0:12079): avc:  denied  { write } for  name="min_pwrlevel" dev="sysfs" ino=136394 scontext=u:r:pservice:s0 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1
+12-31 23:22:25.478 21209 21209 I sh      : type=1400 audit(0.0:12080): avc:  denied  { open } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/min_pwrlevel" dev="sysfs" ino=136394 scontext=u:r:pservice:s0 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1
+12-31 23:22:46.702 20954 20954 I vk-replay: type=1400 audit(0.0:12081): avc:  denied  { read } for  name="max_gpuclk" dev="sysfs" ino=136387 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:46.702 20954 20954 I vk-replay: type=1400 audit(0.0:12082): avc:  denied  { open } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/max_gpuclk" dev="sysfs" ino=136387 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:22:46.702 20954 20954 I vk-replay: type=1400 audit(0.0:12083): avc:  denied  { getattr } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/max_gpuclk" dev="sysfs" ino=136387 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:23:25.878 21460 21460 I sh      : type=1400 audit(0.0:12084): avc:  denied  { write } for  name="scaling_min_freq" dev="sysfs" ino=80603 scontext=u:r:pservice:s0 tcontext=u:object_r:sysfs_devices_system_cpu:s0 tclass=file permissive=1
+12-31 23:23:26.251  1875  3602 E BatteryStatsService: Invalid uid for waking network packet: -1
+12-31 23:24:06.734 20954 20954 I vk-replay: type=1400 audit(0.0:12085): avc:  denied  { read } for  name="gpuclk" dev="sysfs" ino=136386 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl_gpuclk:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:24:06.734 20954 20954 I vk-replay: type=1400 audit(0.0:12086): avc:  denied  { open } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpuclk" dev="sysfs" ino=136386 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl_gpuclk:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:24:06.734 20954 20954 I vk-replay: type=1400 audit(0.0:12087): avc:  denied  { getattr } for  path="/sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/gpuclk" dev="sysfs" ino=136386 scontext=u:r:untrusted_app:s0:c157,c256,c512,c768 tcontext=u:object_r:vendor_sysfs_kgsl_gpuclk:s0 tclass=file permissive=1 app=dev.nxnative.android.peanuts
+12-31 23:24:29.241  1875 13063 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.241  1875 13063 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.242  1875 13063 E CellBroadcastUtils: getDefaultCellBroadcastReceiverPackageName: no package found
+12-31 23:24:29.251  1875 13063 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.252  1875 13063 E ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x4 cmp=dev.nxnative.android.peanuts/dev.peanuts.ctl.Command (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-31 23:24:29.252  3280  3296 E Thermal-Lib: Thermal-Lib-Client:thermal_client_config_query: could not connect to socket
+12-31 23:24:29.264  1180  1180 E sensors-hal: register_cb:322, all callbacks are null for new suid. no need to register it
+12-31 23:24:29.273  1379 21083 E AudioFlinger: isSecondMuiscUid(MmapPlaybackThread):MmapPlaybackThread current track(uid = 10157),, uids str = ,,, stisContainUid = 0, secondMuiscValue = 0.000000
+12-31 23:24:29.279  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.282  3280  3296 E Thermal-Lib: Thermal-Lib-Client:thermal_client_config_query: could not connect to socket
+12-31 23:24:29.288  1875  8309 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.290  1379 21083 E AudioFlinger: isSecondMuiscUid(MmapPlaybackThread):MmapPlaybackThread current track(uid = 10157),, uids str = ,,, stisContainUid = 0, secondMuiscValue = 0.000000
+12-31 23:24:29.310  1875  3602 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.312  1379 21083 E AudioFlinger: isSecondMuiscUid(MmapPlaybackThread):MmapPlaybackThread current track(uid = 10157),, uids str = ,,, stisContainUid = 0, secondMuiscValue = 0.000000
+12-31 23:24:29.328  1875 15716 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.328  1875 15716 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.341  1379 21083 E AudioFlinger: isSecondMuiscUid(MmapPlaybackThread):MmapPlaybackThread current track(uid = 10157),, uids str = ,,, stisContainUid = 0, secondMuiscValue = 0.000000
+12-31 23:24:29.342  1875 13063 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.342  1875 13063 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.342  1875 13063 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.343  1875 13063 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.344  3280  3296 E Thermal-Lib: Thermal-Lib-Client:thermal_client_config_query: could not connect to socket
+12-31 23:24:29.349  1379 21083 E AudioFlinger: isSecondMuiscUid(MmapPlaybackThread):MmapPlaybackThread current track(uid = 10157),, uids str = ,,, stisContainUid = 0, secondMuiscValue = 0.000000
+12-31 23:24:29.358  1379 21083 E AudioFlinger: isSecondMuiscUid(MmapPlaybackThread):MmapPlaybackThread current track(uid = 10157),, uids str = ,,, stisContainUid = 0, secondMuiscValue = 0.000000
+12-31 23:24:29.463  1379 21083 E AudioFlinger: isSecondMuiscUid(MmapPlaybackThread):MmapPlaybackThread current track(uid = 10157),, uids str = ,,, stisContainUid = 0, secondMuiscValue = 0.000000
+12-31 23:24:29.755  1875  2471 E InputDispatcher: channel '3ef0a73 dev.nxnative.android.peanuts' ~ Channel is unrecoverably broken and will be disposed!
+12-31 23:24:29.756  1875  2471 E WindowManager: Failed to remove presentation onnon-presenting display 2: Window{3ef0a73 u0 dev.nxnative.android.peanuts}
+12-31 23:24:29.756  1875  2471 E IPCThreadState: Binder transaction failure. id: 20528438, BR_*: 29189, error: -3 (No such process)
+12-31 23:24:29.757  1875  2471 E WindowManager: Failed to remove presentation onnon-presenting display 2: Window{3ef0a73 u0 dev.nxnative.android.peanuts}
+12-31 23:24:29.806  1297  1400 E PERFHAL-UTIL: PERFHAL-UTIL: change_node_val() 204: Failed to update node /proc/sys/walt/task_load_boost with value 21061 0
+12-31 23:24:29.806  1297  1400 E PERFHAL-OPTSHANDLER: PERFHAL-OPTSHANDLER: sched_reset_task_load_boost() 4002: can't release task_load_boost for 21061 0
+12-31 23:24:29.806  1297  1400 E PERFHAL-RESOURCEQS: PERFHAL-RESOURCEQS: RemoveAndApply() 369: Failed to reset optimization [15, 1]
+12-31 23:24:29.806  1297  1400 E PERFHAL-UTIL: PERFHAL-UTIL: change_node_val() 204: Failed to update node /proc/sys/walt/task_load_boost with value 21060 0
+12-31 23:24:29.806  1297  1400 E PERFHAL-OPTSHANDLER: PERFHAL-OPTSHANDLER: sched_reset_task_load_boost() 4002: can't release task_load_boost for 21060 0
+12-31 23:24:29.806  1297  1400 E PERFHAL-RESOURCEQS: PERFHAL-RESOURCEQS: RemoveAndApply() 369: Failed to reset optimization [15, 1]
+12-31 23:24:29.806  1297  1400 E PERFHAL-UTIL: PERFHAL-UTIL: change_node_val() 204: Failed to update node /proc/sys/walt/task_load_boost with value 21028 0
+12-31 23:24:29.806  1297  1400 E PERFHAL-OPTSHANDLER: PERFHAL-OPTSHANDLER: sched_reset_task_load_boost() 4002: can't release task_load_boost for 21028 0
+12-31 23:24:29.806  1297  1400 E PERFHAL-RESOURCEQS: PERFHAL-RESOURCEQS: RemoveAndApply() 369: Failed to reset optimization [15, 1]
+12-31 23:24:29.806  1297  1400 E PERFHAL-UTIL: PERFHAL-UTIL: change_node_val() 204: Failed to update node /proc/sys/walt/task_load_boost with value 21019 0
+12-31 23:24:29.806  1297  1400 E PERFHAL-OPTSHANDLER: PERFHAL-OPTSHANDLER: sched_reset_task_load_boost() 4002: can't release task_load_boost for 21019 0
+12-31 23:24:29.806  1297  1400 E PERFHAL-RESOURCEQS: PERFHAL-RESOURCEQS: RemoveAndApply() 369: Failed to reset optimization [15, 1]
+12-31 23:24:29.806  1297  1400 E PERFHAL-UTIL: PERFHAL-UTIL: change_node_val() 204: Failed to update node /proc/sys/walt/task_load_boost with value 21018 0
+12-31 23:24:29.806  1297  1400 E PERFHAL-OPTSHANDLER: PERFHAL-OPTSHANDLER: sched_reset_task_load_boost() 4002: can't release task_load_boost for 21018 0
+12-31 23:24:29.806  1297  1400 E PERFHAL-RESOURCEQS: PERFHAL-RESOURCEQS: RemoveAndApply() 387: Failed to reset optimization [15, 1]
+12-31 23:24:29.807  1875  4804 E AppOps  : attributionTag  not declared in manifest of dev.nxnative.android.peanuts
+12-31 23:24:29.808  1875  4804 E AppOps  : attributionTag  not declared in manifest of dev.nxnative.android.peanuts
+12-31 23:24:29.811  1389  1389 E BpTransactionCompletedListener: Failed to transact (-32)
+12-31 23:24:29.814  1192 21082 E AHAL_Usecase_QTI: getMMapPosition: stream not started, position unknown
+12-31 23:24:29.817  1875 13063 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.817  1875 13063 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.817  1875 13063 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.835  1192 21082 E AHAL_Stream_QTI: cycle: writing reply Reply{status: -38, fmqByteCount: 0, observable: Position{frames: -1, timeNs: -1}, hardware: Position{frames: -1, timeNs: -1}, latencyMs: 0, xrunFrames: 0, state: IDLE}
+12-31 23:24:29.835  1192 21082 E AHAL_Usecase_QTI: getMMapPosition: stream not started, position unknown
+12-31 23:24:29.880  1875  2418 E IPCThreadState: Binder transaction failure. id: 20528778, BR_*: 29189, error: -22 (Invalid argument)
+12-31 23:24:29.885  1875  2286 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.886  1875  2286 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.886  1875  2286 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.886  1875  2286 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.886  1875  6022 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.886  1875  6022 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:29.928  1389  1389 E BpTransactionCompletedListener: Failed to transact (-32)
+12-31 23:24:29.929  1389  1389 E BpTransactionCompletedListener: Failed to transact (-32)
+12-31 23:24:30.081  1083  1083 I Zygote  : Process 20954 exited due to signal 9 (Killed)
+12-31 23:24:30.185  1192 21082 E AGM: session: session_stop: 1256 session not in STARTED state, current state:4
+12-31 23:24:32.819  1875  3502 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-31 23:24:34.345  1875  6022 E ActivityManager: isWhiteListPackageName() whiteListStr is null
+12-31 23:24:34.351  1875  6022 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:34.351  1875  6022 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:34.351  1875  6022 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:34.353  1875  6022 E ActivityTaskManager: Unable to get servicetracker HAL instance
+12-31 23:24:34.353  3280  3296 E Thermal-Lib: Thermal-Lib-Client:thermal_client_config_query: could not connect to socket
+12-31 23:24:34.371  1875  2471 E InputDispatcher: channel '63fc18c dev.nxnative.android.peanuts/dev.nxnative.android.MainActivity' ~ Channel is unrecoverably broken and will be disposed!
+12-31 23:24:34.371  1875  2471 E InputDispatcher: channel 'fa88eb7 dev.nxnative.android.peanuts' ~ Channel is unrecoverably broken and will be disposed!
+12-31 23:24:34.374  1875  2471 E WindowManager: Failed to remove presentation onnon-presenting display 2: Window{fa88eb7 u0 dev.nxnative.android.peanuts}
+12-31 23:24:34.374  1875  2471 E WindowManager: Failed to remove presentation onnon-presenting display 2: Window{fa88eb7 u0 dev.nxnative.android.peanuts}
+12-31 23:24:34.392  1083  1083 I Zygote  : Process 20784 exited due to signal 9 (Killed)
+12-31 23:24:34.402 21821 21821 I libc    : SetHeapTaggingLevel: tag level set to 0
+12-31 23:24:34.412  1389  1389 E BpTransactionCompletedListener: Failed to transact (-32)
+12-31 23:24:34.419 21821 21821 E android.peanuts: Not starting debugger since process cannot load the jdwp agent.
+12-31 23:24:35.399  1875 12492 E IPCThreadState: Binder transaction failure. id: 20534237, BR_*: 29189, error: -22 (Invalid argument)
+12-31 23:24:35.445  1389  1389 E BpTransactionCompletedListener: Failed to transact (-32)
+12-31 23:24:35.846  2709  2709 I pool-4-thread-2: type=1400 audit(0.0:12088): avc:  denied  { write } for  name="duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:24:35.846  2709  2709 I pool-4-thread-2: type=1400 audit(0.0:12089): avc:  denied  { read } for  name="duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:24:35.846  2709  2709 I pool-4-thread-2: type=1400 audit(0.0:12090): avc:  denied  { open } for  path="/sys/class/gpio5_pwm2/duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:24:35.846  2709  2709 I pool-4-thread-2: type=1400 audit(0.0:12091): avc:  denied  { getattr } for  path="/sys/class/gpio5_pwm2/duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:24:35.953  2609  2609 E IPCThreadState: Binder transaction failure. id: 20534805, BR_*: 29189, error: -22 (Invalid argument)
+12-31 23:24:36.414 21839 21839 I sh      : type=1400 audit(0.0:12092): avc:  denied  { dac_override } for  capability=1  scontext=u:r:pservice:s0 tcontext=u:r:pservice:s0 tclass=capability permissive=1
+12-31 23:24:36.414 21839 21839 I sh      : type=1400 audit(0.0:12093): avc:  denied  { write } for  name="scaling_min_freq" dev="sysfs" ino=80603 scontext=u:r:pservice:s0 tcontext=u:object_r:sysfs_devices_system_cpu:s0 tclass=file permissive=1
+12-31 23:24:36.426 21841 21841 I sh      : type=1400 audit(0.0:12094): avc:  denied  { dac_override } for  capability=1  scontext=u:r:pservice:s0 tcontext=u:r:pservice:s0 tclass=capability permissive=1
+12-31 23:24:38.406  1875  3502 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-31 23:24:39.386  1875  1875 I CachedAppOptimi: type=1400 audit(0.0:12098): avc:  denied  { write } for  dev="tmpfs" ino=4097 scontext=u:r:system_server:s0 tcontext=u:object_r:zygote_tmpfs:s0 tclass=file permissive=1
+12-31 23:24:43.870  2709  2709 I pool-4-thread-8: type=1400 audit(0.0:12099): avc:  denied  { write } for  name="duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:24:43.870  2709  2709 I pool-4-thread-8: type=1400 audit(0.0:12100): avc:  denied  { read } for  name="duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:24:43.870  2709  2709 I pool-4-thread-8: type=1400 audit(0.0:12101): avc:  denied  { open } for  path="/sys/class/gpio5_pwm2/duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:24:43.870  2709  2709 I pool-4-thread-8: type=1400 audit(0.0:12102): avc:  denied  { getattr } for  path="/sys/class/gpio5_pwm2/duty" dev="sysfs" ino=132250 scontext=u:r:system_app:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+12-31 23:24:48.465  1875 12492 E ActivityManager: isWhiteListPackageName() whiteListStr is null
+12-31 23:24:48.489  1083  1083 I Zygote  : Process 21821 exited due to signal 9 (Killed)
+12-31 23:24:50.575  1875 12492 E ActivityManager: isWhiteListPackageName() whiteListStr is null

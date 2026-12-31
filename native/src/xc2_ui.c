@@ -8,12 +8,14 @@
 #include "xc2_p4local.h"
 #include "xc2_p4docs.h"
 #include "xc2_p415_popup.h"
+#include "xc2_docs18.h"
 
 extern int snprintf(char *buf, size_t n, const char *fmt, ...);
 extern size_t strlen(const char *s);
 extern void *memset(void *dst, int c, size_t n);
 extern void *memcpy(void *dst, const void *src, size_t n);
 extern int strcmp(const char *a, const char *b);
+extern int memcmp(const void *a, const void *b, size_t n);
 
 static void ui_copy_cstr(char *dst, size_t cap, const char *src) {
     size_t n;
@@ -1315,6 +1317,1362 @@ static void render_book(Xc2Fb *fb, const Xc2Spec *sp) {
 }
 
 /* --------------------------------------------------------------------------------------------- */
+/* P4.18 docs-only visuals: region pickers for bucket 2 (enemies) and 5 (NPC),
+ * and the docs-side chest collection/detail popup.  None of this changes the
+ * map renderer, map filters, map popup, or map state. */
+#define C18_INFO      0xFF142338u
+#define C18_RARE_BG   0xFF3A2A20u
+#define C18_RARE_BD   0xFFD29A54u
+#define C18_RARE_FG   0xFFFFD7A8u
+#define C18_NORMAL_BG 0xFF1A2D43u
+#define C18_NORMAL_BD 0xFF36506Bu
+#define C18_OPEN_BG   0xFF1F3A3Au
+#define C18_OPEN_BD   0xFF4E8B80u
+#define C18_OPEN_FG   0xFF9FE0D2u
+#define C18_HEAD_BG   0xFF1D3A5Cu
+#define C18_TABLE_BG  0xFF172330u
+#define C18_TABLE_BD  0xFF3A5572u
+#define C18_ROW_BD    0xFF344A64u
+#define C18_OVERLAY   0xCC060C16u
+#define C18_POPUP_BD  0xFF426184u
+
+static void ui_chip(Xc2Fb *fb, int x, int y, int w, int h, const char *label,
+                    uint32_t fill, uint32_t border, uint32_t fg, int px) {
+    fb_round_rect(fb, x, y, w, h, 10, fill, border, 2);
+    tx_draw_center_px(fb, x + w / 2, small_text_y(y, h, px), w - 12, label, fg, px);
+}
+
+static int ui_utf8_len(unsigned char c) {
+    return c < 0x80u ? 1 : (c < 0xE0u ? 2 : (c < 0xF0u ? 3 : 4));
+}
+
+/* Wrap to pixel width using the scaled PFI1 glyphs.  fb==NULL counts lines. */
+static int ui_wrap_px(Xc2Fb *fb, int x, int y, int maxw, int max_lines, int line_h,
+                      const char *text, uint32_t argb, int px) {
+    const unsigned char *p = (const unsigned char *)(text ? text : "");
+    char buf[512];
+    int line = 0, ly = y;
+    if (maxw <= 0 || px <= 0 || max_lines <= 0) return 0;
+    if (line_h <= 0) line_h = (px * 34 + 16) / 32;
+    while (*p && line < max_lines) {
+        if (*p == '\r') { ++p; continue; }
+        if (*p == '\n') { ++p; ++line; ly += line_h; continue; }
+        while (*p == ' ' || *p == '\t') ++p;
+        if (!*p) break;
+        if (*p == '\n' || *p == '\r') continue;
+        const unsigned char *start = p, *q = p;
+        int len = 0;
+        while (*q && *q != '\n' && *q != '\r') {
+            int n = ui_utf8_len(*q);
+            if ((size_t)len + (size_t)n >= sizeof(buf)) break;
+            memcpy(buf, start, (size_t)len);
+            memcpy(buf + len, q, (size_t)n);
+            buf[len + n] = 0;
+            if (len > 0 && tx_width_px(buf, px) > maxw) break;
+            len += n;
+            q += n;
+        }
+        if (q == start) {
+            int n = ui_utf8_len(*p);
+            if (n > (int)sizeof(buf) - 1) n = 1;
+            len = n;
+            q = start + n;
+        }
+        memcpy(buf, start, (size_t)len);
+        buf[len] = 0;
+        if (fb) tx_draw_px(fb, x, ly, buf, argb, px);
+        p = q;
+        while (*p == ' ' || *p == '\t') ++p;
+        if (*p == '\r') ++p;
+        if (*p == '\n') ++p;
+        ++line;
+        ly += line_h;
+    }
+    return line;
+}
+
+static int ui_wrap_count_px(const char *text, int maxw, int px) {
+    /* Same measurement as d18_chest_detail_body_h(); tap geometry uses the
+     * helper result so the button must land inside the drawn mode. */
+    return d18_wrap_count_px(text, maxw, px);
+}
+
+static void doc18_draw_back_search(Xc2Fb *fb, int W, const char *title) {
+    int x, y, w, h;
+    doc18_back_rect(&x, &y, &w, &h);
+    draw_button(fb, x, y, w, h, "返回", 0);
+    doc18_search_rect(W, &x, &y, &w, &h);
+    int maxw = x - 158 - 16;
+    tx_draw_clip(fb, 158, 116, maxw > 80 ? maxw : 80, title, C_TEXT);
+}
+
+static void render_doc18_area_picker(Xc2Fb *fb, const Xc2Spec *sp, int bucket) {
+    int W = xc2_ui_width(sp), x, y, w, h;
+    doc18_draw_back_search(fb, W, bucket == 2 ? "敌人 · 地区" : "NPC · 地区");
+    doc18_search_rect(W, &x, &y, &w, &h);
+    draw_button(fb, x, y, w, h, "搜索", 0);
+    if (p4d_state() != 1) {
+        tx_draw_center(fb, W / 2, 430, W - 180, "本地分类索引不可用", C_WARN);
+        return;
+    }
+    int ng = p4d_area_group_count(bucket);
+    int start = sp->doc_area_off;
+    if (start < 0 || start >= ng) start = 0;
+    char buf[256];
+    for (int i = 0; i < 12; ++i) {
+        int gi = start + i;
+        if (gi >= ng) break;
+        doc18_region_tile_rect(i, W, &x, &y, &w, &h);
+        fb_round_rect(fb, x, y, w, h, 14, C_PANEL2, C_LINE, 2);
+        tx_draw_clip(fb, x + 20, y + 20, w - 64, p4d_area_group_name(bucket, gi), C_TEXT);
+        snprintf(buf, sizeof(buf), "%d 条", p4d_area_group_total(bucket, gi));
+        tx_draw(fb, x + 20, y + 70, buf, C_GOLD);
+        tx_draw(fb, x + w - 42, y + 24, ">", C_ACCENT);
+    }
+    int has_un = ng > 0 &&
+                 strcmp(p4d_area_group_name(bucket, ng - 1), "未标注地区") == 0;
+    int labeled = ng - has_un;
+    fb_round_rect(fb, 24, 770, W - 48, 120, 12, C18_INFO, C_LINE, 2);
+    if (bucket == 2) {
+        snprintf(buf, sizeof(buf),
+                 "地区来自源 area：%d 个有值地区 + %s；共 %d 个入口。",
+                 labeled, has_un ? "未标注地区" : "0 个未标注", ng);
+        tx_draw_clip_px(fb, 44, 786, W - 88, buf, C_TEXT, 26);
+        tx_draw_clip_px(fb, 44, 822, W - 88,
+                        "选中地区后再按普通 / 稀有页签浏览；普通 = 非稀有，稀有 = 源分类「珍稀种」。",
+                        C_DIM, 26);
+        tx_draw_clip_px(fb, 44, 858, W - 88,
+                        "本页只做资料分类；不在地图筛选里新增或同步任何控件。", C_DIM, 26);
+    } else {
+        snprintf(buf, sizeof(buf),
+                 "地区来自源 area：%d 个有值地区 + %s；共 %d 个入口。",
+                 labeled, has_un ? "未标注地区" : "0 个未标注", ng);
+        tx_draw_clip_px(fb, 44, 786, W - 88, buf, C_TEXT, 26);
+        tx_draw_clip_px(fb, 44, 822, W - 88,
+                        "选中地区后进入 NPC 列表；人种来自源正文「性别 · 人种」，仅作资料标签。",
+                        C_DIM, 26);
+        tx_draw_clip_px(fb, 44, 858, W - 88,
+                        "NPC 只做资料分类；不新增地图复选框，不改变地图筛选。", C_DIM, 26);
+    }
+    int pages = (ng + 11) / 12;
+    if (pages < 1) pages = 1;
+    int page = start / 12 + 1;
+    doc18_prev_rect(&x, &y, &w, &h);
+    draw_button_ext(fb, x, y, w, h, "上一页", 0, page > 1);
+    doc18_next_rect(W, &x, &y, &w, &h);
+    draw_button_ext(fb, x, y, w, h, "下一页", 0, page < pages);
+    snprintf(buf, sizeof(buf), "第 %d / %d 页 · 共 %d 个入口", page, pages, ng);
+    tx_draw_center(fb, W / 2, 974, 460, buf, C_TEXT);
+}
+
+static void render_doc18_area_list(Xc2Fb *fb, const Xc2Spec *sp, int bucket) {
+    int W = xc2_ui_width(sp), x, y, w, h;
+    int area = sp->doc_area;
+    char title[256], buf[512];
+    const char *aname = p4d_area_group_name(bucket, area);
+    snprintf(title, sizeof(title), "%s · %s", bucket == 2 ? "敌人" : "NPC", aname);
+    doc18_draw_back_search(fb, W, title);
+    doc18_search_rect(W, &x, &y, &w, &h);
+    draw_button(fb, x, y, w, h, "搜索", 0);
+
+    doc18_region_pick_rect(&x, &y, &w, &h);
+    fb_round_rect(fb, x, y, w, h, 10, C_BTN, C_BTN_BD, 2);
+    tx_draw_center_px(fb, x + w / 2, small_text_y(y, h, 26), w - 16,
+                      p4d_area_group_name(bucket, area), C_TEXT, 26);
+    int kind = bucket == 2 ? (sp->doc_tab ? 1 : 0) : 0;
+    if (bucket == 2) {
+        for (int k = 0; k < 2; ++k) {
+            doc18_type_tab_rect(k, &x, &y, &w, &h);
+            snprintf(buf, sizeof(buf), "%s %d", k ? "稀有" : "普通",
+                     p4d_area_group_kind_total(bucket, area, k));
+            draw_button(fb, x, y, w, h, buf, kind == k);
+        }
+        if (kind > 1) kind = 0;
+    }
+    int total = p4d_area_list_total(bucket, area, kind);
+    int pages = (total + 6) / 7;
+    if (pages < 1) pages = 1;
+    int off = sp->doc_off;
+    if (off < 0) off = 0;
+    if (off >= pages * 7) off = (pages - 1) * 7;
+    P4dEntry rows[7];
+    int got = p4d_area_list_page(bucket, area, kind, off, 7, rows, &total);
+    pages = (total + 6) / 7;
+    if (pages < 1) pages = 1;
+    for (int i = 0; i < 7; ++i) {
+        if (i >= got) break;
+        doc18_list_row_rect(i, W, &x, &y, &w, &h);
+        fb_round_rect(fb, x, y, w, h, 12, C_PANEL2, C_LINE, 2);
+        int rare = bucket == 2 && strcmp(rows[i].sub, "珍稀种") == 0;
+        const char *label = rows[i].sub[0] ? rows[i].sub : "未标注";
+        if (rare) label = "◆ 稀有 · 珍稀种";
+        int badge_w = 232, id_w = 118;
+        int badge_x = x + w - 18 - id_w - 12 - badge_w;
+        tx_draw_clip(fb, x + 18, y + 24, badge_x - x - 34, rows[i].name, C_TEXT);
+        if (rare)
+            ui_chip(fb, badge_x, y + 20, badge_w, 44, label, C18_RARE_BG, C18_RARE_BD,
+                    C18_RARE_FG, 26);
+        else
+            ui_chip(fb, badge_x, y + 20, badge_w, 44, label, C18_NORMAL_BG, C18_NORMAL_BD,
+                    C_DIM, 26);
+        snprintf(buf, sizeof(buf), "ID %d", rows[i].id);
+        int iw = tx_width_px(buf, 24);
+        tx_draw_px(fb, x + w - 18 - iw, y + 29, buf, C_DIM, 24);
+    }
+    fb_round_rect(fb, 24, 892, W - 48, 80, 12, C18_INFO, C_LINE, 2);
+    if (bucket == 2) {
+        tx_draw_clip_px(fb, 44, 902, W - 88,
+                        "稀有 = 源分类「珍稀种」；金边标签 + 文字标识，不只靠颜色。",
+                        C_TEXT, 26);
+        tx_draw_clip_px(fb, 44, 938, W - 88,
+                        "普通 = 非稀有；本页只切资料分类，不在地图筛选里新增或同步控件。",
+                        C_DIM, 26);
+    } else {
+        tx_draw_clip_px(fb, 44, 902, W - 88,
+                        "人种来自源正文的「性别 · 人种」，仅作列表标签；本地数据没有职业/阵营字段。",
+                        C_TEXT, 26);
+        tx_draw_clip_px(fb, 44, 938, W - 88,
+                        "NPC 只做资料分类；不新增地图复选框，不改变地图筛选。", C_DIM, 26);
+    }
+    doc18_list_prev_rect(&x, &y, &w, &h);
+    draw_button_ext(fb, x, y, w, h, "上一页", 0, off > 0);
+    doc18_list_next_rect(W, &x, &y, &w, &h);
+    draw_button_ext(fb, x, y, w, h, "下一页", 0, off + 7 < total);
+    int page = off / 7 + 1;
+    snprintf(buf, sizeof(buf), "第 %d / %d 页 · 共 %d 条", page, pages, total);
+    tx_draw_center(fb, W / 2, 994, 520, buf, C_TEXT);
+}
+
+static void render_doc18_chest_collection(Xc2Fb *fb, const Xc2Spec *sp, int W,
+                                          const D18ChestRef *refs, int n) {
+    int px, py, pw, ph, x, y, w, h;
+    doc18_collect_modal_rect(W, n, &px, &py, &pw, &ph);
+    fb_round_rect(fb, px, py, pw, ph, 20, C_PANEL, C18_POPUP_BD, 2);
+    fb_fill(fb, px + 20, py + 14, pw - 40, 4, C_GOLD);
+    char title[128], line[512], meta[384];
+    snprintf(title, sizeof(title), "同格宝箱 · %d 个", n);
+    tx_draw(fb, px + 32, py + 28, title, C_TEXT);
+    const char *mt = xm_map_title(sp->doc_chest_map);
+    tx_draw_clip_px(fb, px + 32, py + 68, pw - 200, mt && mt[0] ? mt : "内置地图点位", C_DIM, 26);
+    doc18_collect_close_rect(px, py, pw, &x, &y, &w, &h);
+    ui_chip(fb, x, y, w, h, "关闭", C_BTN, C_BTN_BD, C_TEXT, 26);
+
+    int opened = 0;
+    for (int i = 0; i < n && i < 32; ++i)
+        if (sp->doc_chest_open_bits & (1u << i)) ++opened;
+    doc18_collect_summary_rect(px, py, pw, &x, &y, &w, &h);
+    fb_round_rect(fb, x, y, w, h, 10, C18_INFO, C_LINE, 2);
+    snprintf(line, sizeof(line), "已打开 %d · 未打开 %d　｜　仅本地手动标记，非游戏真实状态",
+             opened, n - opened);
+    tx_draw_clip_px(fb, x + 14, small_text_y(y, h, 26), w - 28, line, C_TEXT, 26);
+
+    for (int i = 0; i < n; ++i) {
+        doc18_collect_row_rect_w(W, px, py, n, i, &x, &y, &w, &h);
+        if (y + h > py + ph - 80) break;
+        fb_round_rect(fb, x, y, w, h, 12, C_PANEL2, C_LINE, 2);
+        const char *nm = xm_entry_name(refs[i].entry_id);
+        char numbers[32];
+        snprintf(numbers, sizeof(numbers), "%s", nm && nm[0] ? nm : "-");
+        fb_round_rect(fb, x + 16, y + 16, 60, 60, 10, C18_TABLE_BG, C_LINE, 2);
+        tx_draw_center_px(fb, x + 46, small_text_y(y + 16, 60, 24), 52, numbers, C_GOLD, 24);
+        snprintf(title, sizeof(title), "宝箱 %s", numbers);
+        tx_draw_clip(fb, x + 92, y + 16, w - 330, title, C_TEXT);
+        P4mPointDetail d;
+        int has = p4m_point_detail(refs[i].entry_id, &d) && d.kind == 2;
+        if (!has) {
+            snprintf(meta, sizeof(meta), "本地资料未收录");
+        } else if (d.item_count <= 0) {
+            if (d.gold_len > 0 && d.gold)
+                snprintf(meta, sizeof(meta), "金币 %.*s · 无掉落物",
+                         (int)d.gold_len, d.gold);
+            else
+                snprintf(meta, sizeof(meta), "无掉落物");
+        } else if (d.gold_len > 0 && d.gold) {
+            snprintf(meta, sizeof(meta), "%d 个掉落 · 金币 %.*s",
+                     (int)d.item_count, (int)d.gold_len, d.gold);
+        } else {
+            snprintf(meta, sizeof(meta), "%d 个掉落", (int)d.item_count);
+        }
+        tx_draw_clip_px(fb, x + 92, y + 54, w - 330, meta, C_DIM, 24);
+        int open = (sp->doc_chest_open_bits & (1u << i)) != 0;
+        int chip_x = x + w - 210;
+        ui_chip(fb, chip_x, y + 24, 142, 44, open ? "已打开" : "未打开",
+                open ? C18_OPEN_BG : C18_RARE_BG, open ? C18_OPEN_BD : C18_RARE_BD,
+                open ? C18_OPEN_FG : C18_RARE_FG, 24);
+        tx_draw(fb, x + w - 42, y + 26, ">", C_ACCENT);
+    }
+
+    doc18_collect_footer_rect(px, py, pw, n, &x, &y, &w, &h);
+    fb_round_rect(fb, x, y, w, h, 10, C18_INFO, C_LINE, 2);
+    tx_draw_clip_px(fb, x + 14, small_text_y(y, h, 24), w - 28,
+                    "点按宝箱进入详情表格；每只宝箱独立标记，无总开关。", C_DIM, 24);
+}
+
+static void render_doc18_chest_detail(Xc2Fb *fb, const Xc2Spec *sp, int W,
+                                      const D18ChestRef *refs, int cluster_n) {
+    int px, py, pw, ph, x, y, w, h;
+    int body_h = d18_chest_detail_body_h(sp->doc_chest_sel_id, W);
+    doc18_detail_modal_rect(W, body_h, &px, &py, &pw, &ph);
+    fb_round_rect(fb, px, py, pw, ph, 20, C_PANEL, C18_POPUP_BD, 2);
+    fb_fill(fb, px + 20, py + 14, pw - 40, 4, C_GOLD);
+    char title[160], subtitle[512], line[512];
+    const char *nm = xm_entry_name(sp->doc_chest_sel_id);
+    snprintf(title, sizeof(title), "宝箱 %s", nm && nm[0] ? nm : "-");
+    int multi = cluster_n > 1;
+    int title_x = px + 32;
+    if (multi) {
+        doc18_detail_back_rect(px, py, &x, &y, &w, &h);
+        draw_button(fb, x, y, w, h, "‹ 返回集合", 0);
+        title_x = px + 316;
+    }
+    doc18_detail_close_rect(px, py, pw, &x, &y, &w, &h);
+    ui_chip(fb, x, y, w, h, "关闭", C_BTN, C_BTN_BD, C_TEXT, 26);
+    int title_max = (x - 16) - title_x;
+    tx_draw_clip(fb, title_x, py + 28, title_max > 80 ? title_max : 80, title, C_TEXT);
+    const char *mt = xm_map_title(sp->doc_chest_map);
+    int sel_idx = 0;
+    for (int i = 0; i < cluster_n && i < D18_MAX_CLUSTER_CHESTS; ++i)
+        if (refs[i].pid == sp->doc_chest_sel_pid && refs[i].entry_id == sp->doc_chest_sel_id) {
+            sel_idx = i;
+            break;
+        }
+    snprintf(subtitle, sizeof(subtitle), "当前第 %d / %d 个 · %s",
+             sel_idx + 1, cluster_n,
+             mt && mt[0] ? mt : "内置地图点位");
+    tx_draw_clip_px(fb, title_x, py + 66, title_max > 80 ? title_max : 80, subtitle, C_DIM, 26);
+
+    int open = (sp->doc_chest_open_bits & 1u) != 0;
+    int enabled = sp->doc_chest_mark_enabled != 0;
+    P4mPointDetail d;
+    int has = p4m_point_detail(sp->doc_chest_sel_id, &d) && d.kind == 2;
+    P4mPointItemView items[8];
+    int n_items = 0;
+    if (has) {
+        n_items = (int)d.item_count;
+        if (n_items > 8) n_items = 8;
+        for (int i = 0; i < n_items; ++i)
+            if (!p4m_point_item(&d, i, &items[i])) n_items = i;
+    }
+
+    int tx = px + 24, ty = py + 116, tw = pw - 48;
+    int rows_y = py + 164;
+    int c0, c1, c2, c3, c4, c5;
+    doc18_detail_cols(tx, tw, &c0, &c1, &c2, &c3, &c4, &c5);
+    char skbuf[512], wnbuf[256];
+    if (!has) {
+        snprintf(skbuf, sizeof(skbuf), "本地资料未收录");
+        snprintf(wnbuf, sizeof(wnbuf), "本地资料未收录");
+    } else {
+        if (!d.needs_present) snprintf(skbuf, sizeof(skbuf), "本地资料未收录");
+        else if (d.needs_len == 0 || !d.needs) snprintf(skbuf, sizeof(skbuf), "无");
+        else snprintf(skbuf, sizeof(skbuf), "%.*s", (int)d.needs_len, d.needs);
+        if (!d.when_present) snprintf(wnbuf, sizeof(wnbuf), "本地资料未收录");
+        else if (d.when_len == 0 || !d.when) snprintf(wnbuf, sizeof(wnbuf), "无");
+        else snprintf(wnbuf, sizeof(wnbuf), "%.*s", (int)d.when_len, d.when);
+    }
+    int rows_n = n_items > 0 ? n_items : 1;
+    int rh[8] = {0};
+    int sum = 0;
+    for (int i = 0; i < rows_n; ++i) {
+        if (n_items > 0) {
+            int nl = ui_wrap_count_px(items[i].name, c1 - c0 - 20, 26);
+            rh[i] = nl > 1 ? 82 : 56;
+        } else {
+            rh[i] = 56;
+        }
+        sum += rh[i];
+    }
+    int sl = ui_wrap_count_px(skbuf, c3 - c2 - 20, 26);
+    int wl = ui_wrap_count_px(wnbuf, c4 - c3 - 20, 26);
+    int need_h = sl * 30 + 24;
+    if (wl * 30 + 24 > need_h) need_h = wl * 30 + 24;
+    if (sum < body_h) {
+        int extra = body_h - sum;
+        for (int i = 0; i < rows_n; ++i)
+            rh[i] += extra / rows_n + (i < extra % rows_n ? 1 : 0);
+        sum = body_h;
+    }
+    fb_fill(fb, tx, ty, tw, 48, C18_HEAD_BG);
+    fb_fill(fb, tx, rows_y, tw, body_h, C18_TABLE_BG);
+    fb_fill(fb, tx, ty, tw, 2, C18_TABLE_BD);
+    fb_fill(fb, tx, ty + 48, tw, 2, C18_TABLE_BD);
+    fb_fill(fb, tx, rows_y + body_h - 2, tw, 2, C18_TABLE_BD);
+    fb_fill(fb, tx, ty, 2, 48 + body_h, C18_TABLE_BD);
+    fb_fill(fb, tx + tw - 2, ty, 2, 48 + body_h, C18_TABLE_BD);
+    fb_fill(fb, c1, ty, 2, 48 + body_h, C18_TABLE_BD);
+    fb_fill(fb, c2, ty, 2, 48 + body_h, C18_TABLE_BD);
+    fb_fill(fb, c3, ty, 2, 48 + body_h, C18_TABLE_BD);
+    fb_fill(fb, c4, ty, 2, 48 + body_h, C18_TABLE_BD);
+    tx_draw_px(fb, c0 + 10, small_text_y(ty, 48, 26), "掉落物", C_TEXT, 26);
+    tx_draw_center_px(fb, (c1 + c2) / 2, small_text_y(ty, 48, 26), c2 - c1 - 8,
+                      "数量", C_TEXT, 26);
+    tx_draw_px(fb, c2 + 10, small_text_y(ty, 48, 26), "场景技能等级要求", C_TEXT, 26);
+    tx_draw_px(fb, c3 + 10, small_text_y(ty, 48, 26), "出现条件", C_TEXT, 26);
+    tx_draw_center_px(fb, (c4 + c5) / 2, small_text_y(ty, 48, 26), c5 - c4 - 8,
+                      "标记打开", C_TEXT, 26);
+
+    int ry = rows_y;
+    for (int i = 0; i < rows_n; ++i) {
+        if (n_items > 0) {
+            int nl = ui_wrap_count_px(items[i].name, c1 - c0 - 20, 26);
+            if (nl <= 1)
+                tx_draw_px(fb, c0 + 10, small_text_y(ry, rh[i], 26), items[i].name, C_TEXT, 26);
+            else
+                ui_wrap_px(fb, c0 + 10, ry + 8, c1 - c0 - 20, 3, 30, items[i].name, C_TEXT, 26);
+            tx_draw_center_px(fb, (c1 + c2) / 2, small_text_y(ry, rh[i], 26), c2 - c1 - 8,
+                              items[i].qty ? items[i].qty : "", C_TEXT, 26);
+        } else {
+            tx_draw_px(fb, c0 + 10, small_text_y(ry, rh[i], 26), "无掉落物", C_DIM, 26);
+        }
+        if (i + 1 < rows_n) fb_fill(fb, tx, ry + rh[i] - 1, c2 - tx, 2, C18_ROW_BD);
+        ry += rh[i];
+    }
+    ui_wrap_px(fb, c2 + 10, rows_y + 12, c3 - c2 - 20, 14, 30, skbuf,
+               !has || !d.needs_present ? C_WARN : (d.needs_len == 0 ? C_DIM : C_TEXT), 26);
+    ui_wrap_px(fb, c3 + 10, rows_y + 12, c4 - c3 - 20, 14, 30, wnbuf,
+               !has || !d.when_present ? C_WARN : (d.when_len == 0 ? C_DIM : C_TEXT), 26);
+    int sw = 138, sh = 48;
+    ui_chip(fb, c4 + (c5 - c4 - sw) / 2, rows_y + (body_h - sh) / 2, sw, sh,
+            open ? "已打开" : "未打开", open ? C18_OPEN_BG : C18_RARE_BG,
+            open ? C18_OPEN_BD : C18_RARE_BD, open ? C18_OPEN_FG : C18_RARE_FG, 24);
+
+    doc18_detail_bottom_rect(px, py, pw, body_h, &x, &y, &w, &h);
+    fb_round_rect(fb, x, y, w, h, 12, 0xFF16263Bu, C18_TABLE_BD, 2);
+    if (!enabled)
+        snprintf(line, sizeof(line), "手动标记：不可用 · 点位/槽位未映射");
+    else
+        snprintf(line, sizeof(line), "手动标记：%s · %s", open ? "已打开" : "未打开",
+                 sp->manual_saved ? "已保存" : "保存中…");
+    tx_draw_clip_px(fb, x + 20, y + 16, w - 300, line, C_TEXT, 26);
+    tx_draw_clip_px(fb, x + 20, y + 56, w - 300,
+                    "仅本地，非游戏真实状态；只作用于整只宝箱", C_DIM, 24);
+    doc18_detail_mark_rect(px, py, pw, body_h, &x, &y, &w, &h);
+    draw_button_ext(fb, x, y, w, h, open ? "取消标记" : "标记打开", open ? 0 : 1, enabled);
+}
+
+static void render_doc18_chest_popup(Xc2Fb *fb, const Xc2Spec *sp) {
+    if (sp->doc_chest_kind == 0) return;
+    int W = xc2_ui_width(sp);
+    fb_fill(fb, 0, 88, W, 992, C18_OVERLAY);
+    D18ChestRef refs[D18_MAX_CLUSTER_CHESTS];
+    int n = d18_chest_cluster(sp->doc_chest_map, sp->doc_chest_cx, sp->doc_chest_cy,
+                              refs, D18_MAX_CLUSTER_CHESTS);
+    if (sp->doc_chest_kind == 1 && n >= 2) {
+        if (n > 5) n = 5;
+        render_doc18_chest_collection(fb, sp, W, refs, n);
+    } else {
+        render_doc18_chest_detail(fb, sp, W, refs, n);
+    }
+}
+
+/* --------------------------------------------------------------------------------------------- */
+/* P4.18 Phase 1 docs map hub: category -> region -> maps -> map markers -> popup.
+ * These pages only read the frozen offline P1 map tables and the visible docs
+ * index.  They never read player position or mutate map filter state. */
+static const char *ui_bucket_label(int bucket) {
+    switch (bucket) {
+        case 2: return "敌人";
+        case 3: return "宝箱";
+        case 4: return "采集点";
+        case 5: return "NPC";
+        case 9: return "打捞点";
+        default: return "资料";
+    }
+}
+
+static int ui_bucket_cat_index(int bucket) {
+    switch (bucket) {
+        case 2: return 0;
+        case 5: return 1;
+        case 4: return 2;
+        case 3: return 3;
+        case 9: return 4;
+        default: return -1;
+    }
+}
+
+static int ui_raw_field(const char *raw, const char *key, char *out, size_t cap) {
+    size_t kl;
+    if (!out || !cap) return 0;
+    out[0] = 0;
+    if (!raw || !key) return 0;
+    kl = strlen(key);
+    const char *p = raw;
+    while (*p) {
+        const char *e = p;
+        while (*e && *e != '\n' && *e != '\r') ++e;
+        if ((size_t)(e - p) > kl + 3 && memcmp(p, key, kl) == 0 &&
+            (unsigned char)p[kl] == 0xE3 && (unsigned char)p[kl + 1] == 0x80 &&
+            (unsigned char)p[kl + 2] == 0x80) {
+            const char *v = p + kl + 3;
+            size_t n = (size_t)(e - v);
+            while (n > 0 && (v[n - 1] == ' ' || v[n - 1] == '\t')) --n;
+            if (n >= cap) n = cap - 1;
+            memcpy(out, v, n);
+            out[n] = 0;
+            return 1;
+        }
+        if (!*e) break;
+        p = e;
+        while (*p == '\r' || *p == '\n') ++p;
+    }
+    return 0;
+}
+
+static void ui_rarity_colors(const char *rarity, uint32_t *fill, uint32_t *border, uint32_t *fg) {
+    if (rarity && strcmp(rarity, "史诗") == 0) {
+        *fill = 0xFF392A52u; *border = 0xFFB18CE8u; *fg = 0xFFE2C6FFu;
+    } else if (rarity && strcmp(rarity, "稀有") == 0) {
+        *fill = 0xFF17395Bu; *border = 0xFF5AA9F0u; *fg = 0xFF9DD4FFu;
+    } else {
+        *fill = 0xFF26384Au; *border = 0xFF6B8095u; *fg = 0xFFC4D2E0u;
+    }
+}
+
+static void ui_doc18_step_bar(Xc2Fb *fb, int W, int active) {
+    static const char *labels[4] = {"① 地区", "② 地图 / 楼层", "③ 地图与标点", "④ 点位详情"};
+    int gap = 8, y = 94, h = 42;
+    int w = (W - 48 - gap * 3) / 4;
+    for (int i = 0; i < 4; ++i) {
+        int x = 24 + i * (w + gap);
+        uint32_t fill = i == active ? C_ACTIVE_BG : (i < active ? 0xFF16352Fu : C_PANEL);
+        uint32_t bd = i == active ? C_ACTIVE_BD : (i < active ? 0xFF4E8B80u : C_LINE);
+        uint32_t fg = i == active ? C_GOLD : (i < active ? C_OK : C_DIM);
+        fb_round_rect(fb, x, y, w, h, 8, fill, bd, 2);
+        tx_draw_center_px(fb, x + w / 2, small_text_y(y, h, 22), w - 8, labels[i], fg, 22);
+    }
+}
+
+static void ui_doc18_map_header(Xc2Fb *fb, const Xc2Spec *sp, int active,
+                                const char *back, const char *title, const char *meta,
+                                const char *subtitle) {
+    int W = xc2_ui_width(sp);
+    int x, y, w, h;
+    ui_doc18_step_bar(fb, W, active);
+    doc18_map_back_rect(&x, &y, &w, &h);
+    draw_button(fb, x, y, w, h, back, 0);
+    tx_draw_clip_px(fb, 230, 158, W - 500, title, C_TEXT, 28);
+    tx_draw_clip_px(fb, W - 470, 166, 446, meta, C_DIM, 21);
+    if (subtitle && subtitle[0])
+        tx_draw_clip_px(fb, 24, 208, W - 48, subtitle, C_DIM, 20);
+    (void)h; (void)y;
+}
+
+static void ui_doc18_region_picker(Xc2Fb *fb, const Xc2Spec *sp, int bucket) {
+    int W = xc2_ui_width(sp);
+    char title[128], meta[160], sub[256], buf[96];
+    int groups[64];
+    int ng = d18_region_visible_groups(bucket, groups, 64);
+    snprintf(title, sizeof(title), "第 1 层 · %s · 地区选择", ui_bucket_label(bucket));
+    snprintf(meta, sizeof(meta), "%d 个地区 · %d 条资料", ng, p4d_bucket_total(bucket));
+    snprintf(sub, sizeof(sub), "本页只列有%s地图数据的地区；点击后只显示该地区的%s地图。",
+             ui_bucket_label(bucket), ui_bucket_label(bucket));
+    ui_doc18_map_header(fb, sp, 0, sp->doc_map_mode ? "‹ 返回资料" : "‹ 资料首页", title, meta, sub);
+    if (p4d_state() != 1 || ng == 0) {
+        tx_draw_center(fb, W / 2, 430, W - 160,
+                       p4d_state() != 1 ? "本地资料索引不可用" : "该类别暂无可进入地图的地区", C_WARN);
+        return;
+    }
+    int start = sp->doc_area_off;
+    if (start < 0 || start >= ng) start = 0;
+    for (int i = 0; i < 12; ++i) {
+        int vi = start + i;
+        if (vi >= ng) break;
+        int g = groups[vi];
+        int x, y, w, h;
+        doc18_map_region_tile(i, W, &x, &y, &w, &h);
+        int target_here = sp->doc_target_id > 0 &&
+                          d18_entry_area_group(sp->doc_target_id) == g;
+        fb_round_rect(fb, x, y, w, h, 14, C_PANEL2, target_here ? C_GOLD : C_LINE, target_here ? 3 : 2);
+        tx_draw_clip_px(fb, x + 18, y + 14, w - 36, p4d_area_group_name(bucket, g), C_TEXT, 27);
+        snprintf(buf, sizeof(buf), "%d 条", p4d_area_group_total(bucket, g));
+        tx_draw_px(fb, x + 18, y + 64, buf, C_GOLD, 34);
+        tx_draw_clip_px(fb, x + w - 176, y + 110, 164, "进入地图列表 ›", C_DIM, 20);
+    }
+    int x, y, w, h;
+    doc18_map_region_pager(1, W, &x, &y, &w, &h);
+    draw_button_ext(fb, x, y, w, h, "‹ 上一页", 0, start > 0);
+    doc18_map_region_pager(0, W, &x, &y, &w, &h);
+    draw_button_ext(fb, x, y, w, h, "下一页 ›", 0, start + 12 < ng);
+    int pages = (ng + 11) / 12;
+    int page = start / 12 + 1;
+    snprintf(buf, sizeof(buf), "第 %d / %d 页 · 共 %d 个地区", page, pages, ng);
+    tx_draw_center(fb, W / 2, 906, 460, buf, C_TEXT);
+    tx_draw_clip(fb, 24, 1018, W - 48,
+                 "三个入口同构：宝箱 / 采集点 / 打捞点均先进入地区选择；本页不显示标点列表。", C_DIM);
+}
+
+static void ui_doc18_map_list(Xc2Fb *fb, const Xc2Spec *sp, int bucket) {
+    int W = xc2_ui_width(sp);
+    char title[192], meta[160], sub[256], buf[96], label[64], other_label[96];
+    int maps[128], points[128], entries[128];
+    int ed = sp->doc_map_ed ? 1 : 0;
+    int count = d18_maps_for_region(bucket, sp->doc_area, ed, maps, points, entries, 128);
+    int count0 = d18_maps_for_region(bucket, sp->doc_area, 0, 0, 0, 0, 0);
+    int count1 = d18_maps_for_region(bucket, sp->doc_area, 1, 0, 0, 0, 0);
+    const char *area = p4d_area_group_name(bucket, sp->doc_area);
+    snprintf(title, sizeof(title), "第 2 层 · %s · %s · 地图列表", ui_bucket_label(bucket), area);
+    snprintf(meta, sizeof(meta), "只列有%s标点的地图", ui_bucket_label(bucket));
+    snprintf(sub, sizeof(sub), "当前地区：%s。范围为高亮项；每张卡片显示地图名、楼层与%s标点摘要。",
+             area, ui_bucket_label(bucket));
+    ui_doc18_map_header(fb, sp, 1, "‹ 地区选择", title, meta, sub);
+    int x, y, w, h;
+    tx_draw_px(fb, 24, 248, "资料范围：", C_DIM, 21);
+    int counts[2] = {count0, count1};
+    for (int i = 0; i < 2; ++i) {
+        doc18_map_range_rect(i, &x, &y, &w, &h);
+        snprintf(label, sizeof(label), "%s %d", i == 0 ? "本体" : "伊拉", counts[i]);
+        draw_button_ext(fb, x, y, w, h, label, sp->doc_map_ed == i, 1);
+    }
+    if (count == 0) {
+        fb_round_rect(fb, 24, 300, W - 48, 250, 14, C_PANEL, C_LINE, 2);
+        snprintf(label, sizeof(label), "该范围暂无%s地图", ui_bucket_label(bucket));
+        tx_draw_center(fb, W / 2, 360, W - 160, label, C_TEXT);
+        tx_draw_center(fb, W / 2, 408, W - 160,
+                       "不自动换范围；可切回另一范围或返回地区选择。", C_DIM);
+        int other = 1 - ed;
+        if (counts[other] > 0) {
+            doc18_map_empty_switch_rect(W, &x, &y, &w, &h);
+            snprintf(other_label, sizeof(other_label), "切回%s %d 张",
+                     other == 0 ? "本体" : "伊拉", counts[other]);
+            draw_button_ext(fb, x, y, w, h, other_label, 1, 1);
+        }
+        tx_draw_clip(fb, 24, 970, W - 48, "空状态只提供返回/切回范围，不创建假地图。", C_DIM);
+        return;
+    }
+    int start = sp->doc_map_off;
+    if (start < 0) start = 0;
+    if (start >= count) start = ((count - 1) / 6) * 6;
+    start = (start / 6) * 6;
+    for (int i = 0; i < 6; ++i) {
+        int mi = start + i;
+        if (mi >= count) break;
+        int map = maps[mi];
+        doc18_map_card_rect(i, W, &x, &y, &w, &h);
+        int target_here = sp->doc_target_id > 0 && d18_map_has_target(map, sp->doc_target_id);
+        fb_round_rect(fb, x, y, w, h, 14, C_PANEL2, target_here ? C_GOLD : C_LINE, target_here ? 3 : 2);
+        tx_draw_clip_px(fb, x + 18, y + 14, w - 180, xm_map_title(map), C_TEXT, 26);
+        int floor = xm_map_floor(map) + 1;
+        int floors = xm_region_map_count(xm_map_edition(map), xm_map_region(map));
+        snprintf(buf, sizeof(buf), "楼层 %d/%d", floor, floors);
+        tx_draw_px(fb, x + w - 154, y + 16, buf, C_GOLD, 20);
+        snprintf(buf, sizeof(buf), "地图 %s · %s", xm_map_key(map),
+                 xm_map_edition(map) ? "伊拉" : "本体");
+        tx_draw_clip_px(fb, x + 18, y + 50, w - 36, buf, C_DIM, 18);
+        snprintf(buf, sizeof(buf), "标点 %d 个 · 资料 %d 条", points[mi], entries[mi]);
+        tx_draw_clip_px(fb, x + 18, y + 88, w - 220, buf, C_TEXT, 21);
+        if (target_here)
+            tx_draw_clip_px(fb, x + 18, y + h - 42, 150, "含目标资料", C_GOLD, 18);
+        int bx, by, bw, bh;
+        bx = x + w - 190; by = y + h - 60; bw = 170; bh = 42;
+        draw_button_ext(fb, bx, by, bw, bh, "进入地图 ›", 0, 1);
+    }
+    doc18_map_list_pager(1, W, &x, &y, &w, &h);
+    draw_button_ext(fb, x, y, w, h, "‹ 上一页", 0, start > 0);
+    doc18_map_list_pager(0, W, &x, &y, &w, &h);
+    draw_button_ext(fb, x, y, w, h, "下一页 ›", 0, start + 6 < count);
+    int pages = (count + 5) / 6;
+    snprintf(buf, sizeof(buf), "第 %d / %d 页 · %s共 %d 张地图", start / 6 + 1, pages,
+             ed == 0 ? "本体" : "伊拉", count);
+    tx_draw_center(fb, W / 2, 870, 620, buf, C_TEXT);
+    tx_draw_clip(fb, 24, 938, W - 48,
+                 "楼层 = 地区内的地图序位，在第二层选定；第三层只显示所选地图/楼层与当前类别标点。", C_DIM);
+    tx_draw_clip(fb, 24, 976, W - 48,
+                 "只列该类别有点位的该地区地图；不在此层显示资料列表，也不混入其他地区。", C_DIM);
+}
+
+static void ui_doc18_map_view(Xc2Fb *fb, const Xc2Spec *sp, int bucket) {
+    int W = xc2_ui_width(sp);
+    char title[256], meta[160], sub[256], buf[160];
+    int map = sp->doc_map;
+    int mw = map >= 0 ? xm_map_width(map) : 0;
+    int mh = map >= 0 ? xm_map_height(map) : 0;
+    int md = map >= 0 ? xm_map_edition(map) : 0;
+    int map_ok = map >= 0 && mw > 0 && mh > 0;
+    int marker_count = 0;
+    int marker_cat = ui_bucket_cat_index(bucket);
+    int px, py, pw, ph;
+    doc18_map_panel_rect(W, &px, &py, &pw, &ph);
+    int cx, cy, cw, ch;
+    if (map_ok) {
+        d18_map_content_rect(map, px + 8, py + 8, pw - 16, ph - 16, &cx, &cy, &cw, &ch);
+        int n = xm_map_point_count(map, 0);
+        for (int i = 0; i < n; ++i) {
+            Xc2PointInfo p;
+            if (!xm_map_point_filtered(map, 0, i, &p)) continue;
+            int ids[64];
+            if (d18_map_point_doc_entries(map, p.pid, bucket, sp->doc_area, ids, 64) > 0)
+                ++marker_count;
+        }
+    }
+    snprintf(title, sizeof(title), "第 3 层 · %s · %s",
+             ui_bucket_label(bucket), map_ok ? xm_map_title(map) : "地图不存在");
+    snprintf(meta, sizeof(meta), "楼层 %d/%d · 标点 %d 个",
+             map_ok ? xm_map_floor(map) + 1 : 0,
+             map_ok ? xm_region_map_count(md, xm_map_region(map)) : 0,
+             marker_count);
+    snprintf(sub, sizeof(sub), "当前类别：%s。只绘制本类别标点；点标点打开纯资料弹窗。",
+             ui_bucket_label(bucket));
+    ui_doc18_map_header(fb, sp, 2, "‹ 地图列表", title, meta, sub);
+    fb_round_rect(fb, px, py, pw, ph, 18, 0xFF0E1C2Cu, 0xFF3C5978u, 2);
+    if (!map_ok) {
+        tx_draw_center(fb, W / 2, py + ph / 2, W - 200, "地图不存在", C_WARN);
+    } else {
+        P4mImageView iv;
+        int bst = p4m_get_map(xm_map_key(map), mw, mh, &iv);
+        if (bst == P4M_OK) {
+            int dx0 = cx + (int)((double)iv.roi_x / (double)iv.source_w * (double)cw + 0.5);
+            int dy0 = cy + (int)((double)iv.roi_y / (double)iv.source_h * (double)ch + 0.5);
+            int dx1 = cx + (int)(((double)iv.roi_x + (double)iv.roi_w) /
+                                 (double)iv.source_w * (double)cw + 0.5);
+            int dy1 = cy + (int)(((double)iv.roi_y + (double)iv.roi_h) /
+                                 (double)iv.source_h * (double)ch + 0.5);
+            if (dx1 > dx0 && dy1 > dy0)
+                fb_draw_rgba(fb, dx0, dy0, dx1 - dx0, dy1 - dy0, iv.rgba, iv.image_w, iv.image_h);
+        } else {
+            fb_fill(fb, cx, cy, cw, ch, 0xFF142438u);
+            for (int k = 1; k < 8; ++k) {
+                fb_fill(fb, cx, cy + ch * k / 8, cw, 1, 0x332E567Eu);
+                fb_fill(fb, cx + cw * k / 8, cy, 1, ch, 0x332E567Eu);
+            }
+            tx_draw_center_px(fb, cx + cw / 2, cy + 18, cw - 20, "内置底图不可用 · 仅显示离线坐标", C_WARN, 20);
+        }
+        int n = xm_map_point_count(map, 0);
+        for (int i = 0; i < n; ++i) {
+            Xc2PointInfo p;
+            if (!xm_map_point_filtered(map, 0, i, &p)) continue;
+            int ids[64];
+            int cnt = d18_map_point_doc_entries(map, p.pid, bucket, sp->doc_area, ids, 64);
+            if (cnt <= 0) continue;
+            int sx = cx + (int)(p.x / 100.0f * (float)cw + 0.5f);
+            int sy = cy + (int)(p.y / 100.0f * (float)ch + 0.5f);
+            int target = 0;
+            if (sp->doc_target_id > 0) {
+                for (int k = 0; k < cnt; ++k)
+                    if (ids[k] == sp->doc_target_id) { target = 1; break; }
+            }
+            if (target) {
+                fb_circle(fb, sx, sy, 27, 0x55000000u);
+                fb_ring(fb, sx, sy, 25, 5, 0xCCF2D78Au);
+            }
+            fb_circle(fb, sx, sy, 19, 0xCC07111Fu);
+            fb_circle(fb, sx, sy, 15, marker_cat >= 0 ? cat_color(marker_cat) : C_DIM);
+            fb_ring(fb, sx, sy, 15, 2, 0xAA0A1424u);
+            if (cnt > 1) {
+                fb_circle(fb, sx + 15, sy - 15, 11, 0xFF07111Fu);
+                snprintf(buf, sizeof(buf), "%d", cnt);
+                tx_draw_center_px(fb, sx + 15, sy - 24, 20, buf, C_TEXT, 16);
+            }
+            (void)buf;
+        }
+        tx_draw_clip_px(fb, cx + 10, cy + 10, cw - 20, "内置离线底图 · 离线只读", C_DIM, 18);
+    }
+    int x, y, w, h;
+    doc18_map_view_back_ctrl(&x, &y, &w, &h);
+    draw_button(fb, x, y, w, h, "‹ 地图列表", 0);
+    doc18_map_change_ctrl(W, &x, &y, &w, &h);
+    draw_button(fb, x, y, w, h, "更换地图 / 楼层", 1);
+    int midx = 288, midw = W - 604;
+    fb_round_rect(fb, midx, 898, midw, 64, 12, C_PANEL2, C_LINE, 2);
+    if (map_ok)
+        snprintf(buf, sizeof(buf), "当前：%s · 楼层 %d/%d", xm_map_title(map),
+                 xm_map_floor(map) + 1, xm_region_map_count(md, xm_map_region(map)));
+    else
+        snprintf(buf, sizeof(buf), "当前：地图不存在");
+    tx_draw_center_px(fb, midx + midw / 2, small_text_y(898, 64, 22), midw - 16, buf, C_TEXT, 22);
+    if (map_ok && marker_count == 0)
+        tx_draw_center(fb, W / 2, py + ph - 66, W - 140, "这张地图暂无当前类别标点", C_WARN);
+    tx_draw_clip(fb, 24, 994, W - 48,
+                 "点标点打开资料弹窗；回地图保留原楼层。楼层在第二层选择，更换地图/楼层回地图列表。", C_DIM);
+    tx_draw_clip(fb, 24, 1028, W - 48,
+                 "不显示玩家位置、不自动传送、不读取运行时坐标；地图标点来自冻结离线表。", C_DIM);
+}
+
+static const int kDocSalvagePct2[2] = {12, 88};
+static const int kDocSalvagePct4[4] = {10, 26, 8, 56};
+static const int kDocSalvagePct6[6] = {7, 9, 11, 21, 8, 44};
+static const char *const kDocSalvageTitles2[2] = {"概率", "名称"};
+static const char *const kDocSalvageTitles4[4] = {
+    "概率", "必出道具", "数量", "额外道具（概率）"
+};
+static const char *const kDocSalvageTitles6[6] = {
+    "概率", "宝箱类型", "金币", "必出道具", "数量", "额外道具（概率）"
+};
+
+static const int *ui_doc18_salvage_pcts(int cols) {
+    if (cols == 2) return kDocSalvagePct2;
+    if (cols == 4) return kDocSalvagePct4;
+    if (cols == 6) return kDocSalvagePct6;
+    return 0;
+}
+
+static const char *const *ui_doc18_salvage_titles(int cols) {
+    if (cols == 2) return kDocSalvageTitles2;
+    if (cols == 4) return kDocSalvageTitles4;
+    if (cols == 6) return kDocSalvageTitles6;
+    return 0;
+}
+
+static void ui_doc18_salvage_span(int tw, int cols, int col, int *off, int *width) {
+    const int *pct = ui_doc18_salvage_pcts(cols);
+    int acc = 0;
+    if (!pct || col < 0 || col >= cols || tw <= 0) {
+        if (off) *off = 0;
+        if (width) *width = 0;
+        return;
+    }
+    for (int i = 0; i < col; ++i) acc += pct[i];
+    int a = tw * acc / 100;
+    int b = tw * (acc + pct[col]) / 100;
+    if (off) *off = a;
+    if (width) *width = b - a;
+}
+
+static void ui_doc18_point_shell(Xc2Fb *fb, int px, int py, int pw, int ph, int multi,
+                                 const char *title, const char *subtitle,
+                                 uint32_t title_color) {
+    fb_round_rect(fb, px, py, pw, ph, 20, C_PANEL, C18_POPUP_BD, 2);
+    fb_fill(fb, px + 20, py + 14, pw - 40, 4, C_GOLD);
+    int title_x = px + 32;
+    int x, y, w, h;
+    if (multi) {
+        doc18_detail_back_rect(px, py, &x, &y, &w, &h);
+        draw_button(fb, x, y, w, h, "‹ 返回集合", 0);
+        title_x = px + 316;
+    }
+    doc18_detail_close_rect(px, py, pw, &x, &y, &w, &h);
+    ui_chip(fb, x, y, w, h, "关闭", C_BTN, C_BTN_BD, C_TEXT, 26);
+    int title_max = (x - 16) - title_x;
+    if (title_max < 80) title_max = 80;
+    tx_draw_clip_px(fb, title_x, py + 28, title_max, title ? title : "",
+                    title_color, 30);
+    tx_draw_clip_px(fb, title_x, py + 68, title_max, subtitle ? subtitle : "",
+                    C_DIM, 24);
+}
+
+static void ui_doc18_collect_full(Xc2Fb *fb, const Xc2Spec *sp, int W,
+                                  int entry_id, int total_n) {
+    int px, py, pw, ph;
+    doc18_full_modal_rect(W, DOC18_COLLECT_FULL_H, &px, &py, &pw, &ph);
+    char short_label[96], title[192], subtitle[300];
+    p415_collect_label(entry_id, short_label, sizeof(short_label));
+    const char *nm = short_label[0] ? short_label : xm_entry_name(entry_id);
+    snprintf(title, sizeof(title), "采集点　%s", nm && nm[0] ? nm : "-");
+    int map = sp->doc_point_map;
+    const char *mt = map >= 0 ? xm_map_title(map) : "";
+    if (!mt || !mt[0]) mt = "内置地图";
+    const char *rn = map >= 0 ? xm_region_name(xm_map_edition(map), xm_map_region(map)) : "";
+    snprintf(subtitle, sizeof(subtitle), "%s%s%s · 横向九列固定表格",
+             mt, rn && rn[0] ? " · " : "", rn ? rn : "");
+    ui_doc18_point_shell(fb, px, py, pw, ph, total_n > 1, title, subtitle,
+                         C_P415_COLLECT_TITLE);
+
+    P4mPointDetail d;
+    int items = 0;
+    if (p4m_point_detail(entry_id, &d) && d.kind == 1) items = d.item_count;
+    int rows = (items + P415_TABLE_PAIRS - 1) / P415_TABLE_PAIRS;
+    if (rows < 1) rows = 1;
+    P415Section sec;
+    memset(&sec, 0, sizeof(sec));
+    sec.kind = P415_SECTION_COLLECT;
+    sec.entry_id = entry_id;
+    sec.pid = sp->doc_point_pid;
+    sec.category = 2;
+    sec.rows = rows;
+    P415Summary sum;
+    memset(&sum, 0, sizeof(sum));
+    sum.collect = 1;
+    sum.total_entries = 1;
+    sum.points = 1;
+    sum.collect_rows = rows;
+    P415Metrics met;
+    p415_metrics(W, &sum, &met);
+    met.popup_w = pw;
+    met.table_w = pw - 2 * met.pad_x;
+    int tx = px + met.pad_x;
+    int y = py + 116;
+    popup_draw_collect(fb, &met, tx, &y, &sec, py + 112, py + ph - 80);
+    tx_draw_clip_px(fb, px + 32, py + ph - 52, pw - 64,
+                    "掉落物与素材已全部显示；关闭返回地图并保留当前楼层与目标高亮。",
+                    C_DIM, 22);
+}
+
+static void ui_doc18_salvage_full(Xc2Fb *fb, const Xc2Spec *sp, int W,
+                                  int entry_id, int total_n) {
+    int px, py, pw, ph;
+    doc18_full_modal_rect(W, DOC18_SALVAGE_FULL_H, &px, &py, &pw, &ph);
+    const char *nm = xm_entry_name(entry_id);
+    char title[192], subtitle[300];
+    snprintf(title, sizeof(title), "打捞点　%s", nm && nm[0] ? nm : "-");
+    int map = sp->doc_point_map;
+    const char *mt = map >= 0 ? xm_map_title(map) : "";
+    if (!mt || !mt[0]) mt = "内置地图";
+    const char *rn = map >= 0 ? xm_region_name(xm_map_edition(map), xm_map_region(map)) : "";
+    snprintf(subtitle, sizeof(subtitle), "%s%s%s", mt,
+             rn && rn[0] ? " · " : "", rn ? rn : "");
+    ui_doc18_point_shell(fb, px, py, pw, ph, total_n > 1, title, subtitle,
+                         C_P415_CHEST_TITLE);
+    if (p4d_salvage_state() != 1) {
+        tx_draw_center_px(fb, W / 2, py + ph / 2 - 18, pw - 120,
+                          "本地打捞点表格资源不可用", C_WARN, 30);
+        return;
+    }
+    int pages = p4d_salvage_page_count(entry_id);
+    if (pages <= 0) {
+        tx_draw_center_px(fb, W / 2, py + ph / 2 - 18, pw - 120,
+                          "该打捞点源资料未收录掉落/物品表格", C_WARN, 30);
+        return;
+    }
+    int page_i = sp->doc_point_off;
+    if (page_i < 0) page_i = 0;
+    if (page_i >= pages) page_i = pages - 1;
+    P4dSalvagePage page;
+    memset(&page, 0, sizeof(page));
+    if (!p4d_salvage_page(entry_id, page_i, &page)) {
+        tx_draw_center_px(fb, W / 2, py + ph / 2 - 18, pw - 120,
+                          "打捞点表格读取失败", C_WARN, 30);
+        return;
+    }
+    const char *weather = page.weather && page.weather[0] ? page.weather : "未标注";
+    const char *keys = page.keys && page.keys[0] ? page.keys : "-";
+    const char *bottle = page.bottle && page.bottle[0] ? page.bottle : "-";
+    char ctx[700];
+    snprintf(ctx, sizeof(ctx), "条件：%s　按键：%s　气瓶：%s", weather, keys, bottle);
+    int x = px + 32, tw = pw - 64;
+    int y = py + 112;
+    tx_draw_clip_px(fb, x, y, tw, ctx, C_P415_SUB, 24);
+    y += 34;
+    tx_draw_clip_px(fb, x, y, tw, page.title && page.title[0] ? page.title : "掉落/物品表格",
+                    C_GOLD, 28);
+    y += 36;
+    int table_y = y;
+    int avail = (py + ph - 90) - table_y;
+    if (avail < 80) avail = 80;
+    int rows_n = page.rows > 64 ? 64 : page.rows;
+    int cols = page.cols;
+    const int *pct = ui_doc18_salvage_pcts(cols);
+    const char *const *titles = ui_doc18_salvage_titles(cols);
+    if (!pct || !titles) return;
+
+    int font = 18, line_h = 22, pad_y = 5, head_h = 38;
+    int row_h[64], row_lines[64], total = 0;
+    for (;;) {
+        total = head_h;
+        for (int r = 0; r < rows_n; ++r) {
+            int lines = 1;
+            for (int c = 0; c < cols; ++c) {
+                int off = 0, cw = 0;
+                ui_doc18_salvage_span(tw, cols, c, &off, &cw);
+                const char *text = p4d_salvage_cell(&page, r, c);
+                int n = ui_wrap_px(0, 0, 0, cw - 16, 64, line_h,
+                                   text, 0, font);
+                if (n > lines) lines = n;
+            }
+            row_lines[r] = lines;
+            row_h[r] = lines * line_h + 2 * pad_y;
+            total += row_h[r];
+        }
+        if (total <= avail || font <= 12) break;
+        font -= 2;
+        line_h = font + 4;
+        pad_y = font >= 16 ? 5 : 3;
+        head_h = font + 20;
+    }
+    fb_fill(fb, x, table_y, tw, head_h, C_P415_TABLE_HEAD);
+    if (total > head_h) fb_fill(fb, x, table_y + head_h, tw, total - head_h, C_P415_TABLE_BG);
+    for (int c = 0; c < cols; ++c) {
+        int off = 0, cw = 0;
+        ui_doc18_salvage_span(tw, cols, c, &off, &cw);
+        popup_text_at(fb, x + off, table_y, cw, head_h, titles[c],
+                      C_P415_TEXT, font + 2, 1, 9, 0);
+    }
+    for (int c = 1; c < cols; ++c) {
+        int off = 0, cw = 0;
+        ui_doc18_salvage_span(tw, cols, c, &off, &cw);
+        fb_line(fb, x + off, table_y, x + off, table_y + total - 1, 1,
+                C_P415_TABLE_GRID);
+    }
+    fb_line(fb, x, table_y, x + tw - 1, table_y, 1, C_P415_TABLE_BORDER);
+    fb_line(fb, x, table_y + total - 1, x + tw - 1, table_y + total - 1, 1,
+            C_P415_TABLE_BORDER);
+    fb_line(fb, x, table_y, x, table_y + total - 1, 1, C_P415_TABLE_BORDER);
+    fb_line(fb, x + tw - 1, table_y, x + tw - 1, table_y + total - 1, 1,
+            C_P415_TABLE_BORDER);
+    fb_line(fb, x, table_y + head_h, x + tw - 1, table_y + head_h, 1,
+            C_P415_TABLE_GRID);
+    int ry = table_y + head_h;
+    for (int r = 0; r < rows_n; ++r) {
+        for (int c = 0; c < cols; ++c) {
+            int off = 0, cw = 0;
+            ui_doc18_salvage_span(tw, cols, c, &off, &cw);
+            const char *text = p4d_salvage_cell(&page, r, c);
+            if (text && text[0])
+                ui_wrap_px(fb, x + off + 8, ry + pad_y, cw - 16, row_lines[r],
+                           line_h, text, C_P415_TEXT, font);
+        }
+        if (r + 1 < rows_n)
+            fb_line(fb, x, ry + row_h[r], x + tw - 1, ry + row_h[r], 1,
+                    C_P415_TABLE_GRID);
+        ry += row_h[r];
+    }
+    int bx, by, bw, bh;
+    doc18_full_prev_rect(px, py, pw, ph, &bx, &by, &bw, &bh);
+    ui_chip(fb, bx, by, bw, bh, "‹ 上一页",
+            page_i > 0 ? C_BTN : C_PANEL, page_i > 0 ? C_BTN_BD : C_LINE,
+            page_i > 0 ? C_TEXT : 0xFF6E7F96u, 24);
+    int prev_x = bx;
+    doc18_full_next_rect(px, py, pw, ph, &bx, &by, &bw, &bh);
+    ui_chip(fb, bx, by, bw, bh, "下一页 ›",
+            page_i + 1 < pages ? C_BTN : C_PANEL,
+            page_i + 1 < pages ? C_BTN_BD : C_LINE,
+            page_i + 1 < pages ? C_TEXT : 0xFF6E7F96u, 24);
+    char pagebuf[80];
+    snprintf(pagebuf, sizeof(pagebuf), "第 %d / %d 页", page_i + 1, pages);
+    int left = px + 32, right = prev_x - 24;
+    if (right > left + 160)
+        tx_draw_center_px(fb, (left + right) / 2, py + ph - 58, right - left,
+                          pagebuf, C_P415_SUB, 24);
+}
+
+static void ui_doc18_point_popup(Xc2Fb *fb, const Xc2Spec *sp, int bucket) {
+    int map = sp->doc_point_map, pid = sp->doc_point_pid;
+    int ids[64];
+    int total_n = map >= 0 && pid >= 0 ? d18_map_point_doc_entries(map, pid, bucket, sp->doc_area, ids, 64) : 0;
+    if (total_n <= 0) return;
+    int W = xc2_ui_width(sp);
+    fb_fill(fb, 0, 88, W, 992, 0xCC060C16u);
+    if (sp->doc_point_kind == 2 && (bucket == 4 || bucket == 9)) {
+        if (bucket == 4)
+            ui_doc18_collect_full(fb, sp, W, sp->doc_target_id, total_n);
+        else
+            ui_doc18_salvage_full(fb, sp, W, sp->doc_target_id, total_n);
+        return;
+    }
+    int n = total_n;
+    if (n > 7) n = 7;
+    int px, py, pw, ph;
+    doc18_point_modal_rect(W, n, &px, &py, &pw, &ph);
+    fb_round_rect(fb, px, py, pw, ph, 20, C_PANEL, C18_POPUP_BD, 3);
+    fb_fill(fb, px + 20, py + 14, pw - 40, 4, C_GOLD);
+    char title[128], sub[256], buf[128];
+    snprintf(title, sizeof(title), "点位资料 · %d 条", n);
+    tx_draw(fb, px + 32, py + 28, title, C_TEXT);
+    const char *mt = map >= 0 ? xm_map_title(map) : "";
+    snprintf(sub, sizeof(sub), "%s · %s", mt && mt[0] ? mt : "内置地图", ui_bucket_label(bucket));
+    tx_draw_clip_px(fb, px + 32, py + 68, pw - 180, sub, C_DIM, 24);
+    int x, y, w, h;
+    doc18_point_close_rect(px, py, pw, &x, &y, &w, &h);
+    draw_button(fb, x, y, w, h, "×", 0);
+    for (int i = 0; i < n; ++i) {
+        doc18_point_row_rect_w(px, py, pw, i, &x, &y, &w, &h);
+        fb_round_rect(fb, x, y, w, h, 10, C_PANEL2, C_LINE, 1);
+        snprintf(buf, sizeof(buf), "%d", i + 1);
+        tx_draw(fb, x + 18, y + 16, buf, C_GOLD);
+        tx_draw_clip(fb, x + 60, y + 16, w - 230, xm_entry_name(ids[i]), C_TEXT);
+        tx_draw(fb, x + w - 150, y + 18,
+                (bucket == 4 || bucket == 9) ? "打开 ›" : "查看资料 ›", C_GOLD);
+    }
+    tx_draw_clip(fb, px + 24, py + ph - 52, pw - 48,
+                 (bucket == 4 || bucket == 9)
+                     ? "点条目直接打开完整内容；关闭返回原地图并保留楼层。"
+                     : "点条目进入完整资料；关闭返回原地图并保留楼层。", C_DIM);
+}
+
+static void ui_doc18_map_flow(Xc2Fb *fb, const Xc2Spec *sp) {
+    int b = sp->doc_bucket;
+    if (p4d_state() != 1) {
+        int W = xc2_ui_width(sp);
+        ui_doc18_step_bar(fb, W, 0);
+        tx_draw_center(fb, W / 2, 430, W - 160, "本地资料索引不可用", C_WARN);
+        return;
+    }
+    if (sp->doc_area < 0 || sp->doc_area >= p4d_area_group_count(b)) {
+        ui_doc18_region_picker(fb, sp, b);
+    } else if (sp->doc_map < 0) {
+        ui_doc18_map_list(fb, sp, b);
+    } else {
+        ui_doc18_map_view(fb, sp, b);
+        if (sp->doc_chest_kind) render_doc18_chest_popup(fb, sp);
+        if (sp->doc_point_kind) ui_doc18_point_popup(fb, sp, b);
+    }
+}
+
+static void ui_button_px(Xc2Fb *fb, int x, int y, int w, int h, const char *label,
+                         int active, int enabled, int px) {
+    uint32_t fill = active ? C_ACTIVE_BG : C_BTN;
+    uint32_t border = active ? C_ACTIVE_BD : C_BTN_BD;
+    uint32_t fg = active ? C_GOLD : C_TEXT;
+    if (!enabled) { fill = C_PANEL; border = C_LINE; fg = 0xFF6E7F96u; }
+    fb_round_rect(fb, x, y, w, h, 10, fill, border, 2);
+    tx_draw_center_px(fb, x + w / 2, small_text_y(y, h, px), w - 8, label, fg, px);
+}
+
+static void ui_right_text(Xc2Fb *fb, int right, int y, const char *text, uint32_t color, int px) {
+    if (!text) return;
+    int tw = tx_width_px(text, px);
+    tx_draw_clip_px(fb, right - tw, y, tw + 4, text, color, px);
+}
+
+static void ui_hub_header(Xc2Fb *fb, const Xc2Spec *sp, const char *back,
+                          const char *title, const char *meta, const char *subtitle) {
+    int W = xc2_ui_width(sp);
+    int x, y, w, h;
+    doc18_hub_back_rect(&x, &y, &w, &h);
+    ui_button_px(fb, x, y, w, h, back, 0, 1, 20);
+    tx_draw_clip_px(fb, 244, 118, W - 520, title, C_TEXT, 30);
+    if (meta) ui_right_text(fb, W - 24, 126, meta, C_DIM, 21);
+    if (subtitle && subtitle[0]) tx_draw_clip_px(fb, 24, 174, W - 48, subtitle, C_DIM, 20);
+}
+
+static void ui_hub_pager(Xc2Fb *fb, int W, int y, int kind, int page, int pages, const char *center) {
+    int x, yy, w, h;
+    if (kind == 0) { /* 12-card category page */
+        doc18_cat_pager(1, W, &x, &yy, &w, &h);
+        ui_button_px(fb, x, yy, w, h, "‹ 上一页", 0, page > 1, 22);
+        doc18_cat_pager(0, W, &x, &yy, &w, &h);
+        ui_button_px(fb, x, yy, w, h, "下一页 ›", 0, page < pages, 22);
+    } else if (kind == 1) { /* 6-row hub list */
+        doc18_hub_pager(1, W, &x, &yy, &w, &h);
+        ui_button_px(fb, x, yy, w, h, "‹ 上一页", 0, page > 1, 22);
+        doc18_hub_pager(0, W, &x, &yy, &w, &h);
+        ui_button_px(fb, x, yy, w, h, "下一页 ›", 0, page < pages, 22);
+        yy = 868;
+    } else { /* 7-row challenge list */
+        doc18_challenge_pager(1, W, &x, &yy, &w, &h);
+        ui_button_px(fb, x, yy, w, h, "‹ 上一页", 0, page > 1, 22);
+        doc18_challenge_pager(0, W, &x, &yy, &w, &h);
+        ui_button_px(fb, x, yy, w, h, "下一页 ›", 0, page < pages, 22);
+        yy = 926;
+    }
+    tx_draw_center_px(fb, W / 2, yy, 660, center, C_TEXT, 22);
+    (void)y;
+}
+
+static void ui_hub_empty(Xc2Fb *fb, int W, const char *message) {
+    fb_round_rect(fb, 24, 300, W - 48, 240, 14, C_PANEL, C_LINE, 2);
+    tx_draw_center(fb, W / 2, 386, W - 160, message, C_TEXT);
+    tx_draw_center(fb, W / 2, 434, W - 160, "可返回上一级重新选择。", C_DIM);
+}
+
+static void ui_doc18_cat_page(Xc2Fb *fb, const Xc2Spec *sp, int bucket, int filter) {
+    int W = xc2_ui_width(sp);
+    char title[160], meta[160], sub[220], name[96], buf[96];
+    int n = p4d_cat_group_count(bucket, filter);
+    int is_flower = bucket == 12;
+    snprintf(title, sizeof(title), "%s · %s · 选择分类",
+             is_flower ? "第 1 层" : "第 2 层",
+             is_flower ? "花的零件" : (bucket == 6 && filter == 1 ? "物品" : "武器"));
+    snprintf(meta, sizeof(meta), "%d 条 · %d 个分类位", p4d_filter_total(bucket, filter), n);
+    snprintf(sub, sizeof(sub), "分类来自本地字段；空值归入「未标注」。每页 12 个分类，整卡可点。");
+    ui_hub_header(fb, sp, is_flower ? "‹ 资料首页" :
+                  (bucket == 6 && filter == 1 ? "‹ 物品/武器入口" : "‹ 物品/武器入口"),
+                  title, meta, sub);
+    int x, y, w, h;
+    doc18_hub_all_rect(W, &x, &y, &w, &h);
+    snprintf(buf, sizeof(buf), "全部 %d 条", p4d_filter_total(bucket, filter));
+    ui_button_px(fb, x, y, w, h, buf, 0, 1, 22);
+    if (p4d_state() != 1 || n <= 0) { ui_hub_empty(fb, W, "本地分类数据不可用"); return; }
+    int start = sp->doc_cat_off;
+    if (start < 0 || start >= n) start = 0;
+    start = (start / 12) * 12;
+    for (int i = 0; i < 12; ++i) {
+        int gi = start + i;
+        if (gi >= n) break;
+        doc18_cat_tile_rect(i, W, &x, &y, &w, &h);
+        fb_round_rect(fb, x, y, w, h, 14, C_PANEL2, C_LINE, 2);
+        const char *nm = p4d_cat_group_name(bucket, filter, gi);
+        if (nm && strcmp(nm, "未标注") == 0) {
+            snprintf(name, sizeof(name), "未标注（%s为空）",
+                     bucket == 12 ? "种类" : "sub");
+            nm = name;
+        }
+        tx_draw_clip_px(fb, x + 18, y + 14, w - 36, nm, C_TEXT, 25);
+        snprintf(buf, sizeof(buf), "%d 条", p4d_cat_group_total(bucket, filter, gi));
+        tx_draw_px(fb, x + 18, y + 62, buf, C_GOLD, 34);
+        tx_draw_clip_px(fb, x + w - 150, y + 98, 138, "进入列表 ›", C_DIM, 20);
+    }
+    int pages = (n + 11) / 12;
+    snprintf(buf, sizeof(buf), "第 %d / %d 页 · 共 %d 个分类位", start / 12 + 1, pages, n);
+    ui_hub_pager(fb, W, 850, 0, start / 12 + 1, pages, buf);
+    tx_draw_clip(fb, 24, 950, W - 48,
+                 is_flower ? "分类与计数来自本地数据库的种类字段；未标注不并入其他类别。" :
+                 "物品/武器各自使用本地 sub 字段；两类不混排。", C_DIM);
+}
+
+static void ui_doc18_hub_entry(Xc2Fb *fb, const Xc2Spec *sp) {
+    int W = xc2_ui_width(sp);
+    char buf[96], meta[96];
+    int n_items = p4d_cat_group_count(6, 1);
+    int n_weapons = p4d_cat_group_count(6, 2);
+    snprintf(meta, sizeof(meta), "本地资料 %d 条", p4d_bucket_total(6));
+    ui_hub_header(fb, sp, "‹ 资料首页", "第 1 层 · 物品 / 武器 · 选择大类", meta,
+                  "第 1 层 · 两个独立大类入口；物品和武器不混排，各自进入分类页、列表和详情。");
+    for (int i = 0; i < 2; ++i) {
+        int x, y, w, h, bx, by, bw, bh;
+        doc18_entry_card_rect(i, W, &x, &y, &w, &h);
+        doc18_entry_btn_rect(i, W, &bx, &by, &bw, &bh);
+        fb_round_rect(fb, x, y, w, h, 18, C_PANEL2, C_LINE, 2);
+        tx_draw_px(fb, x + 28, y + 22, i == 0 ? "物品" : "武器", C_TEXT, 34);
+        snprintf(buf, sizeof(buf), "%d 条", p4d_filter_total(6, i == 0 ? 1 : 2));
+        tx_draw_px(fb, x + 28, y + 66, buf, C_GOLD, 28);
+        snprintf(buf, sizeof(buf), i == 0 ? "按本地 sub 分为 %d 个分类位" :
+                                           "按本地武器种类分为 %d 类", i == 0 ? n_items : n_weapons);
+        tx_draw_clip_px(fb, x + 28, y + 112, w - 56, buf, C_DIM, 21);
+        tx_draw_clip_px(fb, x + 28, y + 148, w - 56,
+                        i == 0 ? "饰品 · 收藏道具 · 辅助核心 · 收纳包道具…" :
+                                 "圣杯之剑 · 弯刀 · 花之臂 · 大剑 · 长枪…", C_DIM, 20);
+        tx_draw_clip_px(fb, x + 28, y + 184, w - 56,
+                        i == 0 ? "进入后先选物品分类，再进入列表。" :
+                                 "进入后先选武器种类，再进入列表。", C_DIM, 18);
+        ui_button_px(fb, bx, by, bw, bh, i == 0 ? "进入物品分类 ›" : "进入武器分类 ›", 1, 1, 24);
+    }
+    tx_draw_clip(fb, 24, 610, W - 48,
+                 "大类入口：物品 / 武器各自独立；物品按 sub 分 11 类，武器按本地武器种类分 32 类。", C_DIM);
+    tx_draw_clip(fb, 24, 644, W - 48,
+                 "返回：本页返回资料首页；分类页返回本页；列表返回分类页；详情返回列表。", C_DIM);
+}
+
+static void ui_doc18_hub_list(Xc2Fb *fb, const Xc2Spec *sp, int bucket) {
+    int W = xc2_ui_width(sp);
+    char title[160], meta[128], buf[160], cat[96];
+    int filter = bucket == 6 ? (sp->doc_filter == 2 ? 2 : 1) : 0;
+    int catg = sp->doc_cat;
+    int total = p4d_cat_list_total(bucket, filter, catg);
+    const char *cn = catg >= 0 ? p4d_cat_group_name(bucket, filter, catg) : "全部";
+    int is_flower = bucket == 12;
+    int is_weapon = bucket == 6 && filter == 2;
+    snprintf(title, sizeof(title), "%s · %s · %s",
+             is_flower ? "第 2 层" : "第 3 层",
+             is_flower ? "花的零件" : (is_weapon ? "武器" : "物品"), cn);
+    snprintf(meta, sizeof(meta), "%d 条", total);
+    if (is_flower)
+        snprintf(buf, sizeof(buf), "该种类列表，每页 6 条；整行可点，详情显示完整效果与字段。");
+    else if (is_weapon)
+        snprintf(buf, sizeof(buf), "每页 6 把；显示等级、晶片与战斗数值；特殊效果有值时单独显示。");
+    else
+        snprintf(buf, sizeof(buf), "每页 6 条；整行可点；稀有度、种类与效果摘要显示在行内。");
+    ui_hub_header(fb, sp, is_flower ? "‹ 分类页" : "‹ 分类页", title, meta, buf);
+    int x, y, w, h;
+    snprintf(cat, sizeof(cat), "分类：%s", cn);
+    ui_button_px(fb, 24, 194, 320, 48, cat, 1, 1, 21);
+    ui_button_px(fb, W - 284, 194, 260, 48, is_weapon ? "更换武器种类" : "更换分类", 0, 1, 21);
+    P4dEntry rows[6];
+    int got = p4d_cat_list_page(bucket, filter, catg, sp->doc_off, 6, rows, &total);
+    if (got <= 0) {
+        ui_hub_empty(fb, W, "该分类当前没有本地条目");
+    }
+    for (int i = 0; i < got; ++i) {
+        int id = rows[i].id;
+        doc18_hub_row_rect(i, W, &x, &y, &w, &h);
+        fb_round_rect(fb, x, y, w, h, 10, C_PANEL2, C_LINE, 1);
+        const char *raw = xm_entry_raw(id);
+        if (is_flower) {
+            char eff[256], energy[48], book[128];
+            int he = ui_raw_field(raw, "效果说明", eff, sizeof(eff));
+            int hn = ui_raw_field(raw, "能量使用量", energy, sizeof(energy));
+            int hb = ui_raw_field(raw, "技术书", book, sizeof(book));
+            tx_draw_clip_px(fb, x + 16, y + 8, w - 360, xm_entry_name(id), C_TEXT, 24);
+            tx_draw_clip_px(fb, x + 16, y + 48, w - 420, he ? eff : "本地效果未收录", C_DIM, 20);
+            if (hn) {
+                snprintf(buf, sizeof(buf), "能量 %s", energy);
+                ui_chip(fb, x + w - 176, y + 12, 140, 38, buf, C_PANEL, C_LINE, C_GOLD, 20);
+            }
+            if (hb) tx_draw_clip_px(fb, x + w - 430, y + 56, 390, book, C_DIM, 18);
+        } else if (is_weapon) {
+            char lvl[32], core[96], atk[48], stab[48], crit[48], blk[48], special[192];
+            int hl = ui_raw_field(raw, "武器级别", lvl, sizeof(lvl));
+            int hc = ui_raw_field(raw, "核心晶片", core, sizeof(core));
+            int ha = ui_raw_field(raw, "攻击力", atk, sizeof(atk));
+            int hs = ui_raw_field(raw, "稳定性", stab, sizeof(stab));
+            int hcr = ui_raw_field(raw, "暴击率", crit, sizeof(crit));
+            int hb = ui_raw_field(raw, "格挡率", blk, sizeof(blk));
+            int hsp = ui_raw_field(raw, "特殊效果", special, sizeof(special));
+            tx_draw_clip_px(fb, x + 16, y + 8, w - 40, xm_entry_name(id), C_TEXT, 24);
+            snprintf(buf, sizeof(buf), "%s%s%s%s",
+                     rows[i].sub && rows[i].sub[0] ? rows[i].sub : "武器",
+                     hl ? " · Lv" : "", hl ? lvl : "",
+                     hc ? " · 核心晶片 " : "");
+            size_t bl = strlen(buf);
+            if (hc) snprintf(buf + bl, sizeof(buf) - bl, "%s", core);
+            tx_draw_clip_px(fb, x + 16, y + 46, w * 45 / 100, buf, C_DIM, 19);
+            snprintf(buf, sizeof(buf), "攻击 %s　稳定 %s　暴击 %s　格挡 %s",
+                     ha ? atk : "-", hs ? stab : "-", hcr ? crit : "-", hb ? blk : "-");
+            tx_draw_clip_px(fb, x + w * 48 / 100, y + 10, w * 43 / 100, buf, C_TEXT, 19);
+            if (hsp) {
+                snprintf(buf, sizeof(buf), "特殊：%s", special);
+                tx_draw_clip_px(fb, x + w * 48 / 100, y + 44, w * 43 / 100, buf, C_GOLD, 18);
+            }
+        } else {
+            char kind[64], rar[32], price[32], eff[256], desc[256];
+            int hk = ui_raw_field(raw, "种类", kind, sizeof(kind));
+            int hr = ui_raw_field(raw, "稀有度", rar, sizeof(rar));
+            int hp = ui_raw_field(raw, "出售价格", price, sizeof(price));
+            int he = ui_raw_field(raw, "效果说明", eff, sizeof(eff));
+            int hd = ui_raw_field(raw, "说明", desc, sizeof(desc));
+            uint32_t rf, rb, rfcol;
+            ui_rarity_colors(hr ? rar : "", &rf, &rb, &rfcol);
+            tx_draw_clip_px(fb, x + 16, y + 8, w * 48 / 100, xm_entry_name(id), C_TEXT, 24);
+            snprintf(buf, sizeof(buf), "种类 %s%s%s", hk ? kind : "未标注",
+                     hp ? " · 出售价格 " : "", hp ? price : "");
+            tx_draw_clip_px(fb, x + 16, y + 46, w * 48 / 100, buf, C_DIM, 19);
+            tx_draw_clip_px(fb, x + w * 52 / 100, y + 28, w * 38 / 100,
+                            he ? eff : (hd ? desc : "本地效果未收录"), C_GOLD, 21);
+            if (hr) ui_chip(fb, x + w - 136, y + 10, 88, 36, rar, rf, rb, rfcol, 19);
+        }
+        tx_draw_px(fb, x + w - 26, y + 28, "›", C_GOLD, 28);
+    }
+    int pages = (total + 5) / 6;
+    if (pages < 1) pages = 1;
+    int page = sp->doc_off / 6 + 1;
+    snprintf(buf, sizeof(buf), "第 %d / %d 页 · 共 %d 条", page, pages, total);
+    ui_hub_pager(fb, W, 856, 1, page, pages, buf);
+    if (is_flower)
+        tx_draw_clip(fb, 24, 952, W - 48,
+                     "列表只显示名称、效果摘要、能量与技术书；完整字段进入详情，不把长效果挤成小字。", C_DIM);
+    else if (is_weapon)
+        tx_draw_clip(fb, 24, 952, W - 48,
+                     "武器没有稀有度字段；不伪造稀有度颜色。特殊效果无值时不显示。", C_DIM);
+    else
+        tx_draw_clip(fb, 24, 952, W - 48,
+                     "物品列表只列物品；普通灰蓝 / 稀有蓝 / 史诗紫；详情返回后保留分类与页码。", C_DIM);
+}
+
+static void ui_doc18_challenge_list(Xc2Fb *fb, const Xc2Spec *sp) {
+    int W = xc2_ui_width(sp);
+    char title[128], meta[128], buf[192];
+    int total = p4d_filter_total(11, 0);
+    snprintf(title, sizeof(title), "挑战战斗 · %d 条", total);
+    snprintf(meta, sizeof(meta), "按本地挑战列表顺序 · 不按波次分组");
+    ui_hub_header(fb, sp, "‹ 资料首页", title, meta,
+                  "挑战战斗按本地挑战列表显示难度星级；SPECIAL BATTLE 原样保留。");
+    fb_round_rect(fb, 24, 196, W - 48, 94, 12, C18_INFO, C_LINE, 2);
+    tx_draw_clip_px(fb, 40, 202, W - 80, "通用开启条件（本地挑战战斗页 · 概述原文要点）", C_GOLD, 19);
+    tx_draw_clip_px(fb, 40, 224, W - 80, "1. 购买 Expansion Pass 并更新 1.5.0 版本", C_TEXT, 18);
+    tx_draw_clip_px(fb, 40, 244, W - 80, "2. 领取「诺彭的挑战书」", C_TEXT, 18);
+    tx_draw_clip_px(fb, 40, 264, W - 80, "3. 主线剧情第 4 章后，前往英维迪亚·卡拉姆遗迹解锁挑战战斗", C_TEXT, 18);
+    P4dEntry rows[7];
+    int got = p4d_list_page(11, 0, sp->doc_off, 7, rows, &total);
+    if (got <= 0) ui_hub_empty(fb, W, "挑战战斗当前没有本地条目");
+    for (int i = 0; i < got; ++i) {
+        int x, y, w, h;
+        doc18_challenge_row_rect(i, W, &x, &y, &w, &h);
+        fb_round_rect(fb, x, y, w, h, 10, C_PANEL2, C_LINE, 1);
+        tx_draw_clip_px(fb, x + 18, y + 12, w * 52 / 100, rows[i].name, C_TEXT, 25);
+        tx_draw_px(fb, x + w * 56 / 100, y + 20, "难度", C_DIM, 19);
+        const char *diff = rows[i].sub && rows[i].sub[0] ? rows[i].sub : "本地资料未收录";
+        tx_draw_px(fb, x + w * 64 / 100, y + 12, diff, C_GOLD, 26);
+        tx_draw_px(fb, x + w - 28, y + 18, "›", C_GOLD, 28);
+    }
+    int pages = (total + 6) / 7;
+    if (pages < 1) pages = 1;
+    int page = sp->doc_off / 7 + 1;
+    snprintf(buf, sizeof(buf), "第 %d / %d 页 · 共 %d 条挑战战斗", page, pages, total);
+    ui_hub_pager(fb, W, 914, 2, page, pages, buf);
+    tx_draw_clip(fb, 24, 1000, W - 48,
+                 "24 条星数原文 + 3 条 SPECIAL BATTLE；不按波次分类。", C_DIM);
+}
+
+/* --------------------------------------------------------------------------------------------- */
 /* P4.3 local documentation home: the “资料” tab opens here, never the old long list. */
 static void render_home(Xc2Fb *fb, const Xc2Spec *sp) {
     int W = xc2_ui_width(sp);
@@ -1358,10 +2716,41 @@ static void render_home(Xc2Fb *fb, const Xc2Spec *sp) {
 /* --------------------------------------------------------------------------------------------- */
 static void render_doc(Xc2Fb *fb, const Xc2Spec *sp) {
     int W = xc2_ui_width(sp);
+    int b = sp->doc_bucket;
+    if (b == 2 || b == 5) {
+        if (sp->doc_map_mode) {
+            ui_doc18_map_flow(fb, sp);
+            return;
+        }
+        if (p4d_state() != 1 || sp->doc_area < 0 ||
+            sp->doc_area >= p4d_area_group_count(b))
+            render_doc18_area_picker(fb, sp, b);
+        else
+            render_doc18_area_list(fb, sp, b);
+        return;
+    }
+    if (b == 3 || b == 4 || b == 9) {
+        ui_doc18_map_flow(fb, sp);
+        return;
+    }
+    if (b == 11) {
+        ui_doc18_challenge_list(fb, sp);
+        return;
+    }
+    if (b == 12) {
+        if (sp->doc_cat == -2) ui_doc18_cat_page(fb, sp, 12, 0);
+        else ui_doc18_hub_list(fb, sp, 12);
+        return;
+    }
+    if (b == 6) {
+        if (sp->doc_filter == 0) ui_doc18_hub_entry(fb, sp);
+        else if (sp->doc_cat == -2) ui_doc18_cat_page(fb, sp, 6, sp->doc_filter == 2 ? 2 : 1);
+        else ui_doc18_hub_list(fb, sp, 6);
+        return;
+    }
     int x, y, w, h;
     doc_back_rect(&x, &y, &w, &h);
     draw_button(fb, x, y, w, h, "返回首页", 0);
-    int b = sp->doc_bucket;
     char title[192], pagebuf[80];
     int total = p4d_filter_total(b, sp->doc_filter);
     int nf = p4d_filter_count(b);
@@ -1399,7 +2788,7 @@ static void render_doc(Xc2Fb *fb, const Xc2Spec *sp) {
         if (b == 1) blade_row_rect(i, W, &x, &y, &w, &h);
         else doc_row_rect_n(i, shown_filters, W, &x, &y, &w, &h);
         fb_round_rect(fb, x, y, w, h, 10, C_PANEL2, C_LINE, 1);
-        const char *badge = rows[i].sub[0] ? rows[i].sub : "空字段";
+        const char *badge = rows[i].sub[0] ? rows[i].sub : (b == 3 ? "宝箱" : "空字段");
         int bw = tx_width(badge);
         if (bw > 270) bw = 270;
         if (b == 1) {
@@ -1439,6 +2828,8 @@ static void render_doc(Xc2Fb *fb, const Xc2Spec *sp) {
     tx_draw_clip(fb, 24, 1014, W - 48,
                  b == 1 ? "异刃名册按本地 bladeTypes 分组 · 圆环附页独立 · 详情按真实区块分页"
                         : "本地索引只读 · 点行查看详情 · 详情返回后保留当前分类与分页", C_DIM);
+    if (b == 3 && sp->doc_chest_kind)
+        render_doc18_chest_popup(fb, sp);
 }
 
 /* --------------------------------------------------------------------------------------------- */
@@ -1479,6 +2870,212 @@ int xc2_detail_doc_lines(const Xc2Spec *sp) {
     return p4l_entry_state(sp->detail_id) == P4L_OK ? 15 : XC2_DETAIL_MAX_LINES;
 }
 
+static void ui_detail_panel_title(Xc2Fb *fb, int x, int y, int w, const char *label) {
+    tx_draw_clip_px(fb, x + 24, y + 14, w - 48, label, C_GOLD, 24);
+}
+
+static void ui_detail_field(Xc2Fb *fb, const char *raw, const char *key,
+                            int lx, int vx, int y, int vw, uint32_t vfg) {
+    char val[320];
+    const char *v = ui_raw_field(raw, key, val, sizeof(val)) ? val : "本地资料未收录";
+    tx_draw_px(fb, lx, y, key, C_DIM, 21);
+    tx_draw_clip_px(fb, vx, y, vw, v, vfg, 23);
+}
+
+static void ui_detail_effect(Xc2Fb *fb, const char *raw, const char *key,
+                             int x, int y, int w, int h) {
+    char val[512];
+    const char *v = ui_raw_field(raw, key, val, sizeof(val)) ? val : "本地资料未收录";
+    ui_wrap_px(fb, x + 24, y + 52, w - 48, 2, 38, v,
+               strcmp(v, "本地资料未收录") == 0 ? C_DIM : C_TEXT, 30);
+    (void)h;
+}
+
+static void ui_detail_names_panel(Xc2Fb *fb, const Xc2Spec *sp, const char *raw,
+                                  int y, int h, int include_weapon_art, const char *kind_label) {
+    int W = xc2_ui_width(sp);
+    int x = 24, w = W - 48;
+    int lx = 48, rx = W / 2 + 8;
+    int lv = 210, rv = W / 2 + 170;
+    fb_round_rect(fb, x, y, w, h, 14, C_PANEL2, C_LINE, 2);
+    ui_detail_panel_title(fb, x, y, w, "名称与编号（本地原文）");
+    ui_detail_field(fb, raw, "简体中文名", lx, lv, y + 62, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "繁体中文名", rx, rv, y + 62, W / 2 - 190, C_TEXT);
+    ui_detail_field(fb, raw, "日文名", lx, lv, y + 110, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "英文名", rx, rv, y + 110, W / 2 - 190, C_TEXT);
+    {
+        char idbuf[32];
+        const char *idv = ui_raw_field(raw, "ID", idbuf, sizeof(idbuf)) ? idbuf : 0;
+        char fallback[32];
+        if (!idv) {
+            snprintf(fallback, sizeof(fallback), "%d", sp->detail_id);
+            idv = fallback;
+        }
+        tx_draw_px(fb, lx, y + 158, "ID", C_DIM, 21);
+        tx_draw_clip_px(fb, lv, y + 158, W / 2 - 230, idv, C_TEXT, 23);
+    }
+    if (include_weapon_art) {
+        ui_detail_field(fb, raw, "武器立绘", rx, rv, y + 158, W / 2 - 190, C_TEXT);
+    } else {
+        tx_draw_px(fb, rx, y + 158, "本地类别", C_DIM, 21);
+        tx_draw_clip_px(fb, rv, y + 158, W / 2 - 190, kind_label ? kind_label : "", C_TEXT, 23);
+    }
+}
+
+int xc2_special_detail_page_count(int entry_id, int ui_w) {
+    const char *raw = xm_entry_raw(entry_id);
+    if (!raw) return 1;
+    int n = tx_page_count(raw, ui_w - 96, 11, XC2_DETAIL_LINE_H);
+    return n > 0 ? n : 1;
+}
+
+static void ui_detail_special_header(Xc2Fb *fb, const Xc2Spec *sp, int id) {
+    int W = xc2_ui_width(sp);
+    int dx = W - XC2_W;
+    int x, y, w, h;
+    detail_back_rect(&x, &y, &w, &h);
+    draw_button(fb, x, y, w, h, "返回", 0);
+    detail_mapjump_rect(&x, &y, &w, &h);
+    x += dx;
+    int mcount = xm_entry_map_count(id);
+    ui_button_px(fb, x, y, w, h, mcount > 0 ? "在地图查看" : "暂无对应地图点位", 0, mcount > 0, 20);
+    tx_draw_clip_px(fb, 140, 120, x - 152, xm_entry_name(id), C_TEXT, 28);
+}
+
+static void ui_detail_flower(Xc2Fb *fb, const Xc2Spec *sp, int id, const char *raw) {
+    ui_detail_special_header(fb, sp, id);
+    int W = xc2_ui_width(sp);
+    int x = 24, w = W - 48;
+    int lx = 48, rx = W / 2 + 8, lv = 210, rv = W / 2 + 170;
+    fb_round_rect(fb, x, 176, w, 118, 14, C_PANEL, C_LINE, 2);
+    ui_detail_panel_title(fb, x, 176, w, "效果说明（本地原文）");
+    ui_detail_effect(fb, raw, "效果说明", x, 176, w, 118);
+    fb_round_rect(fb, x, 308, w, 246, 14, C_PANEL2, C_LINE, 2);
+    ui_detail_panel_title(fb, x, 308, w, "参数（按本地字段分组）");
+    ui_detail_field(fb, raw, "种类", lx, lv, 370, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "能量使用量", lx, lv, 418, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "所需以太结晶", lx, lv, 466, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "结晶化", rx, rv, 370, W / 2 - 190, C_TEXT);
+    ui_detail_field(fb, raw, "技术书", rx, rv, 418, W / 2 - 190, C_TEXT);
+    char js[32], jk[32], jd[32], v[128];
+    int hj = ui_raw_field(raw, "JS", js, sizeof(js));
+    int hk = ui_raw_field(raw, "JK", jk, sizeof(jk));
+    int hd = ui_raw_field(raw, "JD", jd, sizeof(jd));
+    if (hj || hk || hd) {
+        snprintf(v, sizeof(v), "JS %s · JK %s · JD %s",
+                 !hj ? "未收录" : (strcmp(js, "TRUE") == 0 ? "可用" : "不可用"),
+                 !hk ? "未收录" : (strcmp(jk, "TRUE") == 0 ? "可用" : "不可用"),
+                 !hd ? "未收录" : (strcmp(jd, "TRUE") == 0 ? "可用" : "不可用"));
+        tx_draw_px(fb, rx, 466, "适用异刃", C_DIM, 21);
+        tx_draw_clip_px(fb, rv, 466, W / 2 - 190, v, C_TEXT, 22);
+    }
+    ui_detail_names_panel(fb, sp, raw, 568, 320, 0, "花的零件");
+    tx_draw_clip_px(fb, 24, 1004, W - 48, "字段值来自本地数据库原文；空字段不生成占位。", C_DIM, 18);
+}
+
+static void ui_detail_item(Xc2Fb *fb, const Xc2Spec *sp, int id, const char *raw) {
+    ui_detail_special_header(fb, sp, id);
+    int W = xc2_ui_width(sp);
+    int x = 24, w = W - 48;
+    int lx = 48, rx = W / 2 + 8, lv = 210, rv = W / 2 + 170;
+    fb_round_rect(fb, x, 176, w, 224, 14, C_PANEL2, C_LINE, 2);
+    ui_detail_panel_title(fb, x, 176, w, "基础（本地字段）");
+    ui_detail_field(fb, raw, "种类", lx, lv, 230, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "稀有度", lx, lv, 278, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "出售价格", lx, lv, 326, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "地区1", rx, rv, 230, W / 2 - 190, C_TEXT);
+    /* 大类 / 分类 are structural from the visible index, not invented fields. */
+    P4dEntry de;
+    tx_draw_px(fb, rx, 278, "大类", C_DIM, 21);
+    tx_draw_px(fb, rv, 278, "物品", C_TEXT, 23);
+    if (p4d_entry_info(id, &de)) {
+        tx_draw_px(fb, rx, 326, "分类", C_DIM, 21);
+        tx_draw_clip_px(fb, rv, 326, W / 2 - 190, de.sub, C_TEXT, 23);
+    }
+    fb_round_rect(fb, x, 412, w, 112, 14, C_PANEL, C_GOLD, 2);
+    ui_detail_panel_title(fb, x, 412, w, "效果（本地原文）");
+    ui_detail_effect(fb, raw, "效果说明", x, 412, w, 112);
+    ui_detail_names_panel(fb, sp, raw, 536, 320, 0, "物品");
+}
+
+static void ui_detail_weapon(Xc2Fb *fb, const Xc2Spec *sp, int id, const char *raw) {
+    ui_detail_special_header(fb, sp, id);
+    int W = xc2_ui_width(sp);
+    int x = 24, w = W - 48;
+    int lx = 48, rx = W / 2 + 8, lv = 210, rv = W / 2 + 170;
+    fb_round_rect(fb, x, 176, w, 224, 14, C_PANEL2, C_LINE, 2);
+    ui_detail_panel_title(fb, x, 176, w, "武器参数（本地字段）");
+    ui_detail_field(fb, raw, "武器种类", lx, lv, 230, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "武器级别", lx, lv, 278, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "攻击力", lx, lv, 326, W / 2 - 230, C_TEXT);
+    ui_detail_field(fb, raw, "稳定性", rx, rv, 230, W / 2 - 190, C_TEXT);
+    ui_detail_field(fb, raw, "暴击率", rx, rv, 278, W / 2 - 190, C_TEXT);
+    ui_detail_field(fb, raw, "格挡率", rx, rv, 326, W / 2 - 190, C_TEXT);
+    fb_round_rect(fb, x, 412, w, 154, 14, C_PANEL, C_GOLD, 2);
+    ui_detail_panel_title(fb, x, 412, w, "核心晶片与特殊效果");
+    ui_detail_field(fb, raw, "核心晶片", lx, lv, 464, w - 280, C_TEXT);
+    char eff[384];
+    const char *ev = ui_raw_field(raw, "特殊效果", eff, sizeof(eff)) ? eff : "本地资料未收录";
+    tx_draw_px(fb, lx, 512, "特殊效果", C_DIM, 21);
+    ui_wrap_px(fb, lv, 510, w - 280, 2, 34, ev,
+               strcmp(ev, "本地资料未收录") == 0 ? C_DIM : C_TEXT, 25);
+    ui_detail_names_panel(fb, sp, raw, 578, 322, 1, "武器");
+}
+
+static void ui_detail_challenge(Xc2Fb *fb, const Xc2Spec *sp, int id, const char *raw,
+                                const char *diff) {
+    ui_detail_special_header(fb, sp, id);
+    int W = xc2_ui_width(sp);
+    int x = 24, w = W - 48;
+    fb_round_rect(fb, x, 176, w, 84, 14, C_PANEL, C_GOLD, 2);
+    tx_draw_px(fb, x + 24, 186, "难度星级（本地挑战列表原文）", C_DIM, 20);
+    tx_draw_px(fb, x + 24, 212, diff && diff[0] ? diff : "本地资料未收录", C_GOLD, 40);
+    tx_draw_clip_px(fb, x + W * 42 / 100, 190, W - x - W * 42 / 100 - 40,
+                    "来源：xc2-local「挑战战斗」页 · 挑战列表「名称 · 难易度」", C_TEXT, 19);
+    tx_draw_clip_px(fb, x + W * 42 / 100, 220, W - x - W * 42 / 100 - 40,
+                    "按原始文字显示；SPECIAL BATTLE 不换算星数。", C_DIM, 18);
+    fb_round_rect(fb, x, 272, w, 88, 12, C18_INFO, C_LINE, 2);
+    tx_draw_clip_px(fb, x + 18, 278, w - 36, "通用开启条件（本地挑战战斗页 · 概述原文要点）", C_GOLD, 19);
+    tx_draw_clip_px(fb, x + 18, 300, w - 36, "1. 购买 Expansion Pass 并更新 1.5.0 版本", C_TEXT, 18);
+    tx_draw_clip_px(fb, x + 18, 320, w - 36, "2. 领取「诺彭的挑战书」", C_TEXT, 18);
+    tx_draw_clip_px(fb, x + 18, 340, w - 36, "3. 主线剧情第 4 章后，前往英维迪亚·卡拉姆遗迹解锁挑战战斗", C_TEXT, 18);
+    fb_round_rect(fb, x, 374, w, 596, 14, C_PANEL2, C_LINE, 2);
+    tx_draw_clip_px(fb, x + 24, 384, w - 48, "资料正文 · 按本地页面结构（不按波次分组）", C_GOLD, 24);
+    int pages = xc2_special_detail_page_count(id, W);
+    int page = sp->detail_page;
+    if (page < 0) page = 0;
+    if (page >= pages) page = pages - 1;
+    const char *p = raw;
+    for (int i = 0; i < page && p; ++i) {
+        const char *next = 0;
+        tx_page(0, 0, 0, W - 96, 11, XC2_DETAIL_LINE_H, p, 0, &next);
+        if (!next) { p = 0; break; }
+        p = next;
+    }
+    if (p) tx_page(fb, 44, 430, W - 96, 11, XC2_DETAIL_LINE_H, p, C_TEXT, 0);
+    int xx, yy, ww, hh;
+    detail_prev_rect(&xx, &yy, &ww, &hh);
+    draw_button_ext(fb, xx, yy, ww, hh, "上一页", 0, page > 0);
+    detail_next_rect(&xx, &yy, &ww, &hh);
+    xx += W - XC2_W;
+    draw_button_ext(fb, xx, yy, ww, hh, "下一页", 0, page + 1 < pages);
+    char pbuf[64];
+    snprintf(pbuf, sizeof(pbuf), "第 %d/%d 页 · 不按波次拆分", page + 1, pages);
+    tx_draw_center(fb, W / 2, 1002, 560, pbuf, C_TEXT);
+}
+
+static void render_detail_special(Xc2Fb *fb, const Xc2Spec *sp, const P4dEntry *de) {
+    const char *raw = xm_entry_raw(sp->detail_id);
+    if (de->bucket == 12) {
+        ui_detail_flower(fb, sp, sp->detail_id, raw);
+    } else if (de->bucket == 6) {
+        if (de->filter == 2) ui_detail_weapon(fb, sp, sp->detail_id, raw);
+        else ui_detail_item(fb, sp, sp->detail_id, raw);
+    } else if (de->bucket == 11) {
+        ui_detail_challenge(fb, sp, sp->detail_id, raw, de->sub);
+    }
+}
+
 static void render_detail(Xc2Fb *fb, const Xc2Spec *sp) {
     int x, y, w, h;
     int W = xc2_ui_width(sp);
@@ -1487,6 +3084,10 @@ static void render_detail(Xc2Fb *fb, const Xc2Spec *sp) {
     int local_mode = local_state == P4L_OK;
     P4dEntry dent;
     int has_dent = p4d_entry_info(sp->detail_id, &dent);
+    if (has_dent && (dent.bucket == 6 || dent.bucket == 11 || dent.bucket == 12)) {
+        render_detail_special(fb, sp, &dent);
+        return;
+    }
     const char *blade_text = (local_mode && has_dent && dent.bucket == 1) ?
                              p4l_text(sp->detail_id) : 0;
     int blade_sections = blade_text ? xc2_blade_section_count(blade_text) : 0;
@@ -1512,7 +3113,10 @@ static void render_detail(Xc2Fb *fb, const Xc2Spec *sp) {
     detail_mapjump_rect(&mapjump_x, &mapjump_y, &mapjump_w, &mapjump_h);
     mapjump_x += dx;
     int mcount = xm_entry_map_count(sp->detail_id);
-    draw_button_ext(fb, mapjump_x, mapjump_y, mapjump_w, mapjump_h, "看地图", 0, mcount > 0);
+    int map_ok = has_dent && (dent.bucket == 2 || dent.bucket == 3 || dent.bucket == 4 ||
+                              dent.bucket == 5 || dent.bucket == 9) && mcount > 0;
+    ui_button_px(fb, mapjump_x, mapjump_y, mapjump_w, mapjump_h,
+                 map_ok ? "在地图查看" : "暂无对应地图点位", 0, map_ok, map_ok ? 25 : 20);
     int info_x = mapjump_x - 12 - iw;
     if (info_x > 320) tx_draw(fb, info_x, 122, infobuf, C_DIM);
     int title_max = (info_x > 320 ? info_x : mapjump_x) - 140 - 12;

@@ -124,8 +124,13 @@ const char *xm_tab_title(int id, int tab);
 int xm_tab_block_count(int id, int tab);
 int xm_tab_block(int id, int tab, int block, Xc2Block *out);
 
-/* Paged search/browse. offset is a row offset in the full result list. Returns the number of
- * ids written (<= limit, <= max) and the full result count in *total. */
+/* True only for IDs present in the visible local-enhancement/doc-index set.
+ * This is the single xc2-local hidden-rule boundary shared by search and docs
+ * detail entry; it fails closed when the index is unavailable. */
+int xm_doc_entry_visible(int id);
+
+/* Paged search/browse. offset is a row offset in the full visible result list. Returns the
+ * number of ids written (<= limit, <= max) and the full visible count in *total. */
 int xm_search_page(const char *query, int ed, int group, int offset, int limit, int *ids,
                    int *total);
 

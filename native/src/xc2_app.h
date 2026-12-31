@@ -126,6 +126,24 @@ typedef struct {
     int detail_id, detail_tab, detail_tab_off, detail_page, detail_raw, detail_reveal,
         detail_from, detail_img;
     int doc_bucket, doc_filter, doc_off;
+    /* P4.18 docs-only classification and chest popup. */
+    int doc_area, doc_tab, doc_area_off;
+    int doc_chest_kind;      /* 0 closed, 1 cluster collection, 2 single chest detail */
+    int doc_chest_map, doc_chest_cx, doc_chest_cy;
+    int doc_chest_sel_pid, doc_chest_sel_id;
+    uint32_t doc_chest_open_bits; /* state snapshot for visible docs popup rows */
+    int doc_chest_mark_enabled;   /* mapped to a valid P4.16 chest slot */
+    /* P4.18 Phase 1 docs map navigation and new local-data pages. */
+    int doc_map_mode;       /* 1 when bucket 2/5 is shown as a map context from detail */
+    int doc_target_id;      /* original detail entry to highlight, 0 none */
+    int doc_map_ed;         /* 0 base, 1 Torna */
+    int doc_map;            /* selected P1 map index, -1 none */
+    int doc_map_off;        /* map-list page offset */
+    int doc_cat;            /* -2 category page, -1 all, >=0 category */
+    int doc_cat_off;        /* category-page offset */
+    int doc_point_kind;     /* 0 closed, 1 generic point popup */
+    int doc_point_map, doc_point_pid, doc_point_off;
+    int detail_from_map;    /* detail page opened from a docs map popup */
     int ui_w;
     int p4_wait;
     char input[64];
@@ -504,6 +522,208 @@ static inline void doc_prev_rect(int *x, int *y, int *w, int *h) {
 static inline void doc_next_rect(int ui_w, int *x, int *y, int *w, int *h) {
     *x = ui_w - 180; *y = 944; *w = 156; *h = 56;
 }
+/* P4.18 docs region/category layout (1240 x 1080 and 1440 x 1080). */
+static inline void doc18_back_rect(int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 104; *w = 112; *h = 60;
+}
+static inline void doc18_search_rect(int ui_w, int *x, int *y, int *w, int *h) {
+    *x = ui_w - 186; *y = 104; *w = 162; *h = 60;
+}
+static inline void doc18_region_tile_rect(int i, int ui_w, int *x, int *y, int *w, int *h) {
+    const int margin = 24, gap = 12, cols = 3;
+    int tw = (ui_w - margin * 2 - gap * (cols - 1)) / cols;
+    *x = margin + (i % cols) * (tw + gap);
+    *y = 204 + (i / cols) * 140;
+    *w = tw; *h = 126;
+}
+static inline void doc18_region_pick_rect(int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 180; *w = 270; *h = 64;
+}
+static inline void doc18_type_tab_rect(int i, int *x, int *y, int *w, int *h) {
+    *x = 310 + i * 286; *y = 180; *w = 270; *h = 64;
+}
+static inline void doc18_list_row_rect(int i, int ui_w, int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 268 + i * 88; *w = ui_w - 48; *h = 80;
+}
+static inline void doc18_prev_rect(int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 962; *w = 150; *h = 60;
+}
+static inline void doc18_next_rect(int ui_w, int *x, int *y, int *w, int *h) {
+    *x = ui_w - 174; *y = 962; *w = 150; *h = 60;
+}
+static inline void doc18_list_prev_rect(int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 984; *w = 150; *h = 60;
+}
+static inline void doc18_list_next_rect(int ui_w, int *x, int *y, int *w, int *h) {
+    *x = ui_w - 174; *y = 984; *w = 150; *h = 60;
+}
+/* P4.18 docs-side chest popup geometry (designed at 1240; width follows ui_w). */
+static inline void doc18_collect_modal_rect(int ui_w, int n, int *px, int *py, int *pw, int *ph) {
+    if (n < 2) n = 2;
+    if (n > 5) n = 5;
+    int h = 168 + n * 92 + (n - 1) * 8 + 96;
+    *px = 60; *py = (1080 + 88 - h) / 2; *pw = ui_w - 120; *ph = h;
+}
+static inline void doc18_collect_summary_rect(int px, int py, int pw, int *x, int *y, int *w, int *h) {
+    *x = px + 24; *y = py + 112; *w = pw - 48; *h = 48;
+}
+static inline void doc18_collect_row_rect_w(int ui_w, int px, int py, int n, int i,
+                                            int *x, int *y, int *w, int *h) {
+    if (n < 2) n = 2;
+    if (n > 5) n = 5;
+    *x = px + 24; *y = py + 168 + i * 100; *w = (ui_w - 120) - 48; *h = 92;
+    (void)n;
+}
+static inline void doc18_collect_close_rect(int px, int py, int pw, int *x, int *y, int *w, int *h) {
+    *x = px + pw - 88; *y = py + 20; *w = 64; *h = 64;
+}
+static inline void doc18_collect_footer_rect(int px, int py, int pw, int n,
+                                             int *x, int *y, int *w, int *h) {
+    if (n < 2) n = 2;
+    if (n > 5) n = 5;
+    *x = px + 24; *y = py + 168 + n * 92 + (n - 1) * 8 + 16; *w = pw - 48; *h = 56;
+}
+static inline void doc18_detail_modal_rect(int ui_w, int body_h, int *px, int *py, int *pw, int *ph) {
+    int h = 324 + body_h;
+    *px = 60; *py = (1080 + 88 - h) / 2; *pw = ui_w - 120; *ph = h;
+}
+static inline void doc18_detail_close_rect(int px, int py, int pw, int *x, int *y, int *w, int *h) {
+    *x = px + pw - 88; *y = py + 20; *w = 64; *h = 64;
+}
+static inline void doc18_detail_back_rect(int px, int py, int *x, int *y, int *w, int *h) {
+    *x = px + 24; *y = py + 16; *w = 264; *h = 60;
+}
+static inline void doc18_detail_table_rect(int px, int py, int pw, int *x, int *hw, int *rows_y) {
+    *x = px + 24; *hw = pw - 48; *rows_y = py + 164;
+}
+static inline void doc18_detail_bottom_rect(int px, int py, int pw, int body_h,
+                                            int *x, int *y, int *w, int *h) {
+    *x = px + 24; *y = py + 164 + body_h + 16; *w = pw - 48; *h = 120;
+}
+static inline void doc18_detail_mark_rect(int px, int py, int pw, int body_h,
+                                          int *x, int *y, int *w, int *h) {
+    *x = px + pw - 264; *y = py + 206 + body_h; *w = 240; *h = 64;
+}
+#define DOC18_COLLECT_FULL_H 460
+#define DOC18_SALVAGE_FULL_H 884
+static inline void doc18_full_modal_rect(int ui_w, int content_h,
+                                         int *px, int *py, int *pw, int *ph) {
+    int h = content_h;
+    if (h < 200) h = 200;
+    if (h > 884) h = 884;
+    *px = 60;
+    *pw = ui_w - 120;
+    if (*pw < 600) *pw = 600;
+    *py = (1080 + 88 - h) / 2;
+    *ph = h;
+}
+static inline void doc18_full_prev_rect(int px, int py, int pw, int ph,
+                                        int *x, int *y, int *w, int *h) {
+    *x = px + pw - 500; *y = py + ph - 76; *w = 210; *h = 56;
+}
+static inline void doc18_full_next_rect(int px, int py, int pw, int ph,
+                                        int *x, int *y, int *w, int *h) {
+    *x = px + pw - 270; *y = py + ph - 76; *w = 210; *h = 56;
+}
+static inline void doc18_detail_cols(int x, int w, int *c0, int *c1, int *c2, int *c3,
+                                     int *c4, int *c5) {
+    *c0 = x; *c1 = x + w * 31 / 100; *c2 = x + w * 46 / 100;
+    *c3 = x + w * 70 / 100; *c4 = x + w * 85 / 100; *c5 = x + w;
+}
+
+/* P4.18 Phase 1 docs-map/hub geometry (logical 1240/1440 x 1080). */
+static inline void doc18_map_back_rect(int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 148; *w = 190; *h = 56;
+}
+static inline void doc18_map_region_tile(int i, int ui_w, int *x, int *y, int *w, int *h) {
+    const int gap = 12, cols = 3;
+    int tw = (ui_w - 48 - gap * (cols - 1)) / cols;
+    *x = 24 + (i % cols) * (tw + gap);
+    *y = 234 + (i / cols) * 158;
+    *w = tw; *h = 148;
+}
+static inline void doc18_map_region_pager(int prev, int ui_w, int *x, int *y, int *w, int *h) {
+    *x = prev ? 24 : ui_w - 204; *y = 888; *w = 180; *h = 56;
+}
+static inline void doc18_map_range_rect(int i, int *x, int *y, int *w, int *h) {
+    *x = 150 + i * 166; *y = 232; *w = 150; *h = 46;
+}
+static inline void doc18_map_card_rect(int i, int ui_w, int *x, int *y, int *w, int *h) {
+    const int gap = 24;
+    int cw = (ui_w - 48 - gap) / 2;
+    *x = 24 + (i % 2) * (cw + gap);
+    *y = 290 + (i / 2) * 182;
+    *w = cw; *h = 170;
+}
+static inline void doc18_map_list_pager(int prev, int ui_w, int *x, int *y, int *w, int *h) {
+    *x = prev ? 24 : ui_w - 204; *y = 852; *w = 180; *h = 56;
+}
+static inline void doc18_map_panel_rect(int ui_w, int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 236; *w = ui_w - 48; *h = 642;
+}
+static inline void doc18_map_view_back_ctrl(int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 898; *w = 250; *h = 64;
+}
+static inline void doc18_map_change_ctrl(int ui_w, int *x, int *y, int *w, int *h) {
+    *x = ui_w - 304; *y = 898; *w = 280; *h = 64;
+}
+static inline void doc18_hub_back_rect(int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 104; *w = 200; *h = 56;
+}
+static inline void doc18_hub_all_rect(int ui_w, int *x, int *y, int *w, int *h) {
+    *x = ui_w - 252; *y = 158; *w = 228; *h = 48;
+}
+static inline void doc18_cat_tile_rect(int i, int ui_w, int *x, int *y, int *w, int *h) {
+    const int gap = 12, cols = 3;
+    int tw = (ui_w - 48 - gap * (cols - 1)) / cols;
+    *x = 24 + (i % cols) * (tw + gap);
+    *y = 226 + (i / cols) * 154;
+    *w = tw; *h = 140;
+}
+static inline void doc18_cat_pager(int prev, int ui_w, int *x, int *y, int *w, int *h) {
+    *x = prev ? 24 : ui_w - 204; *y = 850; *w = 180; *h = 56;
+}
+static inline void doc18_hub_row_rect(int i, int ui_w, int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 242 + i * 100; *w = ui_w - 48; *h = 92;
+}
+static inline void doc18_hub_pager(int prev, int ui_w, int *x, int *y, int *w, int *h) {
+    *x = prev ? 24 : ui_w - 204; *y = 856; *w = 180; *h = 56;
+}
+static inline void doc18_entry_card_rect(int i, int ui_w, int *x, int *y, int *w, int *h) {
+    const int gap = 24;
+    int cw = (ui_w - 48 - gap) / 2;
+    *x = 24 + i * (cw + gap); *y = 204; *w = cw; *h = 386;
+}
+static inline void doc18_entry_btn_rect(int i, int ui_w, int *x, int *y, int *w, int *h) {
+    int cx, cy, cw, ch;
+    doc18_entry_card_rect(i, ui_w, &cx, &cy, &cw, &ch);
+    *x = cx + 24; *y = cy + ch - 88; *w = cw - 48; *h = 64;
+}
+static inline void doc18_challenge_row_rect(int i, int ui_w, int *x, int *y, int *w, int *h) {
+    *x = 24; *y = 302 + i * 86; *w = ui_w - 48; *h = 80;
+}
+static inline void doc18_challenge_pager(int prev, int ui_w, int *x, int *y, int *w, int *h) {
+    *x = prev ? 24 : ui_w - 204; *y = 914; *w = 180; *h = 56;
+}
+static inline void doc18_map_empty_switch_rect(int ui_w, int *x, int *y, int *w, int *h) {
+    *x = ui_w / 2 - 220; *y = 472; *w = 440; *h = 64;
+}
+static inline void doc18_point_modal_rect(int ui_w, int n, int *px, int *py, int *pw, int *ph) {
+    if (n < 1) n = 1;
+    if (n > 7) n = 7;
+    int h = 154 + n * 70 + 82;
+    *px = 60; *py = (1080 + 88 - h) / 2; *pw = ui_w - 120; *ph = h;
+}
+static inline void doc18_point_close_rect(int px, int py, int pw, int *x, int *y, int *w, int *h) {
+    *x = px + pw - 88; *y = py + 20; *w = 64; *h = 64;
+}
+static inline void doc18_point_row_rect(int px, int py, int i, int *x, int *y, int *w, int *h) {
+    *x = px + 24; *y = py + 136 + i * 70; *w = 0; *h = 62;
+}
+static inline void doc18_point_row_rect_w(int px, int py, int pw, int i,
+                                          int *x, int *y, int *w, int *h) {
+    *x = px + 24; *y = py + 136 + i * 70; *w = pw - 48; *h = 62;
+}
 
 static inline void kb_key_rect(int row, int col, int *x, int *y, int *w, int *h) {
     *x = 75 + col * 110; *y = 570 + row * 92; *w = 100; *h = 84;
@@ -516,7 +736,7 @@ static inline void detail_back_rect(int *x, int *y, int *w, int *h) {
     *x = 16; *y = 108; *w = 110; *h = 56;
 }
 static inline void detail_mapjump_rect(int *x, int *y, int *w, int *h) {
-    *x = 1104; *y = 108; *w = 120; *h = 56;
+    *x = 960; *y = 108; *w = 260; *h = 56;
 }
 static inline void detail_tab_left_rect(int *x, int *y, int *w, int *h) {
     *x = 16; *y = 172; *w = 48; *h = 56;
@@ -630,6 +850,7 @@ static inline void cluster_cell_of(float x, float y, int *cx, int *cy) {
 int xc2_detail_doc(const Xc2Spec *sp, char *out, int cap, int *has_spoiler);
 int xc2_detail_doc_width(const Xc2Spec *sp);
 int xc2_detail_doc_lines(const Xc2Spec *sp);
+int xc2_special_detail_page_count(int entry_id, int ui_w);
 /* grouped blade detail (structured local catalog): @@真实标题@@ blocks */
 int xc2_blade_section_count(const char *text);
 int xc2_blade_section_name(const char *text, int index, char *out, int cap);

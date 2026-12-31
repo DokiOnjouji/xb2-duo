@@ -1,0 +1,9 @@
+topResumedActivity=ActivityRecord{122935246 u0 dev.igawa6.edenduo/org.yuzu.yuzu_emu.ui.main.MainActivity t596}
+topResumedActivity=ActivityRecord{255063742 u0 com.android.launcher3/.secondarydisplay.SecondaryDisplayLauncher t598}
+== Peanuts pid ==
+== Eden pid ==
+22611
+== stay_on_while_plugged_in before restore ==
+15
+== stay_on_while_plugged_in restored ==
+0

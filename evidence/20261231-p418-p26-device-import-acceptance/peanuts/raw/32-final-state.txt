@@ -1,0 +1,7 @@
+== Peanuts final state ==
+peanuts_pid=
+
+game_pid=
+
+topResumedActivity=ActivityRecord{252690217 u0 com.android.launcher3/.uioverrides.QuickstepLauncher t477}
+topResumedActivity=ActivityRecord{42105590 u0 com.android.launcher3/.secondarydisplay.SecondaryDisplayLauncher t585}

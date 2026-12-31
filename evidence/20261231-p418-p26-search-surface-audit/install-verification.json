@@ -1,0 +1,52 @@
+{
+  "schema": "xc2duo-p418-p26-install-integrity@1",
+  "version": "1.1.0-map-preview.26",
+  "candidate": {
+    "file": "0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+    "bytes": 40109810,
+    "sha256": "07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11",
+    "device_download_path": "/sdcard/Download/0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip",
+    "device_download_sha256": "07088f960fcee7f3ccb6928dbf2ca86b4afd70f26df6c5d321611a9c4860fa11"
+  },
+  "module_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+  "doc_index_sha256": "a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb",
+  "salvage_tables_sha256": "22fc9f8d300c786e374c844d5d520eb0df463004210d3525631cf5b674b85230",
+  "peanuts": {
+    "host_package": "dev.nxnative.android.peanuts",
+    "host_version": "0.2.3",
+    "host_version_code": 200300,
+    "install_method": "official dev.peanuts.ctl.Command companion do=install",
+    "installed_json_version": "1.1.0-map-preview.26",
+    "install_ctl": "peanuts/raw/02-install-ctl.txt",
+    "install_state_after_foreground": "peanuts/raw/03-installed-after-foreground.txt",
+    "module_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+    "doc_index_sha256": "a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb",
+    "salvage_tables_sha256": "22fc9f8d300c786e374c844d5d520eb0df463004210d3525631cf5b674b85230",
+    "module_matches_candidate": true,
+    "resources_match_candidate": true,
+    "save_hashes_unchanged_after_tests": true
+  },
+  "eden": {
+    "host_package": "dev.igawa6.edenduo",
+    "host_version": "1.4.2",
+    "host_version_code": 34585356,
+    "install_method": "normal Add-ons UI -> install -> Dual screen mods -> DocumentsUI search map-preview.26 -> select ZIP",
+    "installed_load_dir": "XC2DuoP4MapPreviewCompanion-1.1.0-map-preview.26",
+    "import_screenshots": [
+      "eden/shots/re26-02-addons-before.png",
+      "eden/shots/re26-03-install-type-dialog.png",
+      "eden/shots/re26-04-dual-screen-selected.png",
+      "eden/shots/re26-07-picker-results-26-keyboard.png",
+      "eden/shots/re26-08-picker-results-26.png",
+      "eden/shots/re26-09-after-pick.png",
+      "eden/shots/re26-10-addons-after-import.png"
+    ],
+    "module_sha256": "36ae0d8b31be16d77b04ac00086da08fbc0cbdad8c5fcadab23cd12e070331cf",
+    "doc_index_sha256": "a6b4c9851e77be84c547b3863e7e947899e3647f62b2f5db7bbc238479703aeb",
+    "salvage_tables_sha256": "22fc9f8d300c786e374c844d5d520eb0df463004210d3525631cf5b674b85230",
+    "module_matches_candidate": true,
+    "resources_match_candidate": true,
+    "persist_and_saves_unchanged_after_tests": true
+  },
+  "note": "All hashes are read from device files after installation/tests; metadata baseline vs after-test files are stored under peanuts/raw and eden/raw."
+}

@@ -16,6 +16,7 @@ import p4_map_pack  # noqa: E402
 import p4_xc2_local as xl  # noqa: E402
 import p415_point_details as p415points  # noqa: E402
 import p43_docs_index as p43  # noqa: E402
+import p418_salvage_tables as p418salvage  # noqa: E402
 
 LOC_MAGIC = b"X2P4LOC1"
 LOC_VERSION = 1
@@ -166,10 +167,14 @@ def stage_local(root: Path, ds: Path) -> dict:
     doc_blob, doc_info = p43.build_doc_index_blob(visible["records"], visible["filters"],
                                                    visible["bucket_totals"])
     (out / "doc-index.bin").write_bytes(doc_blob)
+    # P4.18: preserve the source salvage tables so the docs map popup can show
+    # the complete drop/item tables without opening a second detail page.
+    salvage_blob, salvage_info = p418salvage.build(rows)
+    (out / "salvage-tables.bin").write_bytes(salvage_blob)
     db_audit = p43.build_audit(root)
     local_manifest = {
         "schema": "xc2-duo/p4-local-enhancement-manifest@2",
-        "identity": {"candidate_version": "1.1.0-map-preview.15",
+        "identity": {"candidate_version": "1.1.0-map-preview.26",
                      "title_id": "0100F3400332C000", "build_prefix": "A1B349C65F6EC42D"},
         "runtime_catalog": {"file": "local-enhancement/catalog.bin", "magic": "X2P4LOC1",
                             "version": LOC_VERSION, "record_size": LOC_REC_SIZE,
@@ -217,10 +222,16 @@ def stage_local(root: Path, ds: Path) -> dict:
             "raw_blade_sub_counts": visible["raw_blade_sub_counts"],
             "mapping_note": "local group/sub/area fields + existing guide-catalog policy only; no invented blade fields",
         },
+        "salvage_tables": {
+            **salvage_info,
+            "file": "local-enhancement/salvage-tables.bin",
+            "sha256": xl.sha256_bytes(salvage_blob),
+        },
         "fallback": {
             "image_missing_or_bad": "text-only local notice; never draw a placeholder image",
             "local_catalog_missing_or_bad": "inherited P1 detail text continues to be used",
             "browse_index_missing_or_bad": "home shows explicit index unavailable state; old search page still opens",
+            "salvage_tables_missing_or_bad": "docs map pops remain available; salvage popup shows an explicit local-data-unavailable notice",
         },
         "entries": entry_manifest,
         "missing_refs": missing_refs,
@@ -232,6 +243,9 @@ def stage_local(root: Path, ds: Path) -> dict:
             "pages": len(recs), "images": image_count, "text_utf8_bytes": text_total,
             "doc_index_bytes": len(doc_blob), "doc_index_sha256": p43.sha256_bytes(doc_blob),
             "doc_index_crc32": doc_info["crc32"], "visible_total": visible["total"],
+            "salvage_tables_bytes": len(salvage_blob),
+            "salvage_tables_sha256": xl.sha256_bytes(salvage_blob),
+            "salvage_tables_crc32": salvage_info["crc32"],
             "image_raw_bytes": image_raw_total, "missing_refs": len(missing_refs),
             "manifest": local_manifest}
 

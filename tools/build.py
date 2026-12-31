@@ -32,9 +32,9 @@ WANT_SLUG = "XC2JP"
 WANT_REGION = "JP"
 WANT_TITLE = "0100F3400332C000"
 WANT_BUILD = "A1B349C65F6EC42D"
-WANT_VERSION = "1.1.0-map-preview.17"
+WANT_VERSION = "1.1.0-map-preview.26"
 WANT_BASELINE = "1.0.0"
-WANT_CANDIDATE = "0100F3400332C000-XC2JP-1.1.0-map-preview.17.dsmod.zip"
+WANT_CANDIDATE = "0100F3400332C000-XC2JP-1.1.0-map-preview.26.dsmod.zip"
 
 
 def sha256_file(path: Path) -> str:
@@ -217,17 +217,11 @@ def stage_package(target: dict, cfg: dict, data_info: dict, source: Path,
             dest = ds / "data" / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dest)
-    # Keep the .16 map-windows.json candidate identity intact for the retained
-    # manual-only candidate; stage a version-matched copy for newer rounds.
+    # P4.18 is docs-only: keep the P4.17 map window spec and every map member
+    # (including map-enhancement/manifest.json's .17 identity) byte-identical.
+    # The package version comes from targets.json; map resources do not get a
+    # rewritten identity copy.
     spec_path = PLUGINS / "spec" / "map-windows.json"
-    spec_obj = json.loads(spec_path.read_text(encoding="utf-8"))
-    if spec_obj.get("candidate_version") != version:
-        spec_dir = BUILD_ROOT / "spec"
-        spec_dir.mkdir(parents=True, exist_ok=True)
-        spec_path = spec_dir / f"map-windows-{version}.json"
-        spec_obj["candidate_version"] = version
-        spec_path.write_text(json.dumps(spec_obj, ensure_ascii=False, indent=2) + "\n",
-                             encoding="utf-8")
     # Real xc2-local resources only: ninety decoded map rasters (80 base + 10 DLC3/Torna) + local data.
     resources = p4_source_pack.stage_all(
         source, spec_path, ds)
@@ -368,6 +362,13 @@ def build_target(target: dict, cfg: dict, data_info: dict, log_path: Path,
             "doc_index_crc32": lm["browse_index"]["crc32"],
             "visible_docs": lm["browse_index"]["visible_total"],
             "buckets": lm["browse_index"]["bucket_count"],
+            "salvage_tables": "dualscreen/local-enhancement/salvage-tables.bin",
+            "salvage_tables_bytes": lm["salvage_tables"]["bytes"],
+            "salvage_tables_sha256": lm["salvage_tables"]["sha256"],
+            "salvage_tables_crc32": lm["salvage_tables"]["crc32"],
+            "salvage_entries": lm["salvage_tables"]["entry_count"],
+            "salvage_pages": lm["salvage_tables"]["page_count"],
+            "salvage_rows": lm["salvage_tables"]["row_count"],
         },
     }
     (bdir / "build.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
@@ -390,7 +391,7 @@ def validate_config(cfg: dict) -> None:
     if (cfg.get("version") != WANT_VERSION or cfg.get("functional_baseline") != WANT_BASELINE or
             cfg.get("min_runtime") != 25 or
             cfg.get("module_abi") != 1 or len(cfg.get("targets", [])) != 1):
-        raise SystemExit("P4 preview requires version 1.1.0-map-preview.17, baseline 1.0.0, "
+        raise SystemExit("P4 preview requires version 1.1.0-map-preview.26, baseline 1.0.0, "
                          "min_runtime 25, ABI 1 and exactly one target")
     only = cfg["targets"][0]
     if (only.get("slug") != WANT_SLUG or only.get("region") != WANT_REGION or
